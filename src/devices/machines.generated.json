@@ -1,0 +1,1698 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "octatrack",
+    "order": 10,
+    "name": "Octatrack",
+    "family": "elektron",
+    "status": "available",
+    "summary": "Effects, machines, MIDI and USB modules built on octabam.",
+    "steps": {
+      "format": "done",
+      "rebuild": "done",
+      "boot": "done",
+      "core": "done",
+      "mods": "done"
+    },
+    "stack": {
+      "base": "done",
+      "link": "done",
+      "flash": "done",
+      "loader": "done",
+      "status": "done",
+      "diagnostics": "done",
+      "tools": "done"
+    },
+    "art": {
+      "body": "wide",
+      "encoders": 6,
+      "trigs": 16,
+      "fader": true
+    },
+    "variants": [
+      "MKI",
+      "MKII"
+    ],
+    "firmware": {
+      "releases": [
+        {
+          "version": "1.40C",
+          "files": [
+            {
+              "name": "OCTATRACK_OS1.40C.bin",
+              "sha256": "34695b606eb00e1b4dded5fd0c4b66f3a460522a632e47d7416dbd220599e1ad"
+            }
+          ]
+        }
+      ],
+      "flash": "Copy the .bin to the card root, then PROJECT › SYSTEM › OS UPGRADE.",
+      "recovery": "Hold FUNC while powering on, choose MIDI UPGRADE and send the stock .syx over DIN MIDI."
+    },
+    "sdk": {
+      "platform": "octabam",
+      "modules": "sdk/octatrack/modules",
+      "catalog": "sdk/catalog.json",
+      "guide": "sdk/machines/octatrack/README.md",
+      "core": {
+        "version": "octabam",
+        "path": "sdk/octabam/platform"
+      },
+      "toolchain": "GNU binutils 2.47 (m68k-elf) and the dsp56300 assembler, run in the pinned build container (sdk/build/Dockerfile).",
+      "budgets": [
+        {
+          "name": "Reserved module memory",
+          "unit": "bytes",
+          "value": 10487808,
+          "note": "The bottom 1,707 pages (6,144 B each) of the audio page arena that the octabam platform reserves for modules."
+        }
+      ]
+    },
+    "deviceMaintainers": [
+      "Lasl00",
+      "repeat98"
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "digitakt",
+    "order": 20,
+    "name": "Digitakt",
+    "family": "elektron",
+    "status": "preview",
+    "summary": "New SRC machines, a slice editor and system diagnostics.",
+    "steps": {
+      "format": "done",
+      "rebuild": "done",
+      "boot": "done",
+      "core": "done",
+      "mods": "done"
+    },
+    "stack": {
+      "base": "open",
+      "link": "open",
+      "flash": "open",
+      "loader": "open",
+      "status": "open",
+      "diagnostics": "open",
+      "tools": "open"
+    },
+    "art": {
+      "body": "compact",
+      "encoders": 8,
+      "trigs": 16
+    },
+    "variants": [
+      "mk1"
+    ],
+    "firmware": {
+      "releases": [
+        {
+          "version": "1.53",
+          "files": [
+            {
+              "name": "Digitakt_OS1.53.syx",
+              "sha256": "9bdd44bb6102fb25c143cfab97bc92b7a89c463f795d3112dce89771e29bcc92"
+            }
+          ]
+        },
+        {
+          "version": "1.54",
+          "files": [
+            {
+              "name": "Digitakt_OS1.54.syx",
+              "sha256": "f78ba80fa7b1da5fb0e1ff61ad61e9e71aafe79f4364fc49679f3651353e3cf6"
+            }
+          ]
+        }
+      ],
+      "flash": "Send the .syx with Elektron Transfer and confirm on the unit.",
+      "recovery": "Hold FUNC while powering on, choose OS UPGRADE and send the stock .syx."
+    },
+    "research": [
+      {
+        "label": "elekloader",
+        "url": "https://github.com/irpina/elekloader",
+        "note": "Device profile, OS file writer and a core with shared hooks, verified in an emulator and on units by the mods’ authors."
+      },
+      {
+        "label": "elektron-firmware-tool",
+        "url": "https://github.com/mischa85/elektron-firmware-tool",
+        "note": "First public documentation of the OS container, SysEx transport and packing."
+      }
+    ],
+    "sdk": {
+      "platform": "elemod",
+      "modules": "sdk/digitakt/modules",
+      "catalog": null,
+      "guide": "sdk/machines/digitakt/README.md",
+      "core": {
+        "version": "4.4",
+        "path": "sdk/digitakt/core"
+      },
+      "toolchain": "m68k-elf GCC and binutils for ColdFire, and Modwerk’s .elemod linker and OS writer (in development).",
+      "budgets": [
+        {
+          "name": "Shared mod memory",
+          "unit": "bytes",
+          "value": 262144,
+          "note": "Core 4.4’s area, shared by the core and every mod: the builder’s ram_area for core-4.4. Sets that build on core 2.1 keep its 131,072 bytes."
+        },
+        {
+          "name": "Fast SRAM for code",
+          "unit": "bytes",
+          "value": 2304,
+          "note": "On-chip SRAM tail 0x8000F700–0x80010000 for time-critical code."
+        },
+        {
+          "name": "SRC machine slots",
+          "unit": "slots",
+          "value": 124,
+          "note": "Machine ids 4–127, added by the core for new SRC machines."
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "digitone",
+    "order": 30,
+    "name": "Digitone",
+    "family": "elektron",
+    "status": "preview",
+    "summary": "Parameter slots, mod pages, project data and a Mod Menu for FM mods.",
+    "steps": {
+      "format": "done",
+      "rebuild": "done",
+      "boot": "done",
+      "core": "done",
+      "mods": "done"
+    },
+    "stack": {
+      "base": "open",
+      "link": "open",
+      "flash": "open",
+      "loader": "open",
+      "status": "open",
+      "diagnostics": "open",
+      "tools": "open"
+    },
+    "art": {
+      "body": "compact",
+      "encoders": 8,
+      "trigs": 16
+    },
+    "variants": [
+      "mk1",
+      "Digitone Keys"
+    ],
+    "firmware": {
+      "releases": [
+        {
+          "version": "1.43",
+          "files": [
+            {
+              "name": "Digitone_and_Digitone_Keys_OS1.43.syx",
+              "sha256": "c5a54cc05b921f2e4bd814834c5365c2a5aa01d7772a9a2961fac1c3095bf9aa"
+            }
+          ]
+        },
+        {
+          "version": "1.44",
+          "files": [
+            {
+              "name": "Digitone_and_Digitone_Keys_OS1.44.syx",
+              "sha256": "d4f200d04484333d82822db7744e6484d0def8f2db8ddf55ee2b780cc13c9659"
+            }
+          ]
+        }
+      ],
+      "flash": "Send the .syx with Elektron Transfer and confirm on the unit.",
+      "recovery": "Hold FUNC while powering on, choose OS UPGRADE and send the stock .syx."
+    },
+    "research": [
+      {
+        "label": "elekloader",
+        "url": "https://github.com/irpina/elekloader",
+        "note": "Device profile, OS file writer and a core with shared hooks, verified in an emulator and on units by the mods’ authors."
+      }
+    ],
+    "sdk": {
+      "platform": "elemod",
+      "modules": "sdk/digitone/modules",
+      "catalog": null,
+      "guide": "sdk/machines/digitone/README.md",
+      "core": {
+        "version": "5.4",
+        "path": "sdk/digitone/core"
+      },
+      "toolchain": "m68k-elf GCC and binutils for ColdFire, and Modwerk’s .elemod linker and OS writer (in development).",
+      "budgets": [
+        {
+          "name": "Shared mod memory",
+          "unit": "bytes",
+          "value": 131072,
+          "note": "0x47BE0000–0x47C00000, shared by the core and every mod: Modwerk’s Digitone base (version 3.0, about 8 KB) and interface 2.2’s area. While site builds still take the catalogue’s cores, a set built on core-dn1 4.0 or newer gets that core’s 1.25 MiB (about 110 KB of it the core’s own)."
+        },
+        {
+          "name": "Parameter slots",
+          "unit": "slots",
+          "value": 3,
+          "note": "Parameter ids 182–184, handled by the stock UI with knobs, values and p-locks."
+        },
+        {
+          "name": "Mod pages",
+          "unit": "slots",
+          "value": 4,
+          "note": "Pages 27–30, each placed after a stock page in its key’s list."
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "digitakt-ii",
+    "order": 40,
+    "name": "Digitakt II",
+    "family": "elektron",
+    "status": "preview",
+    "summary": "Experimental OS 1.17 support on the Modwerk Digitakt II base. Track Names is the first library module. Downloads stay disabled.",
+    "steps": {
+      "format": "done",
+      "rebuild": "done",
+      "boot": "done",
+      "core": "done",
+      "mods": "done"
+    },
+    "stack": {
+      "base": "started",
+      "link": "done",
+      "flash": "done",
+      "loader": "done",
+      "status": "started",
+      "diagnostics": "started",
+      "tools": "done"
+    },
+    "art": {
+      "body": "compact",
+      "encoders": 8,
+      "trigs": 16
+    },
+    "firmware": {
+      "releases": [
+        {
+          "version": "1.17",
+          "files": [
+            {
+              "name": "Digitakt_II_OS1.17.syx",
+              "sha256": "26c22f6652625ac2cfd47f7ee970d388ed8b6427dae3563c0a6a2f2d334350d5"
+            }
+          ]
+        }
+      ],
+      "flash": "Normal OS updates use Elektron Transfer with the owner's own stock OS file. Modwerk's DTII build path is experimental and downloads remain disabled.",
+      "recovery": "Hold FUNC while powering on, choose TRIG 4 (OS UPGRADE), then send the owner's stock .syx over MIDI DIN; recovery mode does not use USB."
+    },
+    "research": [
+      {
+        "label": "elekloader DTII core and OS 1.17 tests",
+        "url": "https://github.com/irpina/elekloader/tree/3acac10/mods/core-dt2",
+        "note": "Experimental OS 1.17 profile, sealed firmware writer and shared-event core. Its DTII tests verify byte-exact stock rebuilding, seal checks and linked builds. Core builds boot in an emulator; this is not Modwerk hardware qualification."
+      },
+      {
+        "label": "toonst's Digitakt II perform mods 1.0",
+        "url": "https://github.com/toonst/digitakt2-perform/releases/tag/v1.0",
+        "note": "Released core, perform-direct and perform-levels packages for OS 1.17. The author reports individual hardware results, including an earlier perform-direct version; the combined build is not hardware-tested. Modwerk listings remain to be added."
+      },
+      {
+        "label": "core-dt2 1.1 interface (Elekloader PR #221)",
+        "url": "https://github.com/elekloader/elekloader/tree/0df84098c8e29472208c9629e70d24012fe82555/mods/core-dt2",
+        "note": "Adds frame values, key LEDs and project and kit data to core 1.0's events. Modwerk's own core keeps this interface and its saved formats, so mods built for it link unchanged, and the base adds its own sequencer and project hooks."
+      }
+    ],
+    "sdk": {
+      "platform": "elemod",
+      "modules": "sdk/digitakt-ii/modules",
+      "catalog": null,
+      "guide": "sdk/machines/digitakt-ii/README.md",
+      "core": {
+        "version": "1.1",
+        "path": "sdk/digitakt-ii/core-profile"
+      },
+      "toolchain": "Use m68k-elf GCC and binutils with the Modwerk SDK in this repository. Firmware builds start from your exact OS 1.17 .syx.",
+      "budgets": [
+        {
+          "name": "Shared mod memory",
+          "unit": "bytes",
+          "value": 262144,
+          "note": "Digitakt II DDR region 0x47F00000–0x47F40000, shared by core and linked mods."
+        },
+        {
+          "name": "Core image",
+          "unit": "bytes",
+          "value": 229787,
+          "note": "Pinned Modwerk base 0.3.0: 145,323 bytes .run plus 84,464 bytes .bss. The linker measures each selected set."
+        },
+        {
+          "name": "Fast SRAM for code",
+          "unit": "bytes",
+          "value": 3840,
+          "note": "SRAM tail 0x8000F100–0x80010000; core copies .fast code here on its first UI tick."
+        },
+        {
+          "name": "Mixer pages and machines",
+          "unit": "slots",
+          "value": 4,
+          "note": "core_mixer_pages and core_machines read at most four entries. Event hooks have no fixed count: the linker sizes each table for the selected set."
+        }
+      ]
+    },
+    "deviceMaintainers": [
+      "btzz5w8w5d-star"
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "digitone-ii",
+    "order": 50,
+    "name": "Digitone II",
+    "family": "elektron",
+    "status": "research",
+    "summary": "Shares the Digitakt II platform and its sealed OS file. OS 1.12 rebuilds byte for byte, and modified builds boot on units: core-dn2 0.3's six UI events ran on a unit, and stock 1.12 restores it.",
+    "steps": {
+      "format": "done",
+      "rebuild": "done",
+      "boot": "done",
+      "core": "started",
+      "mods": "open"
+    },
+    "stack": {
+      "base": "open",
+      "link": "open",
+      "flash": "open",
+      "loader": "open",
+      "status": "open",
+      "diagnostics": "open",
+      "tools": "open"
+    },
+    "art": {
+      "body": "compact",
+      "encoders": 8,
+      "trigs": 16
+    },
+    "firmware": {
+      "releases": [
+        {
+          "version": "1.12",
+          "files": [
+            {
+              "name": "Digitone_II_OS1.12.syx",
+              "sha256": "7e5b8a733d4ab1fdf7e5d22757f7d8eddaa3cbf71d0858874a791844c02ceb35"
+            }
+          ]
+        }
+      ],
+      "flash": "Normal OS updates use Elektron Transfer with the owner's own stock OS file. Modwerk has no Digitone II build path yet and downloads stay disabled.",
+      "recovery": "Hold FUNC while powering on, choose TRIG 4 (OS UPGRADE), then send the owner's stock .syx over MIDI DIN; recovery mode does not use USB. Checked on toonst's unit with stock 1.12 (23 October 2026, elekloader's build guide); on a second unit only the normal Transfer update back to stock 1.12 was tried (18 November 2026)."
+    },
+    "research": [
+      {
+        "label": "Digitone II OS research",
+        "url": "https://github.com/repeat98/modwerk/blob/main/docs/DIGITONE_II_OS_RESEARCH.md",
+        "note": "OS 1.12: container, seal, staging, reset memory map, free DDR and SRAM, the seven core sites and the emulator checks. Stock-free: hashes and addresses only."
+      },
+      {
+        "label": "elekloader DTII core",
+        "url": "https://github.com/irpina/elekloader/tree/3acac10/mods/core-dt2",
+        "note": "The Digitakt II core whose events, sources and site patterns the Digitone II draft core reuses with OS 1.12's addresses."
+      },
+      {
+        "label": "core-dn2 0.3 (toonst's elekloader fork)",
+        "url": "https://github.com/toonst/elekloader/tree/3d7c2e3c955a73ad8c8cc9ad6daf83c1a5993f08/mods/core-dn2",
+        "note": "The Digitone II core with the Digitakt II 1.1 additions, input, SysEx and SHARC bridges. 0.1's UI events ran on toonst's unit; 0.3 booted and its six UI events ran on a second unit (18 November 2026). Its 1.1 additions and bridges are untested on hardware. Not copied into Modwerk yet."
+      },
+      {
+        "label": "Digitone II core on a unit, 18 November 2026",
+        "url": "https://github.com/repeat98/modwerk/blob/main/docs/verification/2026-11-18-digitone-ii-core-on-a-unit.md",
+        "note": "prodbysmolec's unit: stock 1.12 with core-dn2 0.3 and hello-marker, then hooks-check-dn2, built with toonst's elekloader at 3d7c2e3 and flashed with Transfer; boot, normal playback, all six UI events and the return to stock 1.12 observed."
+      }
+    ],
+    "deviceMaintainers": [
+      "prodbysmolec"
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "syntakt",
+    "order": 60,
+    "name": "Syntakt",
+    "family": "elektron",
+    "status": "research",
+    "summary": "OS 1.40, 1.40A and 1.42 documented; 1.40A and 1.42 rebuilt byte-identical. Core started: the boot probe runs on a unit (1.42) and DIN recovery works; no SDRAM for mods yet.",
+    "steps": {
+      "format": "done",
+      "rebuild": "done",
+      "boot": "done",
+      "core": "started",
+      "mods": "open"
+    },
+    "stack": {
+      "base": "open",
+      "link": "open",
+      "flash": "open",
+      "loader": "open",
+      "status": "open",
+      "diagnostics": "open",
+      "tools": "open"
+    },
+    "art": {
+      "body": "wide",
+      "encoders": 8,
+      "trigs": 16,
+      "knobs": 2
+    },
+    "firmware": {
+      "releases": [
+        {
+          "version": "1.40",
+          "files": [
+            {
+              "name": "Syntakt_OS1.40.syx",
+              "sha256": "7781245917cd3b0334e85da252846c0dc81a676ec0873b735cf51d9029e88ebf"
+            }
+          ]
+        },
+        {
+          "version": "1.40A",
+          "files": [
+            {
+              "name": "Syntakt_OS1.40A.syx",
+              "sha256": "266a5a3022ff565bf470173147b7f3005b7da8ef80724b6271836818ac2b5828"
+            }
+          ]
+        },
+        {
+          "version": "1.42",
+          "files": [
+            {
+              "name": "Syntakt_OS1.42.syx",
+              "sha256": "ded3c59fdb909eb9e2c3307b30a486452c8fa6947b12c14e0ce35a187b7f37c1"
+            }
+          ]
+        }
+      ],
+      "flash": "Elektron Transfer over USB: set MIDI IN and OUT to the device, drop the .syx on and confirm on the device.",
+      "recovery": "Hold FUNC while powering on to open the STARTUP menu, choose TRIG 4 (OS UPGRADE), then send the owner's stock .syx from Transfer's SysEx Transfer / OS Upgrade via device startup menu over MIDI DIN; USB does not work there. Documented by Synthack-OS; tested on a unit with OS 1.42 and a generic USB-to-MIDI cable (4 November 2026)."
+    },
+    "research": [
+      {
+        "label": "elektron-firmware-tool",
+        "url": "https://github.com/mischa85/elektron-firmware-tool",
+        "note": "Writer. Reads Syntakt OS files (device 0x16). Unchanged -r repack is byte-identical (cmp) to stock OS 1.40A and 1.42, checked 2026-10-12."
+      },
+      {
+        "label": "Synthack-OS",
+        "url": "https://github.com/Angelo-politek/Synthack-OS",
+        "note": "MIT mods for OS 1.41 as patch.json with expected-byte hashes, plus modarea/vparams infrastructure. The project states seven mods run on hardware, documents recovery over MIDI DIN, and its issue #4 reports runtime page writes above the BSS on a unit."
+      },
+      {
+        "label": "Synthack-OS 1.42 port",
+        "url": "https://github.com/Rxuting/Synthack-OS/tree/os-1.42",
+        "note": "master-comp ported to OS 1.42; the build booted and ran on the author's Syntakt (2026-10-11). No firmware hosted."
+      },
+      {
+        "label": "digiemu Syntakt port",
+        "url": "https://github.com/irpina/digiemu/pull/33",
+        "note": "Emulator boots OS 1.40A to the live UI with the second ColdFire rendering its digital machines; analog tracks and the FPGA are not modelled. Open PR."
+      },
+      {
+        "label": "Modwerk Syntakt OS research",
+        "url": "https://github.com/repeat98/modwerk/blob/main/docs/SYNTAKT_OS_RESEARCH.md",
+        "note": "Static analysis of the owner's 1.40 and 1.42 files: boot chain, memory ownership with verdicts, hook sites with guards, cross-release diff, the boot-probe core. Nothing run on a unit."
+      }
+    ],
+    "deviceMaintainers": [
+      "GSM1980"
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "tonverk",
+    "order": 70,
+    "name": "Tonverk",
+    "family": "elektron",
+    "status": "research",
+    "summary": "Multitimbral sampler. OS 1.4.1 update container documented: SWUpdate .swu, encrypted payloads, signed boot chain, strong stock recovery. No mod route yet.",
+    "steps": {
+      "format": "started",
+      "rebuild": "open",
+      "boot": "open",
+      "core": "open",
+      "mods": "open"
+    },
+    "stack": {
+      "base": "open",
+      "link": "open",
+      "flash": "open",
+      "loader": "open",
+      "status": "open",
+      "diagnostics": "open",
+      "tools": "open"
+    },
+    "art": {
+      "body": "wide",
+      "encoders": 8,
+      "trigs": 16
+    },
+    "research": [
+      {
+        "label": "Elektron Tonverk release notes",
+        "url": "https://www.elektron.se/release-notes/tonverk-os-release-notes",
+        "note": "OS 1.0.0-1.4.1 history; .swu updates from the SD card root through USB disk mode and SETTINGS > SYSTEM > OS UPGRADE; downgrading unsupported."
+      },
+      {
+        "label": "Elektron Tonverk downloads",
+        "url": "https://www.elektron.se/support-downloads/tonverk",
+        "note": "The OS 1.4.1 zip and manuals this research inspected; identities are recorded in docs/TONVERK_OS_RESEARCH.md."
+      },
+      {
+        "label": "SWUpdate",
+        "url": "https://github.com/sbabic/swupdate",
+        "note": "The .swu container convention the Tonverk update follows: cpio archive, sw-description manifest, preinst/postinst hooks, signatures and encrypted artifacts."
+      },
+      {
+        "label": "U-Boot FIT documentation",
+        "url": "https://docs.u-boot.org/en/latest/usage/fit/index.html",
+        "note": "The FIT image and signed boot-script format the readable Tonverk bootscript uses (mkimage 2025.04, sha256,rsa3072)."
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "analog-rytm-mkii",
+    "order": 80,
+    "name": "Analog Rytm",
+    "family": "elektron",
+    "status": "preview",
+    "summary": "OS 1.74 rebuilt byte-identical; modified OSes boot on hardware; stock recovers over MIDI DIN; core-ar2 0.3 with mod storage runs on units. Filter Hz is the first library module.",
+    "steps": {
+      "format": "done",
+      "rebuild": "done",
+      "boot": "done",
+      "core": "done",
+      "mods": "done"
+    },
+    "stack": {
+      "base": "started",
+      "link": "done",
+      "flash": "done",
+      "loader": "done",
+      "status": "done",
+      "diagnostics": "done",
+      "tools": "done"
+    },
+    "art": {
+      "body": "wide",
+      "encoders": 8,
+      "trigs": 16,
+      "pads": 12
+    },
+    "variants": [
+      "MKII"
+    ],
+    "firmware": {
+      "releases": [
+        {
+          "version": "1.74",
+          "files": [
+            {
+              "name": "Analog-Rytm_MKII_OS1.74.syx",
+              "sha256": "cb0f99d620edde994fb860c0e79cc2464e427d06882828cfdfb00fc53700e123"
+            }
+          ]
+        }
+      ],
+      "flash": "Send over USB from the machine page, or Elektron Transfer: set MIDI IN and OUT to the device, drop the .syx on. Press YES on the device to install; it restarts by itself.",
+      "recovery": "Recovery mode is MIDI DIN ONLY — it does NOT work over USB: the startup menu never enumerates USB, so once a non-stock OS is on the unit a MIDI-DIN sender is REQUIRED (a USB-MIDI interface, or a hand-wired FT232RL serial adapter at 31250 baud: +5V/220 ohm to DIN 4, TXD/220 ohm to DIN 5, GND to DIN 2, raw .syx). Hold FUNC at power-on, TRIG 4 (OS UPGRADE), send the owner's stock .syx."
+    },
+    "research": [
+      {
+        "label": "rytm-fw-re",
+        "url": "https://github.com/ethernet8023/rytm-fw-re",
+        "note": "Static analysis of OS 1.74: format, boot contract, startup-menu recovery, display pipeline, plus a from-source replacement OS. Hardware-verified: flashed over USB, booted (display + memory probe), recovered to stock 1.74 over MIDI DIN via a hand-wired FT232RL adapter. No firmware hosted."
+      },
+      {
+        "label": "elektron-firmware-tool",
+        "url": "https://github.com/mischa85/elektron-firmware-tool",
+        "note": "Writer. Verified on OS 1.74: unchanged repack is byte-identical to the stock file (sysex re-encode and aPLib recompression included); section replacement round-trips exactly on re-extract."
+      },
+      {
+        "label": "rytm-mods-src",
+        "url": "https://github.com/Iced-Cream/rytm-mods-src",
+        "note": "MrScruff's OS 1.73 mod build, published with permission. make verify rebuilds the stock .syx byte for byte and asserts that only MAIN OS changes; eight of its twelve mods are marked hardware-verified by their author. No firmware hosted."
+      },
+      {
+        "label": "rytm-mods-boot-report",
+        "url": "https://github.com/Iced-Cream/rytm-mods-boot-report",
+        "note": "Stock OS 1.73 .syx rebuilt byte-identical by elektron-firmware-tool (matching SHA-256). A build of rytm-mods-src cf5ac006 then booted on an MKII with 0008-filter-hz working, and the stock .syx restored it. Also shows 1.74 to 1.73 over USB and DIN. Hashes and photos only."
+      },
+      {
+        "label": "elekloader core-ar2",
+        "url": "https://github.com/irpina/elekloader/tree/main/mods/core-ar2",
+        "note": "Device profile and core for OS 1.73: elekloader's Digitakt mk1 core built with the Rytm's addresses. Byte-exact writer, flash limit and DDR area evidenced; boot, tick, draw, key, encoder, SETTINGS and render events run on a unit. No firmware hosted."
+      },
+      {
+        "label": "rytm-mods-boot-report: core",
+        "url": "https://github.com/Iced-Cream/rytm-mods-boot-report/blob/main/CORE_REPORT.md",
+        "note": "Hardware report for the core: builds HM01 (core + hello-marker) and HC01 (core + hooks-check) on OS 1.73, every event observed, plus the DDR-area canary and render-site probes from rytm-mods-src's elemod branch. Hashes and photos only."
+      },
+      {
+        "label": "rytm-emu",
+        "url": "https://github.com/trigcondition/rytm-emu",
+        "note": "Emulator for the Analog Rytm and Analog Four, MKI and MKII (a fork of rouletrro, MIT). Boots stock Rytm MKII OS 1.73 and builds patched from it headless or in a window, with the analog voices stubbed. No firmware hosted."
+      },
+      {
+        "label": "rytm2_mods",
+        "url": "https://github.com/Iced-Cream/rytm2_mods",
+        "note": "All eleven of rytm-mods-src's OS 1.73 mods ported to elemod for core-ar2, MrScruff's code unchanged and checked label by label against his build; each confirmed on a unit. Release v1.0. No firmware hosted."
+      }
+    ],
+    "sdk": {
+      "platform": "elemod",
+      "modules": "sdk/analog-rytm-mkii/modules",
+      "catalog": null,
+      "guide": "sdk/machines/analog-rytm-mkii/README.md",
+      "core": {
+        "version": "0.7",
+        "path": "sdk/analog-rytm-mkii/core-profile"
+      },
+      "toolchain": "m68k-linux-gnu (or m68k-elf) GCC and binutils for ColdFire, and elekloader's builder: Modwerk's base with its own core, and the owner's exact OS 1.74 .syx.",
+      "budgets": [
+        {
+          "name": "Shared mod memory",
+          "unit": "bytes",
+          "value": 3866624,
+          "note": "DDR 0x47B50000–0x47F00000 (3.7 MiB) for the core and every mod of a set on base 0.7.1 or later; a 0.7 base keeps 128 KiB at 0x47BE0000. On one unit, fills around the old area read back intact and RAM-booted sets placed from 0x47B50000 ran (17 November 2026). Not tested: a flashed set, a second unit."
+        },
+        {
+          "name": "Core image",
+          "unit": "bytes",
+          "value": 29311,
+          "note": "The base's plain variant (1ff3ad57), for a set with no send effect or digital voice machine: 19,743 bytes .run plus 9,568 .bss, and a 110-byte .boot copier. Release bases leave the runtime loader out (development bases only, until sdk/runtime is GPL-2.0-or-later)."
+        },
+        {
+          "name": "Core image with the send bus",
+          "unit": "bytes",
+          "value": 52809,
+          "note": "The base's send-bus variant (9e3a63be), for a set with a send effect: 40,941 bytes .run plus 11,868 bytes .bss. It reserves no work area: the effect that runs works in the shared area the modules leave free (CHORUS and FLANGER ask for 16 KB, PHASER none)."
+        },
+        {
+          "name": "Core image with the digital voices",
+          "unit": "bytes",
+          "value": 35091,
+          "note": "The base's voices variant (93c5cf27), for a set with a digital voice machine and no send effect: send-bus's digital voices without the send bus, its pages, its clock or the FX list, 24,059 bytes .run plus 11,032 bytes .bss."
+        }
+      ]
+    },
+    "deviceMaintainers": [
+      "npp1993"
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "analog-rytm-mki",
+    "order": 90,
+    "name": "Analog Rytm",
+    "family": "elektron",
+    "status": "research",
+    "summary": "OS 1.74 rebuilt in the browser builder (ELE2); the Modwerk base passed on a unit and ten MKII modules ran on it; site builds wait for an Elekloader release with the MKI.",
+    "steps": {
+      "format": "done",
+      "rebuild": "done",
+      "boot": "done",
+      "core": "started",
+      "mods": "open"
+    },
+    "stack": {
+      "base": "started",
+      "link": "open",
+      "flash": "open",
+      "loader": "open",
+      "status": "open",
+      "diagnostics": "open",
+      "tools": "open"
+    },
+    "art": {
+      "body": "wide",
+      "encoders": 8,
+      "trigs": 16,
+      "pads": 12
+    },
+    "variants": [
+      "MKI"
+    ],
+    "firmware": {
+      "releases": [
+        {
+          "version": "1.74",
+          "files": [
+            {
+              "name": "Analog-Rytm_OS1.74.syx",
+              "sha256": "4f0d59051b4b3ac01f336639918ceb8186e0ae1a1abf2ed9bc028b8718514cff"
+            }
+          ]
+        }
+      ],
+      "flash": "Elektron Transfer over USB: set MIDI IN and OUT to the device, drop the .syx on and press YES on the device. It restarts by itself.",
+      "recovery": "Recovery mode is MIDI DIN ONLY: the startup menu does not take USB. Hold FUNC at power-on, TRIG 4 (OS UPGRADE), and send the owner's stock .syx over MIDI DIN from a USB-MIDI interface plugged straight into the Rytm's MIDI IN (Transfer cannot send in the startup menu; a paced sender works, docs/RYTM_MKI_OS_RESEARCH.md)."
+    },
+    "research": [
+      {
+        "label": "rytm-emu MK1 port notes",
+        "url": "https://github.com/trigcondition/rytm-emu/blob/main/docs/MK1-PORT.md",
+        "note": "Rytm MKI OS 1.74 and A4 MKI 1.56 in an emulator: ELE2 header, MCF5441x, NOR flash, 122x32 LCD, full-speed USB. Boots stock 1.74 to the main screen. No firmware hosted."
+      },
+      {
+        "label": "elektron-firmware-tool",
+        "url": "https://github.com/mischa85/elektron-firmware-tool",
+        "note": "Documents the SysEx transport, ELE2 container and aPLib codec that Modwerk's ele2.ts reads and rebuilds (docs/RYTM_MKI_OS_RESEARCH.md). No firmware hosted."
+      }
+    ],
+    "sdk": {
+      "platform": "elemod",
+      "modules": "sdk/analog-rytm-mki/modules",
+      "catalog": null,
+      "guide": "sdk/machines/analog-rytm-mki/README.md",
+      "core": {
+        "version": "0.7",
+        "path": "sdk/analog-rytm-mki/core-profile"
+      },
+      "toolchain": "m68k-linux-gnu (or m68k-elf) GCC and binutils for ColdFire, and elekloader's builder with the Analog Rytm MKI device (elekloader/elekloader#351, awaiting a release): Modwerk's MKI base, from core-ar2 0.7's source at the MKI's addresses, and the owner's exact MKI OS 1.74 .syx.",
+      "budgets": [
+        {
+          "name": "Shared mod memory",
+          "unit": "bytes",
+          "value": 131072,
+          "note": "DDR 0x47BE0000–0x47C00000, shared by the core and every mod; a boot-time canary over 0x47B00000–0x47F00000 read back intact on a unit (MW02, 8 November 2026)."
+        },
+        {
+          "name": "Core image",
+          "unit": "bytes",
+          "value": 12064,
+          "note": "Modwerk's MKI base, plain variant: 10,696 bytes .run plus 1,368 bytes .bss in the shared area, and a 100-byte .boot copier. The link check measures each selected module set."
+        }
+      ]
+    },
+    "deviceMaintainers": [
+      "npp1993"
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "analog-four-mkii",
+    "order": 100,
+    "name": "Analog Four",
+    "family": "elektron",
+    "status": "research",
+    "summary": "OS 1.56 rebuilds byte-identically, modified builds run on hardware and MIDI DIN restores stock. The beta build preview uses the Modwerk base built from core-a4 0.5 source.",
+    "steps": {
+      "format": "done",
+      "rebuild": "done",
+      "boot": "done",
+      "core": "done",
+      "mods": "open"
+    },
+    "stack": {
+      "base": "open",
+      "link": "open",
+      "flash": "open",
+      "loader": "open",
+      "status": "open",
+      "diagnostics": "open",
+      "tools": "open"
+    },
+    "art": {
+      "body": "wide",
+      "encoders": 10,
+      "trigs": 16
+    },
+    "variants": [
+      "MKII"
+    ],
+    "firmware": {
+      "releases": [
+        {
+          "version": "1.56",
+          "files": [
+            {
+              "name": "Analog-Four_MKII_OS1.56.syx",
+              "sha256": "5aea489db3e747547f71d5e08a2d20253149fe6258defad60306402d2fc23cb5"
+            }
+          ]
+        }
+      ],
+      "flash": "Elektron Transfer over USB: set MIDI IN and OUT to the device, drop the .syx on and press YES on the device. It restarts by itself.",
+      "recovery": "Recovery mode is MIDI DIN only, as on the Analog Rytm MKII: hold FUNC at power-on for the STARTUP menu, press TRIG 4 (OS UPGRADE) and send the owner's stock .syx over MIDI DIN (a USB-MIDI interface or a serial adapter at 31250 baud), not USB."
+    },
+    "research": [
+      {
+        "label": "elektron-firmware-tool",
+        "url": "https://github.com/mischa85/elektron-firmware-tool",
+        "note": "Container and SysEx transport. OS 1.56 unpacks to five sections (meta, bootstrap, FPGA, packed main OS, ARM) with every checksum valid, and an unchanged repack is byte-identical to the stock file."
+      },
+      {
+        "label": "elekloader analog-four-mk2",
+        "url": "https://github.com/irpina/elekloader/blob/main/elekloader/devices/analog_four_mk2.py",
+        "note": "Device profile for OS 1.56: the Analog Rytm MKII's platform, OS entry and bootstrap loader matched instruction for instruction; the writer rebuilds the stock file byte for byte; flash limit, no protected range and the mods' DDR area evidenced; DIN recovery checked on a unit. No firmware hosted."
+      },
+      {
+        "label": "elekloader core-a4",
+        "url": "https://github.com/irpina/elekloader/tree/main/mods/core-a4",
+        "note": "core-ar2 on OS 1.56 (irpina/elekloader#180). On a unit: HC56 ran every event; SC56 kept mod storage through saves, loads and power cycles; CA56 left the mods' area intact; PA56 (core 0.2) passed the parameter page checks; stock 1.56 restored it. No firmware hosted."
+      },
+      {
+        "label": "analog-emu",
+        "url": "https://github.com/Iced-Cream/analog-emu",
+        "note": "rytm-emu fork that boots stock Analog Four MKII OS 1.56 to its main UI, headless or in a window, with the analog voices stubbed; used for the core's emulator checks before each hardware run. No firmware hosted."
+      }
+    ],
+    "sdk": {
+      "platform": "elemod",
+      "modules": "sdk/analog-four-mkii/modules",
+      "catalog": null,
+      "guide": "sdk/machines/analog-four-mkii/README.md",
+      "core": {
+        "version": "0.2",
+        "path": "sdk/analog-four-mkii/core-profile"
+      },
+      "toolchain": "m68k-elf GCC 16.2.0 and binutils 2.47. Build the Modwerk base with npm run machine:base and the owner's exact OS 1.56 file.",
+      "budgets": [
+        {
+          "name": "Shared mod memory",
+          "unit": "bytes",
+          "value": 131072,
+          "note": "DDR 0x47BE0000–0x47C00000, shared by the core and every mod; a fill of the area and its neighbouring gaps read back intact on a unit through normal use and a power cycle (elekloader ddr-canary-a4)."
+        },
+        {
+          "name": "Core image",
+          "unit": "bytes",
+          "value": 43384,
+          "note": "The base has 43,384 bytes of code and data. A standalone link uses 43,472 bytes including overhead."
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "analog-four-mki",
+    "order": 110,
+    "name": "Analog Four",
+    "family": "elektron",
+    "status": "open",
+    "summary": "The original Four. No public firmware research yet.",
+    "steps": {
+      "format": "open",
+      "rebuild": "open",
+      "boot": "open",
+      "core": "open",
+      "mods": "open"
+    },
+    "stack": {
+      "base": "open",
+      "link": "open",
+      "flash": "open",
+      "loader": "open",
+      "status": "open",
+      "diagnostics": "open",
+      "tools": "open"
+    },
+    "art": {
+      "body": "wide",
+      "encoders": 10,
+      "trigs": 16
+    },
+    "variants": [
+      "MKI"
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "analog-keys",
+    "order": 120,
+    "name": "Analog Keys",
+    "family": "elektron",
+    "status": "research",
+    "summary": "OS 1.56 is an ELE2 image whose MAIN OS section rebuilds byte-identically. A modified OS boots: ours in rytm-emu, and a third party's on A4/Keys MK1 hardware, 2026-10-17.",
+    "steps": {
+      "format": "done",
+      "rebuild": "done",
+      "boot": "done",
+      "core": "open",
+      "mods": "open"
+    },
+    "stack": {
+      "base": "open",
+      "link": "open",
+      "flash": "open",
+      "loader": "open",
+      "status": "open",
+      "diagnostics": "open",
+      "tools": "open"
+    },
+    "art": {
+      "body": "keys",
+      "encoders": 10,
+      "trigs": 16
+    },
+    "firmware": {
+      "releases": [
+        {
+          "version": "1.56",
+          "files": [
+            {
+              "name": "Analog-Four_Analog-Keys_OS1.56.syx",
+              "sha256": "cda4459d14bfba40635440ad9dfa8fc183e5317e5e3ffa7116704f307fdf7010"
+            }
+          ]
+        }
+      ],
+      "flash": "Elektron Transfer over USB: set MIDI IN and OUT to the device, drop the .syx and press YES on the unit. Or from the STARTUP menu: hold FUNC at power-on, choose OS UPGRADE with TRIG 4, and send the .syx from Transfer's LEGACY OS UPGRADE mode over MIDI DIN.",
+      "recovery": "Hold FUNC at power-on to reach the STARTUP menu and send the owner's stock .syx over MIDI DIN; the startup menu does not enumerate USB, so the DIN path is required. Do not power the unit off until it has finished the bootstrap upgrade that follows the first restart after some upgrades. Elektron states the Analog Keys cannot be downgraded below OS 1.1."
+    },
+    "research": [
+      {
+        "label": "elektron-firmware-tool",
+        "url": "https://github.com/mischa85/elektron-firmware-tool",
+        "note": "MIT. Reads, verifies, extracts and rewrites this image's ELE2 container and Adler-32 section checksum unchanged; a verbatim section repack is byte-identical to stock OS 1.56. No firmware hosted."
+      },
+      {
+        "label": "AE-analog-four-mods",
+        "url": "https://github.com/hugz202/AE-analog-four-mods",
+        "note": "Mods for the Analog Four / Keys MK1 on OS 1.56: verified symbol map, free-space registry, byte-checked build, and a modded OS booted on MK1 hardware on 2026-10-17. Supplies the boot step's evidence. No firmware hosted."
+      },
+      {
+        "label": "rytm-emu",
+        "url": "https://github.com/trigcondition/rytm-emu",
+        "note": "MIT. Boots stock OS 1.56 for the Analog Four MKI and the Analog Keys to its main screen, headless or in a window. Our local branch adds DTEMU_PROFILE to run a modified image by name; nothing pushed."
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "analog-heat",
+    "order": 130,
+    "name": "Analog Heat",
+    "family": "elektron",
+    "status": "open",
+    "summary": "Stereo analog sound processor. No public firmware research yet.",
+    "steps": {
+      "format": "open",
+      "rebuild": "open",
+      "boot": "open",
+      "core": "open",
+      "mods": "open"
+    },
+    "stack": {
+      "base": "open",
+      "link": "open",
+      "flash": "open",
+      "loader": "open",
+      "status": "open",
+      "diagnostics": "open",
+      "tools": "open"
+    },
+    "art": {
+      "body": "box",
+      "encoders": 0,
+      "trigs": 0,
+      "knobs": 8
+    },
+    "variants": [
+      "MKI",
+      "MKII",
+      "+FX"
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "model-samples",
+    "order": 140,
+    "name": "Model:Samples",
+    "family": "elektron",
+    "status": "open",
+    "summary": "Six-track sample groovebox. No public firmware research yet.",
+    "steps": {
+      "format": "open",
+      "rebuild": "open",
+      "boot": "open",
+      "core": "open",
+      "mods": "open"
+    },
+    "stack": {
+      "base": "open",
+      "link": "open",
+      "flash": "open",
+      "loader": "open",
+      "status": "open",
+      "diagnostics": "open",
+      "tools": "open"
+    },
+    "art": {
+      "body": "model",
+      "encoders": 0,
+      "trigs": 16,
+      "pads": 6,
+      "knobs": 6
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "model-cycles",
+    "order": 150,
+    "name": "Model:Cycles",
+    "family": "elektron",
+    "status": "preview",
+    "summary": "Six-track FM groovebox. Modwerk's own base runs on units, built in the browser from your OS 1.13 file and sent over USB.",
+    "steps": {
+      "format": "done",
+      "rebuild": "done",
+      "boot": "done",
+      "core": "done",
+      "mods": "done"
+    },
+    "stack": {
+      "base": "done",
+      "link": "done",
+      "flash": "done",
+      "loader": "done",
+      "status": "started",
+      "diagnostics": "started",
+      "tools": "done"
+    },
+    "art": {
+      "body": "model",
+      "encoders": 0,
+      "trigs": 16,
+      "pads": 6,
+      "knobs": 6
+    },
+    "firmware": {
+      "releases": [
+        {
+          "version": "1.13",
+          "files": [
+            {
+              "name": "model-cycles_OS1.13.syx",
+              "sha256": "44fe586269631a0ca7da25a3383fc6733c314809505fc3cc52f1e0ed9800640c"
+            }
+          ]
+        }
+      ],
+      "flash": "Normal OS updates use Elektron Transfer with the owner's own stock OS file. The site builds Modwerk's Model:Cycles base and the chosen modules from that file, to download or send over USB.",
+      "recovery": "Hold FUNC while powering on for the STARTUP MENU, press TRIG 4 (OS UPGRADE), then send the owner's stock .syx to MIDI IN, the 3.5 mm TRS jack (a DIN interface through a TRS-to-DIN adapter); recovery mode does not use USB."
+    },
+    "research": [
+      {
+        "label": "elekloader core-mc",
+        "url": "https://github.com/elekloader/elekloader/tree/v0.11.0/mods/core-mc",
+        "note": "drumkilla's Model:Cycles core on irpina's hook bus: boot copier, UI hooks, firmware locations and ev_boot (0.3, Elekloader v0.11.0). The Modwerk base starts from its source."
+      },
+      {
+        "label": "elektron-firmware-tool",
+        "url": "https://github.com/mischa85/elektron-firmware-tool",
+        "note": "Documents the OS container, SysEx transport, packing and HMAC trailer, and reads Model:Cycles files. Its repack rebuilds the stock OS 1.13 file byte for byte."
+      },
+      {
+        "label": "Modded-Cycles",
+        "url": "https://github.com/18nelli18/Modded-Cycles",
+        "note": "Research notes, address map and emulated tests for Model:Cycles OS 1.13, modified builds flashed on units, and recovery through the startup menu with the stock file."
+      },
+      {
+        "label": "Model-TG",
+        "url": "https://github.com/TinyGregAudio/Model-TG",
+        "note": "Extensive modification of Model:Cycles OS 1.13, including a sampler machine, built and signed by its own flasher and run on units."
+      },
+      {
+        "label": "elektron-model-tweaks",
+        "url": "https://github.com/drumkilla/elektron-model-tweaks",
+        "note": "Byte-level tweaks for Model:Cycles and Model:Samples OS 1.13, each listing the original and the new bytes."
+      }
+    ],
+    "sdk": {
+      "platform": "elemod",
+      "modules": "sdk/model-cycles/modules",
+      "catalog": null,
+      "guide": "sdk/machines/model-cycles/README.md",
+      "core": {
+        "version": "0.3",
+        "path": "sdk/model-cycles/core-profile"
+      },
+      "toolchain": "m68k-elf GCC and binutils and the pinned Elekloader kit; firmware builds start from the owner's exact OS 1.13 .syx.",
+      "budgets": [
+        {
+          "name": "Shared mod memory",
+          "unit": "bytes",
+          "value": 262144,
+          "note": "Model:Cycles DDR region 0x47E00000–0x47E40000, shared by core and linked mods."
+        },
+        {
+          "name": "Core image",
+          "unit": "bytes",
+          "value": 180517,
+          "note": "Pinned Modwerk base: 55161 bytes .run plus 125356 bytes .bss (and 94 bytes .boot): the link, the audio load, the log, the runtime loader (its 64 KiB pool and 32 KiB staging), the machine table, its switches and params, voice hooks and the sound word, read from the build and the loader."
+        }
+      ]
+    },
+    "deviceMaintainers": [
+      "durchgemacht"
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "machinedrum",
+    "order": 160,
+    "name": "Machinedrum",
+    "family": "elektron",
+    "status": "open",
+    "summary": "Classic digital drum machine. No public firmware research yet.",
+    "steps": {
+      "format": "open",
+      "rebuild": "open",
+      "boot": "open",
+      "core": "open",
+      "mods": "open"
+    },
+    "stack": {
+      "base": "open",
+      "link": "open",
+      "flash": "open",
+      "loader": "open",
+      "status": "open",
+      "diagnostics": "open",
+      "tools": "open"
+    },
+    "art": {
+      "body": "wide",
+      "encoders": 8,
+      "trigs": 16
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "monomachine",
+    "order": 170,
+    "name": "Monomachine",
+    "family": "elektron",
+    "status": "open",
+    "summary": "Classic six-track synthesizer. No public firmware research yet.",
+    "steps": {
+      "format": "open",
+      "rebuild": "open",
+      "boot": "open",
+      "core": "open",
+      "mods": "open"
+    },
+    "stack": {
+      "base": "open",
+      "link": "open",
+      "flash": "open",
+      "loader": "open",
+      "status": "open",
+      "diagnostics": "open",
+      "tools": "open"
+    },
+    "art": {
+      "body": "wide",
+      "encoders": 8,
+      "trigs": 16
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "zoom-ms-70cdr",
+    "order": 200,
+    "name": "MS-70CDR",
+    "family": "zoom",
+    "status": "preview",
+    "summary": "Main target of ZoomMultistompZDL: about 30 custom effects, NAM and cab loaders and a patch editor, tested on firmware 2.10. Modwerk lists its effects built with no Zoom code, starting with Loop.",
+    "steps": {
+      "format": "done",
+      "load": "done",
+      "mods": "done"
+    },
+    "stack": {
+      "base": "started",
+      "link": "done",
+      "flash": "done",
+      "loader": "started",
+      "status": "done",
+      "diagnostics": "started",
+      "tools": "started"
+    },
+    "art": {
+      "body": "pedal",
+      "encoders": 0,
+      "trigs": 0,
+      "knobs": 3
+    },
+    "firmware": {
+      "releases": [
+        {
+          "version": "2.10",
+          "files": []
+        }
+      ],
+      "flash": "Effects install over USB from the pedal page, or with Zoom Effect Manager 2.3.3 or later; the OS is not modified.",
+      "recovery": "Remove the effect in Effect Manager. If a bad effect freezes the pedal at boot, run All Initialize (hold the leftmost knob while powering on), then remove the effect."
+    },
+    "research": [
+      {
+        "label": "ZoomMultistompZDL",
+        "url": "https://github.com/themanro/ZoomMultistompZDL",
+        "note": "MIT. ZDL linker, ABI notes, DSP safety rules, effects, NAM/cab template loaders, Web MIDI patch editor, Ziddle emulator tests."
+      },
+      {
+        "label": "repeat98/ZoomMultistompZDL",
+        "url": "https://github.com/repeat98/ZoomMultistompZDL",
+        "note": "The upstream reverse-engineered toolchain the project builds on."
+      },
+      {
+        "label": "MIDISTOMP",
+        "url": "https://github.com/matujuice/zoom-ms-midistomp",
+        "note": "MIT, by Luca Matturro, and Modwerk's base. Custom firmware built from Zoom's MS-70CDR 2.10; v2.0 (November 2026) raises the patch DSP limit from 225 to 300 and adds parallel routing, a perform mode, a looper and MIDI clock sync."
+      },
+      {
+        "label": "Matujuice ZDL effects pack",
+        "url": "https://github.com/matujuice/zoom-ms-zdl-effects-pack",
+        "note": "MIT. 17 effects for synths and drum machines, built with ZoomMultistompZDL's linker; tested on an MS-60B running MS-50G firmware. The tempo-synced ones need MIDISTOMP."
+      }
+    ],
+    "sdk": {
+      "platform": "zdl",
+      "modules": "sdk/zoom/modules",
+      "catalog": null,
+      "guide": "sdk/machines/zoom-ms-70cdr/README.md",
+      "core": null,
+      "toolchain": "TI's C6000 compiler 8.5.0.LTS and ZoomMultistompZDL's linker with Leemuzhko's runtime (own_runtime), so a built effect carries no code from Zoom's effects.",
+      "budgets": [
+        {
+          "name": "Patch DSP",
+          "unit": "percent",
+          "value": 225,
+          "note": "The DSP cost the pedal adds up per patch: Zoom's 2.10 refuses an effect between 224.4 and 228.4 (measured); MIDISTOMP 2.0 raises the limit to 300."
+        },
+        {
+          "name": "Effect slots",
+          "unit": "slots",
+          "value": 6,
+          "note": "Effects in one patch."
+        },
+        {
+          "name": "Effect file",
+          "unit": "bytes",
+          "value": 32126,
+          "note": "The largest effect file proven to load on the MS-70CDR 2.10."
+        },
+        {
+          "name": "Code and constants",
+          "unit": "bytes",
+          "value": 30032,
+          "note": "An effect's .text and .const together: the measured load boundary (Leemuzhko's findings)."
+        }
+      ]
+    },
+    "deviceReviewers": [
+      2836170
+    ],
+    "deviceMaintainers": [
+      "themanro"
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "zoom-ms-50g",
+    "order": 210,
+    "name": "MS-50G",
+    "family": "zoom",
+    "status": "research",
+    "summary": "Same ZDL format. NAM and cab effects confirmed by a user on firmware 3.10; the 22-effect pack is unconfirmed.",
+    "steps": {
+      "format": "done",
+      "load": "done",
+      "mods": "open"
+    },
+    "stack": {
+      "base": "open",
+      "link": "open",
+      "flash": "open",
+      "loader": "open",
+      "status": "open",
+      "diagnostics": "open",
+      "tools": "open"
+    },
+    "art": {
+      "body": "pedal",
+      "encoders": 0,
+      "trigs": 0,
+      "knobs": 3
+    },
+    "firmware": {
+      "releases": [
+        {
+          "version": "3.10",
+          "files": []
+        }
+      ],
+      "flash": "Effects are installed with Zoom Effect Manager 2.3.3 or later over USB; the OS is not modified.",
+      "recovery": "Remove the effect in Effect Manager. If a bad effect freezes the pedal at boot, run All Initialize (hold the leftmost knob while powering on), then remove the effect."
+    },
+    "research": [
+      {
+        "label": "ZoomMultistompZDL",
+        "url": "https://github.com/themanro/ZoomMultistompZDL",
+        "note": "MIT. ZDL linker, ABI notes, DSP safety rules, effects, NAM/cab template loaders, Web MIDI patch editor, Ziddle emulator tests."
+      },
+      {
+        "label": "repeat98/ZoomMultistompZDL",
+        "url": "https://github.com/repeat98/ZoomMultistompZDL",
+        "note": "The upstream reverse-engineered toolchain the project builds on."
+      },
+      {
+        "label": "Issue #5",
+        "url": "https://github.com/themanro/ZoomMultistompZDL/issues/5",
+        "note": "MS-50G 3.10: NAM full rate and Eco, CabIR and patch editor writes reported working."
+      },
+      {
+        "label": "MIDISTOMP",
+        "url": "https://github.com/matujuice/zoom-ms-midistomp",
+        "note": "MIT, by Luca Matturro, and Modwerk's base. Its releases are built from the MS-70CDR's 2.10 and answer as one, so Modwerk never flashes them onto this pedal (no firmware flips) and waits for a build from its own OS. v2.0 raises the patch DSP limit to 300 and adds routing, a looper and MIDI clock."
+      },
+      {
+        "label": "Matujuice ZDL effects pack",
+        "url": "https://github.com/matujuice/zoom-ms-zdl-effects-pack",
+        "note": "MIT. 17 effects for synths and drum machines, built with ZoomMultistompZDL's linker; tested on an MS-60B running MS-50G firmware. The tempo-synced ones need MIDISTOMP."
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "zoom-ms-60b",
+    "order": 220,
+    "name": "MS-60B",
+    "family": "zoom",
+    "status": "research",
+    "summary": "Same ZDL family; custom effects unconfirmed on stock MS-60B firmware.",
+    "steps": {
+      "format": "done",
+      "load": "open",
+      "mods": "open"
+    },
+    "stack": {
+      "base": "open",
+      "link": "open",
+      "flash": "open",
+      "loader": "open",
+      "status": "open",
+      "diagnostics": "open",
+      "tools": "open"
+    },
+    "art": {
+      "body": "pedal",
+      "encoders": 0,
+      "trigs": 0,
+      "knobs": 3
+    },
+    "research": [
+      {
+        "label": "ZoomMultistompZDL",
+        "url": "https://github.com/themanro/ZoomMultistompZDL",
+        "note": "MIT. ZDL linker, ABI notes, DSP safety rules, effects, NAM/cab template loaders, Web MIDI patch editor, Ziddle emulator tests."
+      },
+      {
+        "label": "repeat98/ZoomMultistompZDL",
+        "url": "https://github.com/repeat98/ZoomMultistompZDL",
+        "note": "The upstream reverse-engineered toolchain the project builds on."
+      },
+      {
+        "label": "MIDISTOMP",
+        "url": "https://github.com/matujuice/zoom-ms-midistomp",
+        "note": "MIT, by Luca Matturro, and Modwerk's base. Its releases are built from the MS-70CDR's 2.10 and answer as one, so Modwerk never flashes them onto this pedal (no firmware flips) and waits for a build from its own OS. v2.0 raises the patch DSP limit to 300 and adds routing, a looper and MIDI clock."
+      },
+      {
+        "label": "Matujuice ZDL effects pack",
+        "url": "https://github.com/matujuice/zoom-ms-zdl-effects-pack",
+        "note": "MIT. 17 effects for synths and drum machines, built with ZoomMultistompZDL's linker; tested on an MS-60B running MS-50G firmware. The tempo-synced ones need MIDISTOMP."
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "zoom-g1on",
+    "order": 230,
+    "name": "G1on series",
+    "family": "zoom",
+    "status": "research",
+    "summary": "Same ZDL family. NAM loader effects reported working on a G1Xon 1.21; other models unconfirmed.",
+    "steps": {
+      "format": "done",
+      "load": "started",
+      "mods": "open"
+    },
+    "stack": {
+      "base": "open",
+      "link": "open",
+      "flash": "open",
+      "loader": "open",
+      "status": "open",
+      "diagnostics": "open",
+      "tools": "open"
+    },
+    "art": {
+      "body": "floor",
+      "encoders": 0,
+      "trigs": 0,
+      "knobs": 1
+    },
+    "variants": [
+      "G1on",
+      "G1Xon",
+      "B1on",
+      "B1Xon"
+    ],
+    "firmware": {
+      "releases": [
+        {
+          "version": "1.21",
+          "files": []
+        }
+      ],
+      "flash": "Effects are installed with Zoom Effect Manager 2.3.3 or later over USB; the OS is not modified.",
+      "recovery": "Remove the effect in Effect Manager. If a bad effect freezes the pedal at boot, run All Initialize (hold the leftmost knob while powering on), then remove the effect."
+    },
+    "research": [
+      {
+        "label": "ZoomMultistompZDL",
+        "url": "https://github.com/themanro/ZoomMultistompZDL",
+        "note": "MIT. ZDL linker, ABI notes, DSP safety rules, effects, NAM/cab template loaders, Web MIDI patch editor, Ziddle emulator tests."
+      },
+      {
+        "label": "repeat98/ZoomMultistompZDL",
+        "url": "https://github.com/repeat98/ZoomMultistompZDL",
+        "note": "The upstream reverse-engineered toolchain the project builds on."
+      },
+      {
+        "label": "Issue #6",
+        "url": "https://github.com/themanro/ZoomMultistompZDL/issues/6",
+        "note": "G1Xon 1.21: NAM loader effects work; the patch editor reads banks only up to E."
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "zoom-g1-four",
+    "order": 240,
+    "name": "G1 FOUR",
+    "family": "zoom",
+    "status": "research",
+    "summary": "A ZD2 pedal, not the ZDL family. A clean-room effect with no Zoom bytes runs on firmware 2.00 and is removed again. Modwerk lists no ZD2 effects yet.",
+    "steps": {
+      "format": "done",
+      "load": "done",
+      "mods": "open"
+    },
+    "stack": {
+      "base": "open",
+      "link": "open",
+      "flash": "open",
+      "loader": "open",
+      "status": "open",
+      "diagnostics": "open",
+      "tools": "open"
+    },
+    "art": {
+      "body": "floor",
+      "encoders": 0,
+      "trigs": 0
+    },
+    "firmware": {
+      "releases": [
+        {
+          "version": "2.00",
+          "files": []
+        }
+      ],
+      "flash": "Effects (.ZD2) are installed over USB MIDI with the pedal's own file commands (zoom-zt2) or with Zoom's Guitar Lab; the OS is not modified.",
+      "recovery": "Turn autosave off and keep custom effects out of saved patches. A crashing effect is cleared by a power cycle, which loads the last saved patch; then remove its file and effect-list record. Never power-cycle during a file transfer."
+    },
+    "research": [
+      {
+        "label": "Zoom-G1Four-Custom-Fx",
+        "url": "https://github.com/Blindsmyth/Zoom-G1Four-Custom-Fx",
+        "note": "MIT, by Blindsmyth. A clean-room gain built with Stomphacks' pipeline, Tape Chorus grafted onto a stock effect, G1 FOUR ABI notes, safety rules and a dated hardware test log on firmware 2.00."
+      },
+      {
+        "label": "zoom-zt2",
+        "url": "https://github.com/mungewell/zoom-zt2",
+        "note": "MIT, by mungewell. SysEx file and effect-list tools for the ZD2 pedals; its README reports G1 FOUR testing."
+      },
+      {
+        "label": "Stomphacks",
+        "url": "https://github.com/thammer/stomphacks",
+        "note": "MIT, by Thomas Hammer. ZD2 effects from C with no Zoom bytes, for the MS Plus series; its pipeline and gain kernel also run on the G1 FOUR. Safety rules and an effect-author ID ledger."
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lxr-02",
+    "order": 300,
+    "name": "LXR-02",
+    "family": "erica",
+    "status": "research",
+    "summary": "Six-voice drum synthesizer. Erica Synths published its firmware and bootloader source under GPL-3.0 in October 2026. Modwerk has no base or mods for it yet.",
+    "steps": {
+      "source": "started",
+      "boot": "open",
+      "core": "open",
+      "mods": "open"
+    },
+    "stack": {
+      "base": "open",
+      "link": "open",
+      "flash": "open",
+      "loader": "open",
+      "status": "open",
+      "diagnostics": "open",
+      "tools": "open"
+    },
+    "art": {
+      "body": "compact",
+      "encoders": 4,
+      "trigs": 16,
+      "fader": true
+    },
+    "research": [
+      {
+        "label": "erica-synths/lxr-desktop-app",
+        "url": "https://github.com/erica-synths/lxr-desktop-app",
+        "note": "GPL-3.0-only. The STM32F765 firmware: voices, FX, sequencer, MIDI, SD storage and UI, with CMake, Arm GCC and the SD-card update image tool."
+      },
+      {
+        "label": "erica-synths/lxr-desktop-bootloader",
+        "url": "https://github.com/erica-synths/lxr-desktop-bootloader",
+        "note": "GPL-3.0-only. The SD-card updater in flash sector 0, which firmware updates never change."
+      },
+      {
+        "label": "Erica Synths: LXR-02 goes open source",
+        "url": "https://www.ericasynths.lv/news/post/lxropen/",
+        "note": "The release announcement. Erica Synths supports only its own firmware; modified firmware is installed at the owner's risk."
+      },
+      {
+        "label": "LICHOMAT",
+        "url": "https://github.com/isthar/lxr-desktop-app",
+        "note": "Unofficial custom firmware for the Erica Synths LXR-02, built on the published source (GPL-3.0): microtiming, groove and velocity templates, a pattern generator and a reverb, with a desktop emulator and a VST3/AU plugin. In development; not yet tested on hardware."
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "zoom-ms-200d-plus",
+    "order": 310,
+    "name": "MS-200D+",
+    "family": "zoom",
+    "status": "open",
+    "summary": "A ZD2 pedal (stock effects are .ZD2 files); custom effects are not started. Its patch SysEx protocol (PTCF/EDTB) is read, decoded and written on hardware, the write confirmed through a power cycle.",
+    "steps": {
+      "format": "open",
+      "load": "open",
+      "mods": "open"
+    },
+    "stack": {
+      "base": "open",
+      "link": "started",
+      "flash": "open",
+      "loader": "open",
+      "status": "open",
+      "diagnostics": "open",
+      "tools": "open"
+    },
+    "art": {
+      "body": "pedal",
+      "encoders": 0,
+      "trigs": 0,
+      "knobs": 3
+    },
+    "research": [
+      {
+        "label": "thammer/zoom-explorer",
+        "url": "https://github.com/thammer/zoom-explorer",
+        "note": "MIT, by Thomas Hammer. The EDTB chunk's byte-reversed bitstream layout (on/off, 29-bit effect id, per-slot parameters) and its encoder, which this pedal's write path ports from, round-trip verified byte-identical across a full factory patch library before any hardware write."
+      },
+      {
+        "label": "mungewell/zoom-zt2",
+        "url": "https://github.com/mungewell/zoom-zt2",
+        "note": "MIT, by Simon Wood. decode_preset.py's Construct definitions for the PTCF/TXJ1/TXE1 patch container confirm the chunk layout read from this pedal; its SysEx tools are written for other ZD2 pedals and are not yet tried on this one."
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "zoom-g5n",
+    "order": 320,
+    "name": "G5n",
+    "family": "zoom",
+    "status": "open",
+    "summary": "A ZD2 pedal (stock effects are .ZD2 files); custom effects are not started. Its patch SysEx protocol (PTCF/EDTB) is read and written on hardware; slot write persistence is not yet isolated.",
+    "steps": {
+      "format": "open",
+      "load": "open",
+      "mods": "open"
+    },
+    "stack": {
+      "base": "open",
+      "link": "started",
+      "flash": "open",
+      "loader": "open",
+      "status": "open",
+      "diagnostics": "open",
+      "tools": "open"
+    },
+    "art": {
+      "body": "floor",
+      "encoders": 0,
+      "trigs": 0,
+      "knobs": 3
+    },
+    "research": [
+      {
+        "label": "thammer/zoom-explorer",
+        "url": "https://github.com/thammer/zoom-explorer",
+        "note": "MIT, by Thomas Hammer. The EDTB chunk's byte-reversed bitstream layout (on/off, 29-bit effect id, per-slot parameters) and its encoder, which this pedal's write path ports from, round-trip verified byte-identical across a full factory patch library before any hardware write."
+      },
+      {
+        "label": "mungewell/zoom-zt2",
+        "url": "https://github.com/mungewell/zoom-zt2",
+        "note": "MIT, by Simon Wood. decode_preset.py's Construct definitions for the PTCF/TXJ1/TXE1 patch container confirm the chunk layout read from this pedal; its SysEx tools are written for other ZD2 pedals and are not yet tried on this one."
+      }
+    ]
+  }
+]

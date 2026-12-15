@@ -1,0 +1,172 @@
+{
+ "schemaVersion": 1,
+ "moduleVersion": "1.1.6",
+ "core": "2.1",
+ "sourceCommit": "eeba4e989402ebf68005ff53f73e0e8cc4b39b85",
+ "compiler": {
+  "gcc": "m68k-elf-gcc (GCC) 16.2.0",
+  "assembler": "GNU assembler (GNU Binutils) 2.47.20260726",
+  "linker": "GNU ld (GNU Binutils) 2.47.20260726",
+  "node": "v24.16.0"
+ },
+ "scope": "Modwerk-compiled objects compared semantically with the native Elekloader build of the same sources; every one of the 63 feature selections per OS linked with the catalogue Core 2.1 through Modwerk, reversed order, the vendored browser kit and the native objects, and compared with the native MAIN.",
+ "passed": true,
+ "selections": 126,
+ "allSelectionsMatch": true,
+ "allModsMainSha256": {
+  "1.53": "33892f533ace12ad67448c8c1dc1f59c91d4f738aa4fca5d706ad71678300887",
+  "1.54": "b83ccb3f25847912116bd380d8ce21a7fe36a5f3f658ee6ed9e9192c9e239f1e"
+ },
+ "nativeReference": "Elekloader Core 2.1 native build of the same sources (digiemu build_dual full matrix); its all-mods SysEx are the files tested on hardware.",
+ "conflictAlignment": "Modwerk main declares conflicts added after the native reference was built (#629): cc-names digimono, note-accumulator digipoly, ram-machines digihealth, sample-tools digimono. They were copied into the native reference objects before comparison. Conflict lists are catalogue metadata and do not change any linked image.",
+ "objects": [
+  {
+   "id": "dt-support",
+   "os": "1.53",
+   "semanticParity": true,
+   "addedConflicts": [],
+   "recipeSha256": "f83f77e282c581c13895e2d484b4664c76fdaac55b0c9c5a543afc34f7770ecd",
+   "sourceTreeSha256": "bb512fd45792cdb493c261ea7c8609100328a9b581d0be46703f93acb94f67ef",
+   "exportedSha256": "2164a3bf1d89743189616127a5bc7e93743f2a691502d4750f517915fbd0180c"
+  },
+  {
+   "id": "machine-pages",
+   "os": "1.53",
+   "semanticParity": true,
+   "addedConflicts": [],
+   "recipeSha256": "c2f823b1fa419d14610af68fbe8e8ef9a64cb73dfc7d30ec7bd67b715298fd0d",
+   "sourceTreeSha256": "1c8fabc43d7e9b6da6cdce061712855594d30034233b2f70520f65f93c6f3354",
+   "exportedSha256": "93092ba38bf65583a3d436e3d8c560b0df0480477f81127fe9de7a3264ba38c6"
+  },
+  {
+   "id": "cc-names",
+   "os": "1.53",
+   "semanticParity": true,
+   "addedConflicts": [],
+   "recipeSha256": "31a361635d166225de46e567991353096c84153197b4ffe51fbf75b0116d2f39",
+   "sourceTreeSha256": "640d6cb708aec26d56aa8dffb3aea03a45b6184c245c54e5c859330b5d6ebc2f",
+   "exportedSha256": "fe2ba05cd83e00187a1c4e74504be99e62a0c4115ba841031ca221d620dc095c"
+  },
+  {
+   "id": "euclidean",
+   "os": "1.53",
+   "semanticParity": true,
+   "addedConflicts": [],
+   "recipeSha256": "72522179aad037d12e86f60339cb8d6c0915fa1a37353247caf44037edfc9506",
+   "sourceTreeSha256": "83ba583d9d5a0e21d9ed3cf9f07126a7e0394700c35d1269b86f9c46e0c9a0e9",
+   "exportedSha256": "98888434af4c54c851758de61a775672e02dceca62e6b66f93c041df8effd8f1"
+  },
+  {
+   "id": "midi-retrig",
+   "os": "1.53",
+   "semanticParity": true,
+   "addedConflicts": [],
+   "recipeSha256": "468e228a4cd8a20a8eaddb67e9f28d257f06953d78acfc2f3cee627d56824349",
+   "sourceTreeSha256": "eb83df66f5c131d869d3fb6c84e03ae0c5a30ba02d17619f11fca3c5ff1923da",
+   "exportedSha256": "ffe2e60aba95ae09df36ecc3d9e5d185c64e97f52fa02c1ff4ca84e9709486b9"
+  },
+  {
+   "id": "note-accumulator",
+   "os": "1.53",
+   "semanticParity": true,
+   "addedConflicts": [],
+   "recipeSha256": "f5ddcb47c343b41522b1fb4a19d8e15b89fa083b341cafca7e12afffcd58c5e0",
+   "sourceTreeSha256": "f31803054623a2e471c831452bb4c228197c13ce43a5213837fb31b6bd30dec6",
+   "exportedSha256": "4c22ddc65ee86b78218114eda1c4099f16e24cb0300dd8d3d54db11f33844262"
+  },
+  {
+   "id": "ram-machines",
+   "os": "1.53",
+   "semanticParity": true,
+   "addedConflicts": [],
+   "recipeSha256": "c900d4c7b46e21abc925a780f6add79127b147b449996724a2a32f28118f94c5",
+   "sourceTreeSha256": "b9082e9db46bcc6f3ba1017ac8454d64e473e92f239a40cca8fb5b3fb35421b3",
+   "exportedSha256": "841b468a1a1336e6dd5baeb59e9b4a2639cb3046121ed92ea75e33a3f9b4cce2"
+  },
+  {
+   "id": "sample-tools",
+   "os": "1.53",
+   "semanticParity": true,
+   "addedConflicts": [
+    "digislicer"
+   ],
+   "recipeSha256": "61d4ac402db4d936dd323b4ebf0cb3e48ae1b69a04594e022df1a7fabf0da4e3",
+   "sourceTreeSha256": "18799899e9e96cfd76be1b07f3f60bf9dcc67ba5ecea15431ddf8b254622ac99",
+   "exportedSha256": "e8b9bb827e0f818cc38e1f1997e53a76cd74f1e7e692dad6d2af71cc7d9dc04c"
+  },
+  {
+   "id": "dt-support",
+   "os": "1.54",
+   "semanticParity": true,
+   "addedConflicts": [],
+   "recipeSha256": "7e86f1e43558fa56b24e6247ddc5b7cf8673afd3f98316b1fed0e6559c178b67",
+   "sourceTreeSha256": "bb512fd45792cdb493c261ea7c8609100328a9b581d0be46703f93acb94f67ef",
+   "exportedSha256": "7378c51c4970df68a47e51c9a85402b91577a1495931f2ef4ec566a572dd0b88"
+  },
+  {
+   "id": "machine-pages",
+   "os": "1.54",
+   "semanticParity": true,
+   "addedConflicts": [],
+   "recipeSha256": "43d160960d0d8f48a34ac37bfe9edb6829b24536ffc98cfbaf41698211ba75d1",
+   "sourceTreeSha256": "1c8fabc43d7e9b6da6cdce061712855594d30034233b2f70520f65f93c6f3354",
+   "exportedSha256": "1ab853a2ff628dd60b8fa0c5693f3babac64b95c456b331162797aac1526b1a0"
+  },
+  {
+   "id": "cc-names",
+   "os": "1.54",
+   "semanticParity": true,
+   "addedConflicts": [],
+   "recipeSha256": "c488e6e7a0cd82f5f57514f46d926eee9b6497bca26fecaa31543e7d41275377",
+   "sourceTreeSha256": "640d6cb708aec26d56aa8dffb3aea03a45b6184c245c54e5c859330b5d6ebc2f",
+   "exportedSha256": "9b3640b6dc3b20d8ed30c478a1f9564ad784534869e1a4322a4787e3f6eefb52"
+  },
+  {
+   "id": "euclidean",
+   "os": "1.54",
+   "semanticParity": true,
+   "addedConflicts": [],
+   "recipeSha256": "ef525386eedb8b4eff3e76f2d7e043f1786328da8040e5df67184543e09246b3",
+   "sourceTreeSha256": "83ba583d9d5a0e21d9ed3cf9f07126a7e0394700c35d1269b86f9c46e0c9a0e9",
+   "exportedSha256": "78427e214f70528cdbaecb60d8860ec7c9a9559594b894f6c693968082744856"
+  },
+  {
+   "id": "midi-retrig",
+   "os": "1.54",
+   "semanticParity": true,
+   "addedConflicts": [],
+   "recipeSha256": "2c8ee169624bf9ec0ba8bc6822eaa3ce2c7302140bdf9423054662f83f5ec423",
+   "sourceTreeSha256": "eb83df66f5c131d869d3fb6c84e03ae0c5a30ba02d17619f11fca3c5ff1923da",
+   "exportedSha256": "29d1f2f99bf47c4688808253a19cfad0627845370170949b19159640f2116d3d"
+  },
+  {
+   "id": "note-accumulator",
+   "os": "1.54",
+   "semanticParity": true,
+   "addedConflicts": [],
+   "recipeSha256": "29f845ed566e3b95bbb51be0b01078b31a1b1cffd219973d5b55582158b7d98b",
+   "sourceTreeSha256": "f31803054623a2e471c831452bb4c228197c13ce43a5213837fb31b6bd30dec6",
+   "exportedSha256": "faac823eedcfe583944d5d9457619d55978a4fd92a3051329ecd89db93964a9a"
+  },
+  {
+   "id": "ram-machines",
+   "os": "1.54",
+   "semanticParity": true,
+   "addedConflicts": [],
+   "recipeSha256": "07bf5324bf12495f73cafeb9c7c88007f43a69319410558d541fe893306c1cb3",
+   "sourceTreeSha256": "b9082e9db46bcc6f3ba1017ac8454d64e473e92f239a40cca8fb5b3fb35421b3",
+   "exportedSha256": "af6c0735fcbd3663b4536e4dffcd5a78fd7ed25e7888aa7c84dea9c9ae26450d"
+  },
+  {
+   "id": "sample-tools",
+   "os": "1.54",
+   "semanticParity": true,
+   "addedConflicts": [
+    "digislicer"
+   ],
+   "recipeSha256": "70623654ae607214c4e2b71d4a4f27a92aba69124fc051d8ceb9f41c0fb032b1",
+   "sourceTreeSha256": "18799899e9e96cfd76be1b07f3f60bf9dcc67ba5ecea15431ddf8b254622ac99",
+   "exportedSha256": "49619a91508d8bbc4e8052720a1c296b1765c0ae7cb37b130002473f2209e075"
+  }
+ ]
+}

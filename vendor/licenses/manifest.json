@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "components": [
+    {
+      "id": "elekloader",
+      "name": "elekloader kit (the formats Modwerk's firmware builder reads and writes)",
+      "spdx": "GPL-3.0-or-later",
+      "noticeFile": "elekloader.txt",
+      "sources": [
+        {
+          "url": "https://github.com/irpina/elekloader/tree/3b31ef3c0e43c810e3acd0be6257e2484b20fc40/js",
+          "revision": "3b31ef3c0e43c810e3acd0be6257e2484b20fc40"
+        }
+      ],
+      "usedIn": [
+        "src/engine/elektron (Modwerk's firmware builder)"
+      ]
+    },
+    {
+      "id": "digi-mods",
+      "name": "Third-party cores, packages and base sources for Elektron machines (irpina, toonst, Iced-Cream, drumkilla, sumedho, Dracyr)",
+      "spdx": "GPL-2.0-or-later",
+      "noticeFile": "digi-mods.txt",
+      "sources": [
+        {
+          "path": "vendor/elekloader/upstream-catalog.json"
+        },
+        {
+          "path": "sdk/imports/elekloader-digitakt2-perform-v1.0.json"
+        },
+        {
+          "path": "sdk/imports/elekloader-core-ar2-v0.3.json"
+        },
+        {
+          "path": "sdk/imports/elekloader-core-ar2-v0.7.json"
+        },
+        {
+          "path": "sdk/imports/elekloader-core-mc-v0.3.json"
+        },
+        {
+          "path": "sdk/digitakt/dependencies/machine-pages/NOTICE"
+        },
+        {
+          "path": "sdk/digitakt/dependencies/dt-support/provenance.json"
+        },
+        {
+          "path": "sdk/imports/core-dt2-source-0df8409.json"
+        },
+        {
+          "path": "sdk/imports/core-a4-source-0f990f2.json"
+        },
+        {
+          "path": "sdk/imports/core-ar2-source-fb58292.json"
+        },
+        {
+          "path": "sdk/imports/core-mc-source-f20ffda.json"
+        },
+        {
+          "path": "sdk/imports/core-ar2-headers-fb58292.json"
+        },
+        {
+          "path": "sdk/imports/core-ar2-store-header-769d9aa.json"
+        },
+        {
+          "path": "sdk/imports/core-ot-source-3b31ef3.json"
+        },
+        {
+          "path": "sdk/imports/ELEKLOADER.md"
+        },
+        {
+          "path": "sdk/firmware_builder/README.md"
+        },
+        {
+          "url": "https://github.com/irpina/elekloader/tree/3b31ef3c0e43c810e3acd0be6257e2484b20fc40/mods/core-ot",
+          "revision": "3b31ef3c0e43c810e3acd0be6257e2484b20fc40"
+        },
+        {
+          "path": "sdk/digitakt/dependencies/machine-pages/LICENSE"
+        }
+      ],
+      "usedIn": [
+        "vendor/elekloader/catalog (served under elekloader/)",
+        "src/engine/assets/octatrack-base-step.elemod",
+        "src/engine/assets/linked-audio-0.7.11/octatrack-base.elemod"
+      ]
+    },
+    {
+      "id": "midistomp",
+      "name": "MIDISTOMP (Zoom MultiStomp firmware patches and their sources)",
+      "spdx": "MIT",
+      "noticeFile": "midistomp.txt",
+      "sources": [
+        {
+          "path": "vendor/midistomp/LICENSE"
+        },
+        {
+          "url": "https://github.com/matujuice/zoom-ms-midistomp/tree/fccbe400413b1a787f8213095319903a3befd084",
+          "revision": "fccbe400413b1a787f8213095319903a3befd084"
+        }
+      ],
+      "usedIn": [
+        "vendor/midistomp",
+        "Zoom MultiStomp browser builder (src/engine/zoom)"
+      ]
+    },
+    {
+      "id": "zoom-zdl-runtime",
+      "name": "Zoom ZDL runtime (own edit handlers and Dll_ entry for Zoom MultiStomp effects)",
+      "spdx": "MIT AND BSD-3-Clause",
+      "noticeFile": "zoom-zdl-runtime.txt",
+      "sources": [
+        {
+          "path": "vendor/zoom-zdl-runtime/LICENSE"
+        },
+        {
+          "path": "vendor/zoom-zdl-runtime/zui.asm"
+        }
+      ],
+      "usedIn": [
+        "vendor/zoom-zdl-runtime"
+      ]
+    },
+    {
+      "id": "zoom-effect-previews",
+      "name": "MultiStomp Editor effect animations and controls by Roman Rusinov",
+      "spdx": "MIT",
+      "noticeFile": "zoom-effect-previews.txt",
+      "sources": [
+        {
+          "url": "https://github.com/themanro/ZoomMultistompZDL/tree/aee98c53d7b568cbb55bb927aefbdc9b4e739f3e/graphics/fx",
+          "revision": "aee98c53d7b568cbb55bb927aefbdc9b4e739f3e"
+        },
+        {
+          "url": "https://github.com/themanro/ZoomMultistompZDL/blob/aee98c53d7b568cbb55bb927aefbdc9b4e739f3e/build/selector_metadata.py",
+          "revision": "aee98c53d7b568cbb55bb927aefbdc9b4e739f3e"
+        }
+      ],
+      "usedIn": [
+        "Zoom effect library previews (src/devices/zoom-previews)",
+        "MS-70CDR Editor controls (src/devices/zoom-control-choices.ts)"
+      ]
+    },
+    {
+      "id": "selache",
+      "name": "Selache (SHARC+ C compiler, assembler, linker and simulator by Jakob Kastelic)",
+      "spdx": "GPL-3.0-only AND MIT",
+      "noticeFile": "selache.txt",
+      "sources": [
+        {
+          "path": "vendor/selache/LICENSE"
+        },
+        {
+          "path": "vendor/selache/libsel/LICENSE"
+        },
+        {
+          "url": "https://github.com/js216/selache/tree/e672ba3f183a99ae5aa4d50b1738de82541fa65d",
+          "revision": "e672ba3f183a99ae5aa4d50b1738de82541fa65d"
+        }
+      ],
+      "usedIn": [
+        "vendor/selache (the toolchain for Digitakt II sound-chip insert effects, built on the developer's computer; nothing built from it is served)"
+      ]
+    }
+  ]
+}

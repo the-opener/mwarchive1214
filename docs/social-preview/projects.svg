@@ -1,0 +1,49 @@
+<!-- Modwerk link preview, projects. Full sleeve: paper, ink and one spot ink (vermilion). The renderer inserts the brand mark. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <style>.k{fill:#1e1c1a}.s{fill:#e0543a;mix-blend-mode:multiply}.p{fill:#e9e3d6}.c{fill:none;stroke:#1e1c1a;stroke-width:16;stroke-linecap:round;stroke-linejoin:round}</style>
+  <defs>
+    <pattern id="ht" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle class="k" cx="5" cy="5" r="3"/></pattern>
+    <filter id="cut" filterUnits="userSpaceOnUse" x="-40" y="-40" width="1280" height="710" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="10" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <filter id="cut-s" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="3"/><feDisplacementMap in="SourceGraphic" scale="6" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <filter id="grain" filterUnits="userSpaceOnUse" x="0" y="0" width="1200" height="630" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.45" numOctaves="2" seed="11" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.118  0 0 0 0 0.11  0 0 0 0 0.102  0.24 0 0 0 -0.065"/></filter>
+  </defs>
+  <rect class="p" width="1200" height="630"/>
+
+  <!-- A crate of record sleeves leaning apart; the vermilion one stands up behind them. Paper rims keep stacked covers cut apart. -->
+  <g filter="url(#cut)">
+    <g transform="translate(990 252) rotate(3)">
+      <rect x="-151" y="-254" width="270" height="270" rx="8" fill="url(#ht)"/>
+      <rect class="p" x="-141" y="-276" width="282" height="282" rx="12"/>
+      <rect class="s" x="-135" y="-270" width="270" height="270" rx="8"/>
+      <circle class="k" cx="0" cy="-152" r="72"/><circle class="p" cx="0" cy="-152" r="16"/>
+    </g>
+    <g transform="translate(887 456) rotate(-11)">
+      <rect class="p" x="-141" y="-276" width="282" height="262" rx="12"/>
+      <rect class="k" x="-135" y="-270" width="270" height="250" rx="8"/>
+      <path class="p" d="M0 -244L74 -140H-74Z"/>
+    </g>
+    <g transform="translate(1093 456) rotate(11)">
+      <rect class="p" x="-141" y="-276" width="282" height="262" rx="12"/>
+      <rect x="-135" y="-270" width="270" height="250" rx="8" fill="url(#ht)"/>
+      <g class="k"><rect x="-70" y="-206" width="32" height="96" rx="8"/><rect x="-20" y="-244" width="32" height="134" rx="8"/><rect x="30" y="-178" width="32" height="68" rx="8"/></g>
+    </g>
+    <rect x="712" y="390" width="600" height="104" rx="16" fill="url(#ht)"/>
+    <rect class="p" x="718" y="366" width="600" height="20" rx="10"/>
+    <rect class="k" x="726" y="376" width="600" height="104" rx="16"/>
+    <rect class="p" x="903" y="414" width="120" height="28" rx="14"/>
+  </g>
+
+  <!-- Words. Mark tile 78 at (56 52); kicker 226, headline 96/90 baselines 328 and 418; footer 568. -->
+  <g filter="url(#cut-s)"><rect class="k" x="56" y="52" width="78" height="78" rx="16"/></g>
+  <g transform="translate(62 58)"><!-- MODWERK_MARK --></g>
+  <g fill="#1e1c1a" font-family="Host Grotesk, sans-serif" font-weight="700">
+    <text x="154" y="107" font-size="46" letter-spacing="-1">Modwerk</text>
+    <text x="56" y="226" fill="#a83f2b" font-size="28" font-weight="600">From the community</text>
+    <g font-size="96" letter-spacing="-3"><text x="52" y="328">Other</text><text x="52" y="418">projects.</text></g>
+    <text x="56" y="472" fill="#2d2d2d" font-size="30" font-weight="500">Mods, tools and emulators made elsewhere.</text>
+    <text x="56" y="568" font-size="26" font-weight="600">Mods · Tools · Emulators · Dev tools</text>
+    <text x="1144" y="568" font-size="28" text-anchor="end">modwerk.app/projects</text>
+  </g>
+
+  <rect width="1200" height="630" filter="url(#grain)"/>
+</svg>

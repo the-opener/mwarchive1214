@@ -1,0 +1,2498 @@
+{
+  "schema": 1,
+  "revision": "b8deefc88b2c3e5f3c6158e364eb741df1924e1d",
+  "sourceSha256": "164f31224bf61181e3f50e7dec40df9afcae5b16dbf6e4c0d0cc5e986af0a84e",
+  "license": "/licenses/octabam.txt",
+  "recipes": [
+    {
+      "id": "miniverb",
+      "key": "MINIVERB",
+      "author": "repeat98",
+      "slot": 4,
+      "name": "RATE",
+      "labels": [
+        "0.34",
+        "0.67",
+        "1.01",
+        "1.35",
+        "1.68",
+        "2.02",
+        "2.36",
+        "2.69"
+      ],
+      "renames": {},
+      "wideMaximum": null,
+      "proofs": [
+        {
+          "namesAddress": 1074621238,
+          "bytes": 96,
+          "sha256": "ba5c19ddb5e6040a4dbdfa2cb60edc5e8a7176a0002c77115a2ad5f4a83ce422"
+        },
+        {
+          "namesAddress": 1074623350,
+          "bytes": 96,
+          "sha256": "ba5c19ddb5e6040a4dbdfa2cb60edc5e8a7176a0002c77115a2ad5f4a83ce422"
+        }
+      ]
+    },
+    {
+      "id": "tapeecho",
+      "key": "TAPE ECHO",
+      "author": "repeat98",
+      "slot": 4,
+      "name": "SYNC",
+      "labels": [
+        "FREE",
+        "BEAT"
+      ],
+      "renames": {},
+      "wideMaximum": null,
+      "proofs": [
+        {
+          "namesAddress": 1074621238,
+          "bytes": 54,
+          "sha256": "e25daa4000b2eb33d43d1847a27acb4794d66e2f6813d645faa9d7b9a97fb3e4"
+        },
+        {
+          "namesAddress": 1074623350,
+          "bytes": 54,
+          "sha256": "e25daa4000b2eb33d43d1847a27acb4794d66e2f6813d645faa9d7b9a97fb3e4"
+        }
+      ]
+    },
+    {
+      "id": "euclid",
+      "key": "EUCLID",
+      "author": "repeat98",
+      "slot": 4,
+      "name": "STEPS",
+      "labels": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "29",
+        "30",
+        "31",
+        "32",
+        "33",
+        "34",
+        "35",
+        "36",
+        "37",
+        "38",
+        "39",
+        "40",
+        "41",
+        "42",
+        "43",
+        "44",
+        "45",
+        "46",
+        "47",
+        "48",
+        "49",
+        "50",
+        "51",
+        "52",
+        "53",
+        "54",
+        "55",
+        "56",
+        "57",
+        "58",
+        "59",
+        "60",
+        "61",
+        "62",
+        "63",
+        "64"
+      ],
+      "renames": {},
+      "wideMaximum": 63,
+      "proofs": [
+        {
+          "namesAddress": 1074621238,
+          "bytes": 352,
+          "sha256": "5d5023bfda06b668743d9245dee3f60c5d0ad178c28c725c843307f9cec372c4"
+        },
+        {
+          "namesAddress": 1074623350,
+          "bytes": 352,
+          "sha256": "5d5023bfda06b668743d9245dee3f60c5d0ad178c28c725c843307f9cec372c4"
+        }
+      ]
+    },
+    {
+      "id": "euclid",
+      "key": "EUCLID",
+      "author": "repeat98",
+      "slot": 5,
+      "name": "PULSE",
+      "labels": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "29",
+        "30",
+        "31",
+        "32",
+        "33",
+        "34",
+        "35",
+        "36",
+        "37",
+        "38",
+        "39",
+        "40",
+        "41",
+        "42",
+        "43",
+        "44",
+        "45",
+        "46",
+        "47",
+        "48",
+        "49",
+        "50",
+        "51",
+        "52",
+        "53",
+        "54",
+        "55",
+        "56",
+        "57",
+        "58",
+        "59",
+        "60",
+        "61",
+        "62",
+        "63",
+        "64"
+      ],
+      "renames": {},
+      "wideMaximum": 64,
+      "proofs": [
+        {
+          "namesAddress": 1074621238,
+          "bytes": 356,
+          "sha256": "1e02e29db0b74143092fca8ca001ad62a392b90cef1d54b2b2136f2f83370962"
+        },
+        {
+          "namesAddress": 1074623350,
+          "bytes": 356,
+          "sha256": "1e02e29db0b74143092fca8ca001ad62a392b90cef1d54b2b2136f2f83370962"
+        }
+      ]
+    },
+    {
+      "id": "euclid",
+      "key": "EUCLID",
+      "author": "repeat98",
+      "slot": 6,
+      "name": "ROT",
+      "labels": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "29",
+        "30",
+        "31",
+        "32",
+        "33",
+        "34",
+        "35",
+        "36",
+        "37",
+        "38",
+        "39",
+        "40",
+        "41",
+        "42",
+        "43",
+        "44",
+        "45",
+        "46",
+        "47",
+        "48",
+        "49",
+        "50",
+        "51",
+        "52",
+        "53",
+        "54",
+        "55",
+        "56",
+        "57",
+        "58",
+        "59",
+        "60",
+        "61",
+        "62",
+        "63"
+      ],
+      "renames": {},
+      "wideMaximum": 63,
+      "proofs": [
+        {
+          "namesAddress": 1074621238,
+          "bytes": 350,
+          "sha256": "3dfc58ef5f3e40ae06d2206a50d23f5f8ad398caa1c2d11f268872550b2cb4e5"
+        },
+        {
+          "namesAddress": 1074623350,
+          "bytes": 350,
+          "sha256": "3dfc58ef5f3e40ae06d2206a50d23f5f8ad398caa1c2d11f268872550b2cb4e5"
+        }
+      ]
+    },
+    {
+      "id": "euclid",
+      "key": "EUCLID",
+      "author": "repeat98",
+      "slot": 7,
+      "name": "RATE",
+      "labels": [
+        "1/32",
+        "1/16",
+        "1/8",
+        "1/4",
+        "1/2"
+      ],
+      "renames": {},
+      "wideMaximum": null,
+      "proofs": [
+        {
+          "namesAddress": 1074621238,
+          "bytes": 72,
+          "sha256": "2f0b2a6aa567537cbe61ef5f68542ce67189fc65d4c4ec0436ff93d5544ae000"
+        },
+        {
+          "namesAddress": 1074623350,
+          "bytes": 72,
+          "sha256": "2f0b2a6aa567537cbe61ef5f68542ce67189fc65d4c4ec0436ff93d5544ae000"
+        }
+      ]
+    },
+    {
+      "id": "euclid",
+      "key": "EUCLID",
+      "author": "repeat98",
+      "slot": 8,
+      "name": "TYPE",
+      "labels": [
+        "LP",
+        "BP",
+        "HP",
+        "AMP",
+        "NOTCH"
+      ],
+      "renames": {
+        "0": {
+          "0": "FREQ",
+          "1": "RES",
+          "2": "DEPTH"
+        },
+        "1": {
+          "0": "FREQ",
+          "1": "RES",
+          "2": "DEPTH"
+        },
+        "2": {
+          "0": "FREQ",
+          "1": "RES",
+          "2": "DEPTH"
+        },
+        "3": {
+          "0": "LEVEL",
+          "1": "--",
+          "2": "AMT"
+        },
+        "4": {
+          "0": "FREQ",
+          "1": "RES",
+          "2": "DEPTH"
+        }
+      },
+      "wideMaximum": null,
+      "proofs": [
+        {
+          "namesAddress": 1074621238,
+          "bytes": 290,
+          "sha256": "a675e3fd802b2f131beffcd06c6827752f28ee4fd312f0334d7fd7a9c1c92ea2"
+        },
+        {
+          "namesAddress": 1074623350,
+          "bytes": 290,
+          "sha256": "1d62e03f397a3666a80c4f31943205f22b2e2598290a1731c481e0353e8c05e1"
+        }
+      ]
+    },
+    {
+      "id": "euclid",
+      "key": "EUCLID",
+      "author": "repeat98",
+      "slot": 10,
+      "name": "OUT",
+      "labels": [
+        "ENV",
+        "GATE",
+        "RAND",
+        "LOOP"
+      ],
+      "renames": {
+        "0": {
+          "3": "DEC",
+          "9": "ATK",
+          "10": "ENV"
+        },
+        "1": {
+          "3": "LEN",
+          "9": "EDGE",
+          "10": "GATE"
+        },
+        "2": {
+          "3": "--",
+          "9": "SLEW",
+          "10": "RAND"
+        },
+        "3": {
+          "3": "--",
+          "9": "SLEW",
+          "10": "LOOP"
+        }
+      },
+      "wideMaximum": null,
+      "proofs": [
+        {
+          "namesAddress": 1074621238,
+          "bytes": 254,
+          "sha256": "1a4a5ce9f36485e0819f480c9cf217fa7c1c87f2645048904b5f799d79669bf3"
+        },
+        {
+          "namesAddress": 1074623350,
+          "bytes": 254,
+          "sha256": "65d4f443032d8da83b35300ab182e417334eef978534a88ac86e1868d22a1292"
+        }
+      ]
+    },
+    {
+      "id": "tapehead",
+      "key": "TAPEHEAD",
+      "author": "devilfish707",
+      "slot": 2,
+      "name": "COLOR",
+      "labels": [
+        "NORM",
+        "MED",
+        "BRGT"
+      ],
+      "renames": {},
+      "wideMaximum": null,
+      "proofs": [
+        {
+          "namesAddress": 1074621238,
+          "bytes": 60,
+          "sha256": "4fdf4a515aa11f5569e1b7166f70907bcad463adce8c027e815a77819a8b50f3"
+        },
+        {
+          "namesAddress": 1074623350,
+          "bytes": 60,
+          "sha256": "4fdf4a515aa11f5569e1b7166f70907bcad463adce8c027e815a77819a8b50f3"
+        }
+      ]
+    },
+    {
+      "id": "everb",
+      "key": "EVERB",
+      "author": "user1303836",
+      "slot": 8,
+      "name": "REV",
+      "labels": [
+        "OFF",
+        "ON"
+      ],
+      "renames": {},
+      "wideMaximum": null,
+      "proofs": [
+        {
+          "namesAddress": 1074621238,
+          "bytes": 52,
+          "sha256": "ba4ba6ad69779d2df8e9a1c0cc8293c0b5698a75d0fa43798eb1dbb32f7b370a"
+        },
+        {
+          "namesAddress": 1074623350,
+          "bytes": 52,
+          "sha256": "ba4ba6ad69779d2df8e9a1c0cc8293c0b5698a75d0fa43798eb1dbb32f7b370a"
+        }
+      ]
+    },
+    {
+      "id": "bbd",
+      "key": "BBD",
+      "author": "JamCones",
+      "slot": 6,
+      "name": "STGS",
+      "labels": [
+        "1024",
+        "4096"
+      ],
+      "renames": {},
+      "wideMaximum": null,
+      "proofs": [
+        {
+          "namesAddress": 1074621238,
+          "bytes": 54,
+          "sha256": "eb676fe52d63e37e3646f249ce8932f827bfead29843cb69d684a635adcafb4b"
+        },
+        {
+          "namesAddress": 1074623350,
+          "bytes": 54,
+          "sha256": "eb676fe52d63e37e3646f249ce8932f827bfead29843cb69d684a635adcafb4b"
+        }
+      ]
+    },
+    {
+      "id": "lofi2",
+      "key": "LOFI2",
+      "author": "bryantysinger",
+      "slot": 6,
+      "name": "RNGE",
+      "labels": [
+        "LOW",
+        "HIGH"
+      ],
+      "renames": {},
+      "wideMaximum": null,
+      "proofs": [
+        {
+          "namesAddress": 1074621238,
+          "bytes": 54,
+          "sha256": "c31cb220419b30c61b60f7520e0da937235891e95acdb7f6b8995d609f463a1e"
+        },
+        {
+          "namesAddress": 1074623350,
+          "bytes": 54,
+          "sha256": "c31cb220419b30c61b60f7520e0da937235891e95acdb7f6b8995d609f463a1e"
+        }
+      ]
+    },
+    {
+      "id": "lofi2",
+      "key": "LOFI2",
+      "author": "bryantysinger",
+      "slot": 8,
+      "name": "MODE",
+      "labels": [
+        "RING",
+        "DOWN",
+        "UP"
+      ],
+      "renames": {
+        "0": {
+          "2": "GAIN"
+        },
+        "1": {
+          "2": "FDBK"
+        },
+        "2": {
+          "2": "FDBK"
+        }
+      },
+      "wideMaximum": null,
+      "proofs": [
+        {
+          "namesAddress": 1074621238,
+          "bytes": 164,
+          "sha256": "f4508b33fca5101ea2aa901fc8799de019d716304ba91014c2578bfae199f71f"
+        },
+        {
+          "namesAddress": 1074623350,
+          "bytes": 164,
+          "sha256": "924730ca295591744386d1e5e001c4e485319aa488889ff61cbd5f8b2e69627c"
+        }
+      ]
+    },
+    {
+      "id": "ring-sc",
+      "key": "RING_SC",
+      "author": "npp1993",
+      "slot": 0,
+      "name": "KEY",
+      "labels": [
+        "OFF",
+        " T1 ",
+        " T2 ",
+        " T3 ",
+        " T4 ",
+        " T5 ",
+        " T6 ",
+        " T7 ",
+        " T8 "
+      ],
+      "renames": {},
+      "wideMaximum": 8,
+      "proofs": [
+        {
+          "namesAddress": 1074621238,
+          "bytes": 102,
+          "sha256": "44d9efb348f34bbe0a06ba407629c395ab871464052a004579f5e47fda987cac"
+        },
+        {
+          "namesAddress": 1074623350,
+          "bytes": 102,
+          "sha256": "44d9efb348f34bbe0a06ba407629c395ab871464052a004579f5e47fda987cac"
+        }
+      ]
+    },
+    {
+      "id": "ring-sc",
+      "key": "RING_SC",
+      "author": "npp1993",
+      "slot": 6,
+      "name": "MODE",
+      "labels": [
+        "DUCK",
+        "RING"
+      ],
+      "renames": {
+        "0": {
+          "3": "ATK",
+          "4": "HOLD",
+          "5": "REL"
+        },
+        "1": {
+          "3": "SLEW",
+          "4": "S&H",
+          "5": "RECT"
+        }
+      },
+      "wideMaximum": null,
+      "proofs": [
+        {
+          "namesAddress": 1074621238,
+          "bytes": 172,
+          "sha256": "28bcf1ac312918e6556e83176571539b61406a65657375711be38ec7a520f83a"
+        },
+        {
+          "namesAddress": 1074623350,
+          "bytes": 172,
+          "sha256": "64930e3c966c8621732e4c28422236697dc30739c96f102f7615ee9628e78393"
+        }
+      ]
+    },
+    {
+      "id": "vibrato",
+      "key": "VIBRATO",
+      "author": "bryantysinger",
+      "slot": 6,
+      "name": "SHP",
+      "labels": [
+        "SINE",
+        "TRI",
+        "SQR",
+        "RND"
+      ],
+      "renames": {},
+      "wideMaximum": null,
+      "proofs": [
+        {
+          "namesAddress": 1074621238,
+          "bytes": 66,
+          "sha256": "03d924967bad03a1e25e7ccc96f618614b187a8be1452522cf421c8bc81fe55e"
+        },
+        {
+          "namesAddress": 1074623350,
+          "bytes": 66,
+          "sha256": "03d924967bad03a1e25e7ccc96f618614b187a8be1452522cf421c8bc81fe55e"
+        }
+      ]
+    },
+    {
+      "id": "resonator",
+      "key": "RESONATOR",
+      "author": "repeat98",
+      "slot": 1,
+      "name": "CHRD",
+      "labels": [
+        "OCT",
+        "5TH",
+        "SUS2",
+        "SUS4",
+        "MAJ",
+        "MIN",
+        "MAJ7",
+        "MIN7",
+        "DOM7",
+        "DIM",
+        "AUG",
+        "ADD9",
+        "5THS",
+        "4THS"
+      ],
+      "renames": {},
+      "wideMaximum": 13,
+      "proofs": [
+        {
+          "namesAddress": 1074621238,
+          "bytes": 132,
+          "sha256": "cfd9c4657bf1234bd5666bbef9227d81dc6e51641e42722fd797c22594e601da"
+        },
+        {
+          "namesAddress": 1074623350,
+          "bytes": 132,
+          "sha256": "cfd9c4657bf1234bd5666bbef9227d81dc6e51641e42722fd797c22594e601da"
+        }
+      ]
+    },
+    {
+      "id": "resonator",
+      "key": "RESONATOR",
+      "author": "repeat98",
+      "slot": 6,
+      "name": "COLUN",
+      "labels": [
+        "NOTE",
+        "COLUN"
+      ],
+      "renames": {
+        "0": {
+          "0": "PTCH",
+          "6": "NOTE"
+        },
+        "1": {
+          "0": "DEG",
+          "6": "COLUN"
+        }
+      },
+      "wideMaximum": null,
+      "proofs": [
+        {
+          "namesAddress": 1074621238,
+          "bytes": 158,
+          "sha256": "03af2ba7be5a9fde189e94daaaa9443935daf30328eb66ee7becfeb6c9b31c18"
+        },
+        {
+          "namesAddress": 1074623350,
+          "bytes": 158,
+          "sha256": "b4c833c1f8c4ddbd28a0085e37721421bca2f7e87d81da173d7dd8e3e3793258"
+        }
+      ]
+    },
+    {
+      "id": "resonator",
+      "key": "RESONATOR",
+      "author": "repeat98",
+      "slot": 7,
+      "name": "TYPE",
+      "labels": [
+        "PURE",
+        "STRNG",
+        "TUBE",
+        "BAR",
+        "PLATE",
+        "DRUM",
+        "BELL"
+      ],
+      "renames": {},
+      "wideMaximum": 6,
+      "proofs": [
+        {
+          "namesAddress": 1074621238,
+          "bytes": 90,
+          "sha256": "9ba6f8c00ee73866ad19cd3fdde2f332d6b903457f5b0b320b25e97f328f3687"
+        },
+        {
+          "namesAddress": 1074623350,
+          "bytes": 90,
+          "sha256": "9ba6f8c00ee73866ad19cd3fdde2f332d6b903457f5b0b320b25e97f328f3687"
+        }
+      ]
+    },
+    {
+      "id": "resonator",
+      "key": "RESONATOR",
+      "author": "repeat98",
+      "slot": 8,
+      "name": "VOIC",
+      "labels": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "renames": {},
+      "wideMaximum": null,
+      "proofs": [
+        {
+          "namesAddress": 1074621238,
+          "bytes": 56,
+          "sha256": "42b8e4b97537e9fb9bd871e971c457ab16ecf1cc84f45c61d6c59c83d30db8cd"
+        },
+        {
+          "namesAddress": 1074623350,
+          "bytes": 56,
+          "sha256": "42b8e4b97537e9fb9bd871e971c457ab16ecf1cc84f45c61d6c59c83d30db8cd"
+        }
+      ]
+    },
+    {
+      "id": "resonator",
+      "key": "RESONATOR",
+      "author": "repeat98",
+      "slot": 9,
+      "name": "SCALE",
+      "labels": [
+        "OFF",
+        "CMAJ",
+        "CMIN",
+        "CDOR",
+        "CPHR",
+        "CLYD",
+        "CMIX",
+        "CHMI",
+        "CMMI",
+        "CPMA",
+        "CPMI",
+        "C#MAJ",
+        "C#MIN",
+        "C#DOR",
+        "C#PHR",
+        "C#LYD",
+        "C#MIX",
+        "C#HMI",
+        "C#MMI",
+        "C#PMA",
+        "C#PMI",
+        "DMAJ",
+        "DMIN",
+        "DDOR",
+        "DPHR",
+        "DLYD",
+        "DMIX",
+        "DHMI",
+        "DMMI",
+        "DPMA",
+        "DPMI",
+        "D#MAJ",
+        "D#MIN",
+        "D#DOR",
+        "D#PHR",
+        "D#LYD",
+        "D#MIX",
+        "D#HMI",
+        "D#MMI",
+        "D#PMA",
+        "D#PMI",
+        "EMAJ",
+        "EMIN",
+        "EDOR",
+        "EPHR",
+        "ELYD",
+        "EMIX",
+        "EHMI",
+        "EMMI",
+        "EPMA",
+        "EPMI",
+        "FMAJ",
+        "FMIN",
+        "FDOR",
+        "FPHR",
+        "FLYD",
+        "FMIX",
+        "FHMI",
+        "FMMI",
+        "FPMA",
+        "FPMI",
+        "F#MAJ",
+        "F#MIN",
+        "F#DOR",
+        "F#PHR",
+        "F#LYD",
+        "F#MIX",
+        "F#HMI",
+        "F#MMI",
+        "F#PMA",
+        "F#PMI",
+        "GMAJ",
+        "GMIN",
+        "GDOR",
+        "GPHR",
+        "GLYD",
+        "GMIX",
+        "GHMI",
+        "GMMI",
+        "GPMA",
+        "GPMI",
+        "G#MAJ",
+        "G#MIN",
+        "G#DOR",
+        "G#PHR",
+        "G#LYD",
+        "G#MIX",
+        "G#HMI",
+        "G#MMI",
+        "G#PMA",
+        "G#PMI",
+        "AMAJ",
+        "AMIN",
+        "ADOR",
+        "APHR",
+        "ALYD",
+        "AMIX",
+        "AHMI",
+        "AMMI",
+        "APMA",
+        "APMI",
+        "A#MAJ",
+        "A#MIN",
+        "A#DOR",
+        "A#PHR",
+        "A#LYD",
+        "A#MIX",
+        "A#HMI",
+        "A#MMI",
+        "A#PMA",
+        "A#PMI",
+        "BMAJ",
+        "BMIN",
+        "BDOR",
+        "BPHR",
+        "BLYD",
+        "BMIX",
+        "BHMI",
+        "BMMI",
+        "BPMA",
+        "BPMI"
+      ],
+      "renames": {},
+      "wideMaximum": 120,
+      "proofs": [
+        {
+          "namesAddress": 1074621238,
+          "bytes": 936,
+          "sha256": "a6052af87719be821d84b3b0939a3286a2a7604d617723142663570c8e300096"
+        },
+        {
+          "namesAddress": 1074623350,
+          "bytes": 936,
+          "sha256": "a6052af87719be821d84b3b0939a3286a2a7604d617723142663570c8e300096"
+        }
+      ]
+    },
+    {
+      "id": "midiverb",
+      "key": "MIDIVERB",
+      "author": "repeat98",
+      "slot": 0,
+      "name": "PROG",
+      "labels": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "29",
+        "30",
+        "31",
+        "32",
+        "33",
+        "34",
+        "35",
+        "36",
+        "37",
+        "38",
+        "39",
+        "40",
+        "41",
+        "42",
+        "43",
+        "44",
+        "45",
+        "46",
+        "47",
+        "48",
+        "49",
+        "50",
+        "51",
+        "52",
+        "53",
+        "54",
+        "55",
+        "56",
+        "57",
+        "58",
+        "59",
+        "60",
+        "61",
+        "62",
+        "63",
+        "64",
+        "65",
+        "66",
+        "67",
+        "68",
+        "69",
+        "70",
+        "71",
+        "72",
+        "73",
+        "74",
+        "75",
+        "76",
+        "77",
+        "78",
+        "79",
+        "80",
+        "81",
+        "82",
+        "83",
+        "84",
+        "85",
+        "86",
+        "87",
+        "88",
+        "89",
+        "90",
+        "91",
+        "92",
+        "93",
+        "94",
+        "95",
+        "96",
+        "97",
+        "98",
+        "99",
+        "100",
+        "101",
+        "102"
+      ],
+      "renames": {},
+      "wideMaximum": 101,
+      "proofs": [
+        {
+          "namesAddress": 1074621238,
+          "bytes": 544,
+          "sha256": "3184f8a4d899cdeb117c349a1b1c7d0592fde10a889a2d68809ee9ea2fcd666f"
+        },
+        {
+          "namesAddress": 1074623350,
+          "bytes": 544,
+          "sha256": "3184f8a4d899cdeb117c349a1b1c7d0592fde10a889a2d68809ee9ea2fcd666f"
+        }
+      ]
+    },
+    {
+      "id": "midiverb",
+      "key": "MIDIVERB",
+      "author": "repeat98",
+      "slot": 3,
+      "name": "BANK",
+      "labels": [
+        "MV1",
+        "MV2",
+        "FEX"
+      ],
+      "renames": {},
+      "wideMaximum": null,
+      "proofs": [
+        {
+          "namesAddress": 1074621238,
+          "bytes": 58,
+          "sha256": "eaee12001a3e60851b12fedf36e3e9c8eddce57e78aab82c9c694c56f7defe58"
+        },
+        {
+          "namesAddress": 1074623350,
+          "bytes": 58,
+          "sha256": "eaee12001a3e60851b12fedf36e3e9c8eddce57e78aab82c9c694c56f7defe58"
+        }
+      ]
+    },
+    {
+      "id": "void",
+      "key": "VOID",
+      "author": "ilia-murzinov",
+      "slot": 6,
+      "name": "MODE",
+      "labels": [
+        "1",
+        "2",
+        "3"
+      ],
+      "renames": {},
+      "wideMaximum": null,
+      "proofs": [
+        {
+          "namesAddress": 1074621238,
+          "bytes": 52,
+          "sha256": "5d3b9170f7959465f1574fb1324c3e250627596cc76fa7c79e58306c0c37bc4d"
+        },
+        {
+          "namesAddress": 1074623350,
+          "bytes": 52,
+          "sha256": "5d3b9170f7959465f1574fb1324c3e250627596cc76fa7c79e58306c0c37bc4d"
+        }
+      ]
+    },
+    {
+      "id": "void",
+      "key": "VOID",
+      "author": "ilia-murzinov",
+      "slot": 9,
+      "name": "SRC",
+      "labels": [
+        "LFO",
+        "TRCK"
+      ],
+      "renames": {
+        "0": {
+          "1": "RATE",
+          "6": "MODE"
+        },
+        "1": {
+          "1": "REL",
+          "6": "MODE"
+        }
+      },
+      "wideMaximum": null,
+      "proofs": [
+        {
+          "namesAddress": 1074621238,
+          "bytes": 156,
+          "sha256": "ca0bb4125e9ba779565c5c6500fd8ef43a35ee0c4566bca1d76db0b6b9930c8e"
+        },
+        {
+          "namesAddress": 1074623350,
+          "bytes": 156,
+          "sha256": "056c4c117d0d2212bba34e0d77fbd33fa4d1fd6bfe6f542feeaa18ad52cc0846"
+        }
+      ]
+    },
+    {
+      "id": "fuzzbox",
+      "key": "FUZZBOX",
+      "author": "jrs1717",
+      "slot": 6,
+      "name": "MODE",
+      "labels": [
+        "SUST",
+        "VINT",
+        "CLIP",
+        "OCTV"
+      ],
+      "renames": {
+        "0": {
+          "6": "SUST"
+        },
+        "1": {
+          "6": "VINT"
+        },
+        "2": {
+          "6": "CLIP"
+        },
+        "3": {
+          "6": "OCTV"
+        }
+      },
+      "wideMaximum": null,
+      "proofs": [
+        {
+          "namesAddress": 1074621238,
+          "bytes": 190,
+          "sha256": "ff851ded2f3fd655f3433102c15ebf24cf3a62593f5c49aa2cbc6a41fe5f9017"
+        },
+        {
+          "namesAddress": 1074623350,
+          "bytes": 190,
+          "sha256": "623b90eeaf4d97e490cc81e292dc763089d980aa1e9daea9301c361743f4eeaa"
+        }
+      ]
+    },
+    {
+      "id": "glitchbox",
+      "key": "GLITCHBOX",
+      "author": "jrs1717",
+      "slot": 0,
+      "name": "TIME",
+      "labels": [
+        "1/64",
+        "1/32",
+        "1/16",
+        "1/8",
+        "1/4",
+        "1/2"
+      ],
+      "renames": {},
+      "wideMaximum": 5,
+      "proofs": [
+        {
+          "namesAddress": 1074621238,
+          "bytes": 80,
+          "sha256": "e74bd4dba1bc46e87f9156eb25524f81f13faadbd3166d997d5a4a865cbbd3ef"
+        },
+        {
+          "namesAddress": 1074623350,
+          "bytes": 80,
+          "sha256": "e74bd4dba1bc46e87f9156eb25524f81f13faadbd3166d997d5a4a865cbbd3ef"
+        }
+      ]
+    },
+    {
+      "id": "glitchbox",
+      "key": "GLITCHBOX",
+      "author": "jrs1717",
+      "slot": 3,
+      "name": "RPT",
+      "labels": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "renames": {},
+      "wideMaximum": 7,
+      "proofs": [
+        {
+          "namesAddress": 1074621238,
+          "bytes": 72,
+          "sha256": "ee7d5bc6b7657acddaea0d08c6bc71333a5382190caa5c35ade66947b1bf78a7"
+        },
+        {
+          "namesAddress": 1074623350,
+          "bytes": 72,
+          "sha256": "ee7d5bc6b7657acddaea0d08c6bc71333a5382190caa5c35ade66947b1bf78a7"
+        }
+      ]
+    },
+    {
+      "id": "glitchbox",
+      "key": "GLITCHBOX",
+      "author": "jrs1717",
+      "slot": 6,
+      "name": "TYPE",
+      "labels": [
+        "CHOP",
+        "STUT",
+        "ARPG"
+      ],
+      "renames": {
+        "0": {
+          "6": "CHOP"
+        },
+        "1": {
+          "6": "STUT"
+        },
+        "2": {
+          "6": "ARPG"
+        }
+      },
+      "wideMaximum": null,
+      "proofs": [
+        {
+          "namesAddress": 1074621238,
+          "bytes": 166,
+          "sha256": "a02a96dfb847a8d2c35c2d0c7f4ccd06115497ef49d80bf3a27ba9426ad906e3"
+        },
+        {
+          "namesAddress": 1074623350,
+          "bytes": 166,
+          "sha256": "5744a9416a3940dc09563242af7b3a9a98eb8db2b280065b329b1891b8c80220"
+        }
+      ]
+    },
+    {
+      "id": "glitchbox",
+      "key": "GLITCHBOX",
+      "author": "jrs1717",
+      "slot": 8,
+      "name": "VAR",
+      "labels": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "renames": {},
+      "wideMaximum": null,
+      "proofs": [
+        {
+          "namesAddress": 1074621238,
+          "bytes": 56,
+          "sha256": "f5641d626d17265a6e715abe4ace7d36b315ebac3450d163cc34c8ca165702b5"
+        },
+        {
+          "namesAddress": 1074623350,
+          "bytes": 56,
+          "sha256": "f5641d626d17265a6e715abe4ace7d36b315ebac3450d163cc34c8ca165702b5"
+        }
+      ]
+    },
+    {
+      "id": "loopbox",
+      "key": "LOOPBOX",
+      "author": "jrs1717",
+      "slot": 0,
+      "name": "TIME",
+      "labels": [
+        "1/64",
+        "1/32",
+        "1/16",
+        "1/8",
+        "1/4",
+        "1/2"
+      ],
+      "renames": {},
+      "wideMaximum": 5,
+      "proofs": [
+        {
+          "namesAddress": 1074621238,
+          "bytes": 80,
+          "sha256": "e74bd4dba1bc46e87f9156eb25524f81f13faadbd3166d997d5a4a865cbbd3ef"
+        },
+        {
+          "namesAddress": 1074623350,
+          "bytes": 80,
+          "sha256": "e74bd4dba1bc46e87f9156eb25524f81f13faadbd3166d997d5a4a865cbbd3ef"
+        }
+      ]
+    },
+    {
+      "id": "loopbox",
+      "key": "LOOPBOX",
+      "author": "jrs1717",
+      "slot": 3,
+      "name": "RPT",
+      "labels": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "renames": {},
+      "wideMaximum": 7,
+      "proofs": [
+        {
+          "namesAddress": 1074621238,
+          "bytes": 72,
+          "sha256": "ee7d5bc6b7657acddaea0d08c6bc71333a5382190caa5c35ade66947b1bf78a7"
+        },
+        {
+          "namesAddress": 1074623350,
+          "bytes": 72,
+          "sha256": "ee7d5bc6b7657acddaea0d08c6bc71333a5382190caa5c35ade66947b1bf78a7"
+        }
+      ]
+    },
+    {
+      "id": "loopbox",
+      "key": "LOOPBOX",
+      "author": "jrs1717",
+      "slot": 6,
+      "name": "TYPE",
+      "labels": [
+        "LAYER",
+        "DUB",
+        "SLIDE"
+      ],
+      "renames": {
+        "0": {
+          "6": "LAYER"
+        },
+        "1": {
+          "6": "DUB"
+        },
+        "2": {
+          "6": "SLIDE"
+        }
+      },
+      "wideMaximum": null,
+      "proofs": [
+        {
+          "namesAddress": 1074621238,
+          "bytes": 166,
+          "sha256": "17dc25ac9ebeb75a16f0534020201013cb8481d7bfefbe09fc935e32f0237b4e"
+        },
+        {
+          "namesAddress": 1074623350,
+          "bytes": 166,
+          "sha256": "25b80ffcbf4d8083b2c80e5c4e2f8880cce5b2963c6ccb94c55d0c644972cbce"
+        }
+      ]
+    },
+    {
+      "id": "loopbox",
+      "key": "LOOPBOX",
+      "author": "jrs1717",
+      "slot": 8,
+      "name": "VAR",
+      "labels": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "renames": {},
+      "wideMaximum": null,
+      "proofs": [
+        {
+          "namesAddress": 1074621238,
+          "bytes": 56,
+          "sha256": "f5641d626d17265a6e715abe4ace7d36b315ebac3450d163cc34c8ca165702b5"
+        },
+        {
+          "namesAddress": 1074623350,
+          "bytes": 56,
+          "sha256": "f5641d626d17265a6e715abe4ace7d36b315ebac3450d163cc34c8ca165702b5"
+        }
+      ]
+    },
+    {
+      "id": "scat-johnson",
+      "key": "SCAT JOHNSON",
+      "author": "repeat98",
+      "slot": 2,
+      "name": "SIZE",
+      "labels": [
+        "1/64",
+        "1/32",
+        "1/24",
+        "1/16",
+        "1/8",
+        "1/4"
+      ],
+      "renames": {},
+      "wideMaximum": 5,
+      "proofs": [
+        {
+          "namesAddress": 1074621238,
+          "bytes": 80,
+          "sha256": "a92b3ab8b7e19964995408a55dc7565bb947c1e640f7197e5a2a3755cf05ffeb"
+        },
+        {
+          "namesAddress": 1074623350,
+          "bytes": 80,
+          "sha256": "a92b3ab8b7e19964995408a55dc7565bb947c1e640f7197e5a2a3755cf05ffeb"
+        }
+      ]
+    },
+    {
+      "id": "scat-johnson",
+      "key": "SCAT JOHNSON",
+      "author": "repeat98",
+      "slot": 3,
+      "name": "LEN",
+      "labels": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "6",
+        "8",
+        "12",
+        "16"
+      ],
+      "renames": {},
+      "wideMaximum": 7,
+      "proofs": [
+        {
+          "namesAddress": 1074621238,
+          "bytes": 74,
+          "sha256": "9917a2bfec239a793ea94221700c7d01c0d8c2b8eb11840197500c277331258f"
+        },
+        {
+          "namesAddress": 1074623350,
+          "bytes": 74,
+          "sha256": "9917a2bfec239a793ea94221700c7d01c0d8c2b8eb11840197500c277331258f"
+        }
+      ]
+    },
+    {
+      "id": "scat-johnson",
+      "key": "SCAT JOHNSON",
+      "author": "repeat98",
+      "slot": 6,
+      "name": "MODE",
+      "labels": [
+        "EVEN",
+        "RAND",
+        "FILL"
+      ],
+      "renames": {
+        "0": {
+          "6": "EVEN"
+        },
+        "1": {
+          "6": "RAND"
+        },
+        "2": {
+          "6": "FILL"
+        }
+      },
+      "wideMaximum": null,
+      "proofs": [
+        {
+          "namesAddress": 1074621238,
+          "bytes": 166,
+          "sha256": "12175c7c08b69a962e44bcb60c21e0bc478650c57049f586b89151fbe42b19f6"
+        },
+        {
+          "namesAddress": 1074623350,
+          "bytes": 166,
+          "sha256": "e30ae03780b2bde6daa34d4d663b8db17c4a90abe0ae20bb22eb51a39bd6f7ee"
+        }
+      ]
+    },
+    {
+      "id": "grainbox",
+      "key": "GRAINBOX",
+      "author": "jrs1717",
+      "slot": 0,
+      "name": "TIME",
+      "labels": [
+        "1/64",
+        "1/32",
+        "1/16",
+        "1/8",
+        "1/4",
+        "1/2"
+      ],
+      "renames": {},
+      "wideMaximum": 5,
+      "proofs": [
+        {
+          "namesAddress": 1074621238,
+          "bytes": 80,
+          "sha256": "e74bd4dba1bc46e87f9156eb25524f81f13faadbd3166d997d5a4a865cbbd3ef"
+        },
+        {
+          "namesAddress": 1074623350,
+          "bytes": 80,
+          "sha256": "e74bd4dba1bc46e87f9156eb25524f81f13faadbd3166d997d5a4a865cbbd3ef"
+        }
+      ]
+    },
+    {
+      "id": "grainbox",
+      "key": "GRAINBOX",
+      "author": "jrs1717",
+      "slot": 3,
+      "name": "RPT",
+      "labels": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "renames": {},
+      "wideMaximum": 7,
+      "proofs": [
+        {
+          "namesAddress": 1074621238,
+          "bytes": 72,
+          "sha256": "ee7d5bc6b7657acddaea0d08c6bc71333a5382190caa5c35ade66947b1bf78a7"
+        },
+        {
+          "namesAddress": 1074623350,
+          "bytes": 72,
+          "sha256": "ee7d5bc6b7657acddaea0d08c6bc71333a5382190caa5c35ade66947b1bf78a7"
+        }
+      ]
+    },
+    {
+      "id": "grainbox",
+      "key": "GRAINBOX",
+      "author": "jrs1717",
+      "slot": 6,
+      "name": "TYPE",
+      "labels": [
+        "CLOUD",
+        "ORBIT",
+        "SPARK"
+      ],
+      "renames": {
+        "0": {
+          "6": "CLOUD"
+        },
+        "1": {
+          "6": "ORBIT"
+        },
+        "2": {
+          "6": "SPARK"
+        }
+      },
+      "wideMaximum": null,
+      "proofs": [
+        {
+          "namesAddress": 1074621238,
+          "bytes": 168,
+          "sha256": "900312db7731b899eb1cd90b22de2b183043ed06d4e131164a24d5ab7cc0f6e8"
+        },
+        {
+          "namesAddress": 1074623350,
+          "bytes": 168,
+          "sha256": "f14180beb275c140ef1c79ffadb409d09d45798a00e23ab55acbf4b412fc9a6f"
+        }
+      ]
+    },
+    {
+      "id": "grainbox",
+      "key": "GRAINBOX",
+      "author": "jrs1717",
+      "slot": 8,
+      "name": "VAR",
+      "labels": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "renames": {},
+      "wideMaximum": null,
+      "proofs": [
+        {
+          "namesAddress": 1074621238,
+          "bytes": 56,
+          "sha256": "f5641d626d17265a6e715abe4ace7d36b315ebac3450d163cc34c8ca165702b5"
+        },
+        {
+          "namesAddress": 1074623350,
+          "bytes": 56,
+          "sha256": "f5641d626d17265a6e715abe4ace7d36b315ebac3450d163cc34c8ca165702b5"
+        }
+      ]
+    },
+    {
+      "id": "cassettebox",
+      "key": "CASSETTEBOX",
+      "author": "jrs1717",
+      "slot": 6,
+      "name": "DECK",
+      "labels": [
+        "HIFI",
+        "HOME",
+        "POCKT",
+        "VHS"
+      ],
+      "renames": {
+        "0": {
+          "6": "HIFI"
+        },
+        "1": {
+          "6": "HOME"
+        },
+        "2": {
+          "6": "POCKT"
+        },
+        "3": {
+          "6": "VHS"
+        }
+      },
+      "wideMaximum": null,
+      "proofs": [
+        {
+          "namesAddress": 1074621238,
+          "bytes": 190,
+          "sha256": "3cac50c14d86321ac9979499c7a8f4cb7cdf4f6fbacc29ea763402de080e4501"
+        },
+        {
+          "namesAddress": 1074623350,
+          "bytes": 190,
+          "sha256": "5ab6fcba9e90e75e3b526d221ad8182a6140ca705a861b5c96ec309e4655a66a"
+        }
+      ]
+    },
+    {
+      "id": "shatter",
+      "key": "SHATTER",
+      "author": "ilia-murzinov",
+      "slot": 6,
+      "name": "MODE",
+      "labels": [
+        "HARD",
+        "SOFT",
+        "CHAOS"
+      ],
+      "renames": {
+        "0": {
+          "6": "HARD"
+        },
+        "1": {
+          "6": "SOFT"
+        },
+        "2": {
+          "6": "CHAOS"
+        }
+      },
+      "wideMaximum": null,
+      "proofs": [
+        {
+          "namesAddress": 1074621238,
+          "bytes": 166,
+          "sha256": "cbd1fd91ee1625e107eb0be3586ff33cfc7b108369ffa8d1ee83550df9b6ed94"
+        },
+        {
+          "namesAddress": 1074623350,
+          "bytes": 166,
+          "sha256": "611ca6cd93dfbe2a8a86f40cefe01624b99ccbe518c87bc1c514f3c802415193"
+        }
+      ]
+    },
+    {
+      "id": "fet76",
+      "key": "FET76",
+      "author": "braikomarko-hub",
+      "slot": 4,
+      "name": "RATI",
+      "labels": [
+        "4:1",
+        "8:1",
+        "12:1",
+        "20:1",
+        "ALL"
+      ],
+      "renames": {},
+      "wideMaximum": null,
+      "proofs": [
+        {
+          "namesAddress": 1074621238,
+          "bytes": 72,
+          "sha256": "3f25776713cfd69846d6b32251f7374786f5dff5da42bd3d55b31c54ac6592ab"
+        },
+        {
+          "namesAddress": 1074623350,
+          "bytes": 72,
+          "sha256": "3f25776713cfd69846d6b32251f7374786f5dff5da42bd3d55b31c54ac6592ab"
+        }
+      ]
+    },
+    {
+      "id": "fet76",
+      "key": "FET76",
+      "author": "braikomarko-hub",
+      "slot": 6,
+      "name": "REV",
+      "labels": [
+        "LN",
+        "BLUE"
+      ],
+      "renames": {},
+      "wideMaximum": null,
+      "proofs": [
+        {
+          "namesAddress": 1074621238,
+          "bytes": 52,
+          "sha256": "60aa5f635b306ec06f428e2b458b53dc2c2d119341a31761f8041882979a1017"
+        },
+        {
+          "namesAddress": 1074623350,
+          "bytes": 52,
+          "sha256": "60aa5f635b306ec06f428e2b458b53dc2c2d119341a31761f8041882979a1017"
+        }
+      ]
+    },
+    {
+      "id": "vca160",
+      "key": "VCA160",
+      "author": "braikomarko-hub",
+      "slot": 3,
+      "name": "KEY",
+      "labels": [
+        "OFF",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8"
+      ],
+      "renames": {},
+      "wideMaximum": 8,
+      "proofs": [
+        {
+          "namesAddress": 1074621238,
+          "bytes": 86,
+          "sha256": "a846b92feefb3d700b0c1d49dec5a387a558b23a788ef15adfe8424757ce7492"
+        },
+        {
+          "namesAddress": 1074623350,
+          "bytes": 86,
+          "sha256": "a846b92feefb3d700b0c1d49dec5a387a558b23a788ef15adfe8424757ce7492"
+        }
+      ]
+    },
+    {
+      "id": "vca160",
+      "key": "VCA160",
+      "author": "braikomarko-hub",
+      "slot": 6,
+      "name": "KNEE",
+      "labels": [
+        "HARD",
+        "OVER"
+      ],
+      "renames": {},
+      "wideMaximum": null,
+      "proofs": [
+        {
+          "namesAddress": 1074621238,
+          "bytes": 54,
+          "sha256": "dbf81b3d8ceb22672aa71f542dda6c9a2e3acd53457c8d597ab25ebd3255cb9c"
+        },
+        {
+          "namesAddress": 1074623350,
+          "bytes": 54,
+          "sha256": "dbf81b3d8ceb22672aa71f542dda6c9a2e3acd53457c8d597ab25ebd3255cb9c"
+        }
+      ]
+    },
+    {
+      "id": "verberation",
+      "key": "VERBERATION",
+      "author": "sambanks",
+      "slot": 6,
+      "name": "TYPE",
+      "labels": [
+        "ROOM",
+        "PLAT",
+        "HALL",
+        "80S"
+      ],
+      "renames": {
+        "0": {
+          "6": "ROOM"
+        },
+        "1": {
+          "6": "PLAT"
+        },
+        "2": {
+          "6": "HALL"
+        },
+        "3": {
+          "6": "80S"
+        }
+      },
+      "wideMaximum": null,
+      "proofs": [
+        {
+          "namesAddress": 1074621238,
+          "bytes": 190,
+          "sha256": "caa39cbbbb829bdf48cea42fcae3a5c1d07c149b32cc300901c7d84f3f046f8a"
+        },
+        {
+          "namesAddress": 1074623350,
+          "bytes": 190,
+          "sha256": "54460ddf53b4afcd957f31b58e2b69176cd4bfa93339333b39a9f464dd9be38d"
+        }
+      ]
+    },
+    {
+      "id": "flanger",
+      "key": "TZ FLANGER",
+      "author": "repeat98",
+      "slot": 6,
+      "name": "SYNC",
+      "labels": [
+        "FREE",
+        "8BAR",
+        "4BAR",
+        "2BAR",
+        "1BAR",
+        "1/2",
+        "1/4",
+        "1/8",
+        "1/16"
+      ],
+      "renames": {},
+      "wideMaximum": 8,
+      "proofs": [
+        {
+          "namesAddress": 1074621238,
+          "bytes": 100,
+          "sha256": "9fd36e118e7265e27f14022d216a6cd339ab03b412ccb8d0ddf91d2a35f7c8ba"
+        },
+        {
+          "namesAddress": 1074623350,
+          "bytes": 100,
+          "sha256": "9fd36e118e7265e27f14022d216a6cd339ab03b412ccb8d0ddf91d2a35f7c8ba"
+        }
+      ]
+    },
+    {
+      "id": "flanger",
+      "key": "TZ FLANGER",
+      "author": "repeat98",
+      "slot": 8,
+      "name": "POL",
+      "labels": [
+        "POS",
+        "NEG"
+      ],
+      "renames": {},
+      "wideMaximum": null,
+      "proofs": [
+        {
+          "namesAddress": 1074621238,
+          "bytes": 52,
+          "sha256": "c82814bdd9f25512aa03e1f76e8d6cfd02516e1252174adc8eadf2e45f35185a"
+        },
+        {
+          "namesAddress": 1074623350,
+          "bytes": 52,
+          "sha256": "c82814bdd9f25512aa03e1f76e8d6cfd02516e1252174adc8eadf2e45f35185a"
+        }
+      ]
+    },
+    {
+      "id": "phaser",
+      "key": "PHASER 4-12",
+      "author": "repeat98",
+      "slot": 6,
+      "name": "STGS",
+      "labels": [
+        " 4 ",
+        " 6 ",
+        " 8 ",
+        " 12 "
+      ],
+      "renames": {},
+      "wideMaximum": null,
+      "proofs": [
+        {
+          "namesAddress": 1074621238,
+          "bytes": 66,
+          "sha256": "c371c2a78942ddf96cc56c39fee577f4c566168d1c31b8d130dd35720c8f72b2"
+        },
+        {
+          "namesAddress": 1074623350,
+          "bytes": 66,
+          "sha256": "c371c2a78942ddf96cc56c39fee577f4c566168d1c31b8d130dd35720c8f72b2"
+        }
+      ]
+    },
+    {
+      "id": "phaser",
+      "key": "PHASER 4-12",
+      "author": "repeat98",
+      "slot": 8,
+      "name": "SYNC",
+      "labels": [
+        "FREE",
+        "BEAT"
+      ],
+      "renames": {},
+      "wideMaximum": null,
+      "proofs": [
+        {
+          "namesAddress": 1074621238,
+          "bytes": 54,
+          "sha256": "e25daa4000b2eb33d43d1847a27acb4794d66e2f6813d645faa9d7b9a97fb3e4"
+        },
+        {
+          "namesAddress": 1074623350,
+          "bytes": 54,
+          "sha256": "e25daa4000b2eb33d43d1847a27acb4794d66e2f6813d645faa9d7b9a97fb3e4"
+        }
+      ]
+    },
+    {
+      "id": "echohall",
+      "key": "ECHOHALL",
+      "author": "GnocchiBalboa",
+      "slot": 0,
+      "name": "TIME",
+      "labels": [
+        "1/16",
+        "1/16",
+        "1/16",
+        "1/16",
+        "1/16",
+        "1/16",
+        "1/16",
+        "1/16",
+        "1/16",
+        "1/16",
+        "1/16",
+        "1/16",
+        "1/16",
+        "1/16",
+        "1/16",
+        "1/16",
+        "1/16",
+        "1/16",
+        "1/16",
+        "1/16",
+        "1/16",
+        "1/16",
+        "1/8T",
+        "1/8T",
+        "1/8T",
+        "1/8T",
+        "1/8T",
+        "1/8T",
+        "1/8T",
+        "1/8T",
+        "1/8T",
+        "1/8T",
+        "1/8T",
+        "1/8T",
+        "1/8T",
+        "1/8T",
+        "1/8T",
+        "1/8T",
+        "1/8T",
+        "1/8T",
+        "1/8T",
+        "1/8T",
+        "1/8T",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8.",
+        "1/8.",
+        "1/8.",
+        "1/8.",
+        "1/8.",
+        "1/8.",
+        "1/8.",
+        "1/8.",
+        "1/8.",
+        "1/8.",
+        "1/8.",
+        "1/8.",
+        "1/8.",
+        "1/8.",
+        "1/8.",
+        "1/8.",
+        "1/8.",
+        "1/8.",
+        "1/8.",
+        "1/8.",
+        "1/8.",
+        "1/8.",
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4.",
+        "1/4.",
+        "1/4.",
+        "1/4.",
+        "1/4.",
+        "1/4.",
+        "1/4.",
+        "1/4.",
+        "1/4.",
+        "1/4.",
+        "1/4.",
+        "1/4.",
+        "1/4.",
+        "1/4.",
+        "1/4.",
+        "1/4.",
+        "1/4.",
+        "1/4.",
+        "1/4.",
+        "1/4.",
+        "1/4."
+      ],
+      "renames": {},
+      "wideMaximum": 127,
+      "proofs": [
+        {
+          "namesAddress": 1074621238,
+          "bytes": 894,
+          "sha256": "f08ba8535ee1f217930df040d31d6af20a4fc00e12b8433d3129b11ec66ee109"
+        },
+        {
+          "namesAddress": 1074623350,
+          "bytes": 894,
+          "sha256": "f08ba8535ee1f217930df040d31d6af20a4fc00e12b8433d3129b11ec66ee109"
+        }
+      ]
+    }
+  ],
+  "repitchPatches": [
+    {
+      "address": 1073758314,
+      "guardLength": 8,
+      "guardSha256": "421c09bf6657197a8b4ebc95e327dcd230d4509c7a1a6703a918101c2a44d5ac",
+      "kind": "detour",
+      "symbol": "rate_gate",
+      "bytes": 8,
+      "note": "resolve REPITCH for the track the increment is built for"
+    },
+    {
+      "address": 1073758366,
+      "guardLength": 8,
+      "guardSha256": "9982b6d4cc8edcabba720802078541d3c677c7e1383544e53b88db927d816814",
+      "kind": "detour",
+      "symbol": "pitch_gate",
+      "bytes": 8,
+      "note": "REPITCH: PTCH not applied"
+    },
+    {
+      "address": 1073758464,
+      "guardLength": 8,
+      "guardSha256": "cfb51026afa59069c37a05dce3ec521567135c112d210e4a0f29129e3e353df7",
+      "kind": "detour",
+      "symbol": "rate_hook",
+      "bytes": 8,
+      "note": "scale the shared CPU/DSP playback increment"
+    },
+    {
+      "address": 1073773974,
+      "guardLength": 6,
+      "guardSha256": "ff2ae4a919e2e8850a9180cf2d7e53ce07e728ad9dac7e6c3f8eee3027951fbf",
+      "kind": "detour",
+      "symbol": "tstr_resolve",
+      "bytes": 6,
+      "note": "the voice renderer resolves REPITCH to OFF: dry, forwards and back"
+    },
+    {
+      "address": 1074194204,
+      "guardLength": 10,
+      "guardSha256": "45cf9363cc868dea350fb606f94041c365d08ba8a23a49ee707aabf1f7382f88",
+      "kind": "detour",
+      "symbol": "attr_label",
+      "bytes": 10,
+      "note": "audio editor ATTR: TIMESTRETCH prints REPITCH"
+    },
+    {
+      "address": 1074196054,
+      "guardLength": 8,
+      "guardSha256": "3579f297a903662f1577e307da394a680c0a847098bde766b10d0c4e77bc5b23",
+      "kind": "detour",
+      "symbol": "attr_up",
+      "bytes": 8,
+      "note": "audio editor ATTR: TIMESTRETCH up, BEAT -> REPITCH"
+    },
+    {
+      "address": 1074196348,
+      "guardLength": 8,
+      "guardSha256": "4695532f6a5b8ec36fcbff91f5b4bf24ac84e1def253b8b678c20c2e754b7b5f",
+      "kind": "detour",
+      "symbol": "attr_down",
+      "bytes": 8,
+      "note": "audio editor ATTR: TIMESTRETCH down, REPITCH -> BEAT"
+    },
+    {
+      "address": 1074606350,
+      "guardLength": 4,
+      "guardSha256": "5a6d670806496094839c260dbcab4b510b7f1d3bd1c91ba8e85fd42be4617df0",
+      "kind": "pointer",
+      "symbol": "tstr_fmt",
+      "addend": 0,
+      "note": "STATIC TSTR formatter"
+    },
+    {
+      "address": 1074606752,
+      "guardLength": 4,
+      "guardSha256": "5a6d670806496094839c260dbcab4b510b7f1d3bd1c91ba8e85fd42be4617df0",
+      "kind": "pointer",
+      "symbol": "tstr_fmt",
+      "addend": 0,
+      "note": "FLEX TSTR formatter"
+    },
+    {
+      "address": 1074606358,
+      "guardLength": 4,
+      "guardSha256": "1b003aa5d0dd76ca26c5c00918ec125b45cc1c3115740763d6139a09ff16e57b",
+      "kind": "pointer",
+      "symbol": "ptch_widget",
+      "addend": 0,
+      "note": "STATIC PTCH knob"
+    },
+    {
+      "address": 1074606760,
+      "guardLength": 4,
+      "guardSha256": "1b003aa5d0dd76ca26c5c00918ec125b45cc1c3115740763d6139a09ff16e57b",
+      "kind": "pointer",
+      "symbol": "ptch_widget",
+      "addend": 0,
+      "note": "FLEX PTCH knob"
+    },
+    {
+      "address": 1074606302,
+      "guardLength": 4,
+      "guardSha256": "1bc5d0e3df0ea12c4d0078668d14924f95106bbe173e196de50fe13a900b0937",
+      "kind": "poke",
+      "code": "00000005",
+      "note": "STATIC TSTR count 4 -> 5"
+    },
+    {
+      "address": 1074606704,
+      "guardLength": 4,
+      "guardSha256": "1bc5d0e3df0ea12c4d0078668d14924f95106bbe173e196de50fe13a900b0937",
+      "kind": "poke",
+      "code": "00000005",
+      "note": "FLEX TSTR count 4 -> 5"
+    },
+    {
+      "address": 1074606398,
+      "guardLength": 4,
+      "guardSha256": "fa8462bfa8fe5c0ba11a44685e09db5e11061ea578b33480b0c77cfe2ac77165",
+      "kind": "poke",
+      "code": "40046ab4",
+      "note": "STATIC TSTR widget 4 -> 5 positions"
+    },
+    {
+      "address": 1074606800,
+      "guardLength": 4,
+      "guardSha256": "fa8462bfa8fe5c0ba11a44685e09db5e11061ea578b33480b0c77cfe2ac77165",
+      "kind": "poke",
+      "code": "40046ab4",
+      "note": "FLEX TSTR widget 4 -> 5 positions"
+    }
+  ],
+  "wideGuard": {
+    "address": 1074035260,
+    "guardLength": 6,
+    "guardSha256": "9b2c003ba4d776237ad71bef15451bfea4447f2acca77ef6922dcea6ac52ca78"
+  },
+  "proofs": [
+    {
+      "moduleIds": [],
+      "regions": [],
+      "caveCursor": 1074621216,
+      "overflowCursor": 1074603216,
+      "caveLimit": 1074625596
+    },
+    {
+      "moduleIds": [
+        "repitch"
+      ],
+      "regions": [
+        {
+          "address": 1074621312,
+          "bytes": 576,
+          "sha256": "cbf8ce918648f752731e22538ef4f88f7e3766bcc1f4f293f2697535ba824326",
+          "note": "repitch"
+        },
+        {
+          "address": 1073758314,
+          "bytes": 8,
+          "sha256": "111f0a13c800e69791caa423b32a3a2f0e3c1e331f53097b9911a7955e731a35",
+          "note": "resolve REPITCH for the track the increment is built for"
+        },
+        {
+          "address": 1073758366,
+          "bytes": 8,
+          "sha256": "758fe368d007fd2a1d623143b41c923e112d91eeb6c399d320c4e8cdbafa4af3",
+          "note": "REPITCH: PTCH not applied"
+        },
+        {
+          "address": 1073758464,
+          "bytes": 8,
+          "sha256": "c583c034751198ffd8f3fb3efe9ff7eb5c28a97633524aae5e9df8f062f5c0d1",
+          "note": "scale the shared CPU/DSP playback increment"
+        },
+        {
+          "address": 1073773974,
+          "bytes": 6,
+          "sha256": "6b40f5c5ee854529d4378807416296c454b56d698996624d526ce174a67e6506",
+          "note": "the voice renderer resolves REPITCH to OFF: dry, forwards and back"
+        },
+        {
+          "address": 1074194204,
+          "bytes": 10,
+          "sha256": "0239e130ddef79f106374ea4bfba16410d58834a68f3353ebd4c7a7f2adddc2d",
+          "note": "audio editor ATTR: TIMESTRETCH prints REPITCH"
+        },
+        {
+          "address": 1074196054,
+          "bytes": 8,
+          "sha256": "959240ca26a51e812e6cdf4412caa817845370988f69af130e12f136ed6229cf",
+          "note": "audio editor ATTR: TIMESTRETCH up, BEAT -> REPITCH"
+        },
+        {
+          "address": 1074196348,
+          "bytes": 8,
+          "sha256": "fc328ea198e7d4c0c43ab9c9aa809ade6dedeee59de282d661ed4497f684c2d8",
+          "note": "audio editor ATTR: TIMESTRETCH down, REPITCH -> BEAT"
+        },
+        {
+          "address": 1074606350,
+          "bytes": 4,
+          "sha256": "0e3157d54a6cc12d647a832c12f609d65e7142596fb0b1798f2fe6af72b960a7",
+          "note": "STATIC TSTR formatter"
+        },
+        {
+          "address": 1074606752,
+          "bytes": 4,
+          "sha256": "0e3157d54a6cc12d647a832c12f609d65e7142596fb0b1798f2fe6af72b960a7",
+          "note": "FLEX TSTR formatter"
+        },
+        {
+          "address": 1074606358,
+          "bytes": 4,
+          "sha256": "5f97ef45eb8ca1a87def5fbf87078c71b7f8e6abe5b9f1ffef2b97f71d464f8f",
+          "note": "STATIC PTCH knob"
+        },
+        {
+          "address": 1074606760,
+          "bytes": 4,
+          "sha256": "5f97ef45eb8ca1a87def5fbf87078c71b7f8e6abe5b9f1ffef2b97f71d464f8f",
+          "note": "FLEX PTCH knob"
+        },
+        {
+          "address": 1074606302,
+          "bytes": 4,
+          "sha256": "221f8af2372a95064f2ef7d7712216a9ab46e7ef98482fd237e106f83eaa7569",
+          "note": "STATIC TSTR count 4 -> 5"
+        },
+        {
+          "address": 1074606704,
+          "bytes": 4,
+          "sha256": "221f8af2372a95064f2ef7d7712216a9ab46e7ef98482fd237e106f83eaa7569",
+          "note": "FLEX TSTR count 4 -> 5"
+        },
+        {
+          "address": 1074606398,
+          "bytes": 4,
+          "sha256": "279feda7fcd8ba4b216d6757498a71cd2d2a3439efc4511d9b65876f5d9f9cd9",
+          "note": "STATIC TSTR widget 4 -> 5 positions"
+        },
+        {
+          "address": 1074606800,
+          "bytes": 4,
+          "sha256": "279feda7fcd8ba4b216d6757498a71cd2d2a3439efc4511d9b65876f5d9f9cd9",
+          "note": "FLEX TSTR widget 4 -> 5 positions"
+        }
+      ],
+      "caveCursor": 1074621888,
+      "overflowCursor": 1074603216,
+      "caveLimit": 1074625596
+    },
+    {
+      "moduleIds": [
+        "tapeecho",
+        "euclid"
+      ],
+      "regions": [
+        {
+          "address": 1074621216,
+          "bytes": 402,
+          "sha256": "d647b8d030a93ee5a2b31f7507bb2ed38fc72d8bd3c30ffbef2e0e833cbed4f4",
+          "note": "TAPE ECHO descriptor"
+        },
+        {
+          "address": 1074621632,
+          "bytes": 402,
+          "sha256": "32691512d755cf561eedca9b97129fecbc5ae559ca7210e16871f940fc2eaf2c",
+          "note": "EUCLID descriptor"
+        },
+        {
+          "address": 1074622080,
+          "bytes": 244,
+          "sha256": "80e3ddeb52937d8fca9c89b01d638f523df2a089820602578e0896b509a3beba",
+          "note": "Tape TIME formatter"
+        },
+        {
+          "address": 1074622324,
+          "bytes": 54,
+          "sha256": "e25daa4000b2eb33d43d1847a27acb4794d66e2f6813d645faa9d7b9a97fb3e4",
+          "note": "TAPE ECHO SYNC"
+        },
+        {
+          "address": 1074622378,
+          "bytes": 352,
+          "sha256": "5d5023bfda06b668743d9245dee3f60c5d0ad178c28c725c843307f9cec372c4",
+          "note": "EUCLID STEPS"
+        },
+        {
+          "address": 1074622730,
+          "bytes": 356,
+          "sha256": "1e02e29db0b74143092fca8ca001ad62a392b90cef1d54b2b2136f2f83370962",
+          "note": "EUCLID PULSE"
+        },
+        {
+          "address": 1074623086,
+          "bytes": 350,
+          "sha256": "3dfc58ef5f3e40ae06d2206a50d23f5f8ad398caa1c2d11f268872550b2cb4e5",
+          "note": "EUCLID ROT"
+        },
+        {
+          "address": 1074623436,
+          "bytes": 72,
+          "sha256": "2f0b2a6aa567537cbe61ef5f68542ce67189fc65d4c4ec0436ff93d5544ae000",
+          "note": "EUCLID RATE"
+        },
+        {
+          "address": 1074623508,
+          "bytes": 290,
+          "sha256": "7ad46ce8d893040f388a992a38a0e0c611ab2f23ab7276e7f9f168435be81dc6",
+          "note": "EUCLID TYPE"
+        },
+        {
+          "address": 1074623798,
+          "bytes": 254,
+          "sha256": "19db4293d4cc6773a7bb72a4e4f690d67baef2c4c34e21a1b28795ffb9547ce1",
+          "note": "EUCLID OUT"
+        },
+        {
+          "address": 1074624052,
+          "bytes": 116,
+          "sha256": "6e3237adcdebee85b8ea6dc465596b61a9805e522824628360fc0b799148d543",
+          "note": "wide dial"
+        },
+        {
+          "address": 1074035260,
+          "bytes": 6,
+          "sha256": "99487b66c7651f1818e9383f229c91075764e1928cf191f159ec8e8b801775bc",
+          "note": "wide dial hook"
+        }
+      ],
+      "caveCursor": 1074624168,
+      "overflowCursor": 1074603216,
+      "caveLimit": 1074625596
+    }
+  ]
+}

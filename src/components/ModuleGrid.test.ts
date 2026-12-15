@@ -1,0 +1,31 @@
+// @vitest-environment jsdom
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import { describe, expect, it } from 'vitest'
+import { ModuleGrid } from './ModuleGrid'
+import { MODULES } from '../catalog/modules'
+
+describe('the module tiles on the Octatrack page', () => {
+  // A tester's unit carried a module the library does not have: its tile threw while rendering (DETAILS[id].label).
+  it('shows a module on the unit that is not in the library, without its artwork', () => {
+    const known = MODULES[0].id, none = () => {}
+    const html = renderToStaticMarkup(createElement(ModuleGrid, { ids: [known], inventory: { moduleIds: [known, 'private-build'], removedStockFx: [] },
+      describe: () => '', onOpen: none, onRemove: none, onKeep: none, onSaveUnit: none }))
+    expect(html).toContain('private-build')
+    expect(html).toContain('Not in the library')
+  })
+  it('marks a module the next sync updates', () => {
+    const [a, b] = MODULES.map(module => module.id), none = () => {}
+    const html = renderToStaticMarkup(createElement(ModuleGrid, { ids: [a, b], inventory: { moduleIds: [a, b], removedStockFx: [], outdated: [b] }, describe: () => '', onOpen: none, onRemove: none, onKeep: none }))
+    expect(html.match(/module-tile is-update/g)).toHaveLength(1)
+    expect(html).toContain('Updates')
+    expect(html).toContain('Stays')
+  })
+  it('offers a new set from the unit when the page passes it, and never for an empty set', () => {
+    const [a, b] = MODULES.map(module => module.id), none = () => {}
+    const grid = (ids: string[], onSaveUnit?: () => void) => renderToStaticMarkup(createElement(ModuleGrid, { ids, inventory: { moduleIds: [a], removedStockFx: [] }, describe: () => '', onOpen: none, onRemove: none, onKeep: none, onSaveUnit }))
+    expect(grid([a, b], none)).toContain('New set from your Octatrack')
+    expect(grid([a, b])).not.toContain('New set from your Octatrack') // a set already matches the unit
+    expect(grid([], none)).not.toContain('New set from your Octatrack') // an empty set is filled from the unit instead
+  })
+})

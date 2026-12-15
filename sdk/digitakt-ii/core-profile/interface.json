@@ -1,0 +1,234 @@
+{
+  "schemaVersion": 1,
+  "machine": "digitakt-ii",
+  "interface": "1.1",
+  "status": "Modwerk's Digitakt II base for OS 1.17, built on Modwerk's own core with the core-dt2 1.1 interface and selected by the SHA-256 in sdk/machines/digitakt-ii/base-binding.json.",
+  "events": [
+    {
+      "name": "ev_tick",
+      "when": "the UI compose check, approximately 30 Hz",
+      "handler": "void f(void *ctrl); set ctrl + 0x20 to 1 to request redraw; not an audio-rate clock"
+    },
+    {
+      "name": "ev_draw",
+      "when": "after the OS composes the 128x64 screen",
+      "handler": "void f(void *bmp, void *ctrl)"
+    },
+    {
+      "name": "ev_key",
+      "when": "a UI key event",
+      "handler": "int f(void *brain, void *event); nonzero consumes the event"
+    },
+    {
+      "name": "ev_enc",
+      "when": "a UI encoder event",
+      "handler": "int f(void *brain, void *event); nonzero consumes the event"
+    },
+    {
+      "name": "ev_settings",
+      "when": "building the SETTINGS menu",
+      "handler": "void f(void *menu)"
+    },
+    {
+      "name": "ev_personalize",
+      "when": "building the PERSONALIZE menu",
+      "handler": "void f(void *menu)"
+    },
+    {
+      "name": "ev_frame_params",
+      "since": "1.1",
+      "when": "once a frame, in the frame interrupt, before the stock modulators add their values",
+      "handler": "void f(int16_t *values, int stride); track t's value j at values[stride * t + j], stride 71; add to it, held in the parameter's range; the kit and the pages are untouched",
+      "site": {
+        "os": "1.17",
+        "address": "0x4002e90c",
+        "instructions": 1,
+        "sha256": "6aaa49c08344ed1f4b9376627d69ea1d9e6e172d8480922c384edd9ac46ea302"
+      },
+      "order": "lower order first (shipped mods use 10-90); every handler sees the values the earlier ones left"
+    },
+    {
+      "name": "ev_key_leds",
+      "since": "1.1",
+      "when": "every UI frame, after the frame clears the key LEDs and before the stock views set theirs (UI task)",
+      "handler": "void f(void *mgr); set an LED with fw_led_set(mgr, logical, 2, value); the first setter of an LED wins, so a handler's LED stays over the stock view's",
+      "site": {
+        "os": "1.17",
+        "address": "0x400311a2",
+        "instructions": 2,
+        "sha256": "cea65d5607761da9df8c0c7d7017d3552f7d8fa860ee8a93172c993bb01290d2"
+      },
+      "order": "lower order first (shipped mods use 10-90); the first handler to set an LED keeps it"
+    },
+    {
+      "name": "ev_seq_audio_phrase",
+      "since": "1.1",
+      "when": "On supported audio note trigs after pitch resolution, and on later empty steps when requested. Subscribers are visited in ascending contribution order.",
+      "handler": "uint32_t handler(const struct dt2_seq_grid_window *window, uint32_t pitch, uint32_t velocity, struct dt2_seq_phrase_note *notes); write at most eight notes to notes and return their count. Zero passes through or ends continuation. REST is silent. OR CARRY into the count to request empty steps. Use the read-only stock deadlines, keep work bounded, and leave the stock queue untouched."
+    },
+    {
+      "name": "ev_seq_note",
+      "since": "1.1",
+      "when": "After the OS constructs a supported audio note, on PLAY and subsequent steps, before the note enters the stock queue.",
+      "handler": "int32_t handler(const struct dt2_seq_note_context *context, uint32_t pitch); return a pitch from 0 through 127, or leave the current pitch unchanged with an out-of-range result. The context is read-only.",
+      "order": "Four slots, in ascending contribution order. Each callback sees the previous accepted pitch."
+    },
+    {
+      "name": "ev_audio_frame",
+      "since": "1.1",
+      "when": "on the ColdFire audio frame path, immediately before the stock DSP transfer",
+      "handler": "void f(unsigned int data_bytes, const void *data, unsigned int frame_bytes, const void *reply)",
+      "order": "lower subscription order first; linker breaks ties by module ID and contribution order",
+      "room": 4,
+      "purpose": "The arguments are the original stock transfer arguments and are borrowed for this call. A subscriber may update its own preallocated state and its explicitly reserved DSP frame-tail data words only. Preserve stock data, command words and reply storage. Do not allocate, block or retain the pointers."
+    }
+  ],
+  "tables": [
+    {
+      "name": "core_fast",
+      "entry": 4,
+      "purpose": "Copy-table entries used to move linked .fast code into the Digitakt II SRAM tail on the first UI tick."
+    },
+    {
+      "name": "core_projdata",
+      "since": "1.1",
+      "entry": 4,
+      "room": 4,
+      "purpose": "Pointers to core_projdata_t descriptors {tag[4], size, data, loaded}: each mod's block in the project file's header gap (+0x1c to +0x200), saved with every project save and loaded back. Reader: core's store (project save and load sites). A mod claims projdata:<tag>.",
+      "sites": [
+        {
+          "os": "1.17",
+          "address": "0x400df932",
+          "instructions": 1,
+          "sha256": "be28bf581aa32f87a3306f04738f1dbdb4b28489865cd0d88145466f2740333c",
+          "role": "project save"
+        },
+        {
+          "os": "1.17",
+          "address": "0x400df99c",
+          "instructions": 1,
+          "sha256": "39d8feaa0cf09fbdc868baea4e44be238666cbfcbf350883559c99085034a789",
+          "role": "project load"
+        }
+      ]
+    },
+    {
+      "name": "core_kitdata",
+      "since": "1.1",
+      "entry": 4,
+      "room": 4,
+      "purpose": "Pointers to core_kitdata_t descriptors {tag[4], size, data, changed}: each mod's block per kit (128 kits), after each kit record's end mark, saved with the project and SAVE KIT, loaded back and copied with the firmware's kit copies. All mods share 143 bytes a kit record (core_kitdata_room()); the record's last 48 bytes hold the base's project archive; a block that does not fit is left out. Reader: core's store. A mod claims kitdata:<tag>.",
+      "sites": [
+        {
+          "os": "1.17",
+          "address": "0x400dbee4",
+          "instructions": 1,
+          "sha256": "1a4f590b6150643d45e52f347f5e32771feeeb47a764c2337fc4d6faefdfeb8f",
+          "role": "kit save"
+        },
+        {
+          "os": "1.17",
+          "address": "0x400db8be",
+          "instructions": 1,
+          "sha256": "1a4f590b6150643d45e52f347f5e32771feeeb47a764c2337fc4d6faefdfeb8f",
+          "role": "kit load"
+        },
+        {
+          "os": "1.17",
+          "address": "0x40136388",
+          "instructions": 3,
+          "sha256": "a48eab821488cf202e892b5cad063488c972824e57c3d851ab402463dc0f5657",
+          "role": "memcpy: follows kit copies in RAM (pattern copy and paste, PASTE KIT, undo)"
+        }
+      ]
+    },
+    {
+      "name": "core_project_archive",
+      "since": "1.1",
+      "order": "ascending",
+      "purpose": "Pointers to fixed-size project save/load descriptors.",
+      "entry": 4,
+      "room": 4
+    },
+    {
+      "name": "core_mixer_pages",
+      "since": "1.1",
+      "entry": 4,
+      "room": 4,
+      "purpose": "Null-terminated pointers to dt2_mixer_extension descriptors, each holding a native page descriptor and void draw(void *view, void *bitmap). The UI reads the table when constructing the Mixer page list and dispatches draw for the active registered page. Lower contribution order first, ties by module ID and contribution order. The renderer may draw into its own page bitmap and update module-owned state; the view is borrowed and stock navigation and page state are read-only."
+    },
+    {
+      "name": "core_machines",
+      "since": "1.1",
+      "entry": 4,
+      "room": 4,
+      "purpose": "Null-terminated pointers to struct dt2_machine records (mk2/machines.h): track machines added after the seven stock types, each with its own machine type 7-10 (claimed as machine:<type>, saved with kits), the stock type it stands for, its names and its five knob names on the stand-in's parameters. The base lists them in the machine menu, keeps them through kit load, shows their knob names while a page shows that machine and, when the module's package carries a build.sharc player, sends their voices to it on the sound chip through that type's registry slot; without one they play as the stock type they stand for."
+    }
+  ],
+  "exports": [
+    {
+      "name": "core_project_archive",
+      "since": "1.1",
+      "prototype": "Contribute a pointer to a const dt2_project_archive_t with a unique tag, four-byte-aligned size, save(void *data), and load(const void *data).",
+      "purpose": "Runs on full active-project save and load, in ascending contribution order. The archive shares 5632 bytes including its eight-byte header and eight bytes per block. A contribution may write only its own save block and read only its own load block. Load receives null for missing data or a new project. Oversized contributions are skipped and counted as conflicts."
+    },
+    {
+      "name": "core_additem",
+      "prototype": "void core_additem(menu, row)",
+      "purpose": "Add a SETTINGS or PERSONALIZE row from the corresponding event handler."
+    },
+    {
+      "name": "core_addvalue",
+      "since": "1.1",
+      "prototype": "void core_addvalue(void *menu, const core_value_t *row)",
+      "purpose": "Add a PERSONALIZE or SETTINGS row that shows a label and, on the right as LED INTENSITY does, values[get()]; from ev_personalize or ev_settings."
+    },
+    {
+      "name": "core_kit_on",
+      "since": "1.1",
+      "prototype": "int core_kit_on(void)",
+      "purpose": "The kit on (the pattern on's), -1 for none."
+    },
+    {
+      "name": "core_kitdata_room",
+      "since": "1.1",
+      "prototype": "uint32_t core_kitdata_room(void)",
+      "purpose": "Bytes a kit record holds for the mods' blocks (143)."
+    },
+    {
+      "name": "core_machine_view_track",
+      "since": "1.1",
+      "prototype": "volatile uint32_t core_machine_view_track (mk2/machines.h)",
+      "purpose": "The track (0-15, or DT2_MACHINE_VIEW_NONE) whose voice the machine players on the sound chip post in core_machine_view. A module's page sets it from the UI task while it shows that track; the base sends it with every transfer."
+    },
+    {
+      "name": "core_machine_view",
+      "since": "1.1",
+      "prototype": "volatile uint32_t core_machine_view[DT2_MACHINE_VIEW_WORDS] (mk2/machines.h)",
+      "purpose": "32 words a machine player posted about the view track's voice, as of the last transfer's reply. Read-only. The player's own magic first, then the track the words describe; anything else is the player's. A view naming another track, or another magic, is not this module's."
+    },
+    {
+      "name": "core_machine_sample_views",
+      "since": "1.1",
+      "prototype": "volatile uint32_t core_machine_sample_views (mk2/machines.h)",
+      "purpose": "Counts the SRC page's sample view as it draws: it changes in every frame composed while the second page shows and in no other, so an ev_draw handler that sees it changed since its last call may draw over the sample view of the current track. Read-only."
+    },
+    {
+      "name": "core_store_conflicts",
+      "since": "1.1",
+      "prototype": "volatile uint32_t core_store_conflicts",
+      "purpose": "How many times a save or a load met bytes in the mods' areas that are not core's; core left them as they were."
+    },
+    {
+      "name": "fw_*",
+      "since": "1.1",
+      "prototype": "digitakt-mk2/core.h: fw_led_set. mk2/core.h: Modwerk's drawing and view bindings.",
+      "purpose": "Firmware locations for the LED frame and module pages. Track selection uses fw_pattern_ui (0x44f370a0), fw_track_at (0x4004abb8), and fw_select_track (0x40077308). Use these from the UI task. Build preflight rejects the raw +Drive block write."
+    }
+  ],
+  "claims": [],
+  "memory": {
+    "area": "0x47f00000-0x47f40000",
+    "fast": "0x8000f100-0x80010000"
+  }
+}

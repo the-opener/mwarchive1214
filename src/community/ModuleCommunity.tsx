@@ -1,0 +1,115 @@
+import { MemberPrompt } from './MemberPrompt'
+import { useEffect, useState } from 'react'
+import { api, apiFetch } from './api'
+import { apiUrl, assetUrl } from '../hosting'
+import { moduleMediaDocument } from './module-media'
+import { moduleMediaGuide } from '../catalog/module-media-guides'
+import type { PublicMedia } from './api'
+import { useCommunity } from './context'
+import { Icon } from '../components/Icon'
+import { AudioPlayer } from '../components/AudioPlayer'
+import { MediaCredits } from '../components/MediaCredits'
+import { DeviceText } from '../components/DeviceText'
+import { ModulePopularity } from './ModulePopularity'
+import { moduleThreadId } from './modules'
+import { ForumThreadView } from './ForumThreadView'
+import { MODULE_STATISTICS_CHANGED } from './module-statistics'
+import { useBookmarkToggle } from '../components/use-bookmark-toggle'
+import { SubmittedAudioPreviews } from '../components/SubmittedAudioPreviews'
+import { useModuleAudioPreviews } from '../components/audio-preview-context'
+// `likes` and `liked` are the module's bookmark count and whether this member had bookmarked it when it loaded.
+type Data = {likes:number;liked:boolean;downloads?:number;downloadsStarted?:string|null;discussionCount?:number;sharedConfigurations?:number;worksReports?:number;media:PublicMedia[]}
+function MediaPreview({item,privatePreview}:{item:PublicMedia;privatePreview:boolean}) {
+  const [preview,setPreview]=useState<{id:string;url:string}|null>(null),[error,setError]=useState('')
+  useEffect(()=>{
+    if(!privatePreview)return
+    let cancelled=false,url=''
+    void apiFetch('/media/'+item.id).then(async result=>{
+      if(!result.ok)throw new Error('This preview could not be loaded.')
+      const blob=await result.blob()
+      if(cancelled)return
+      url=URL.createObjectURL(blob);setPreview({id:item.id,url})
+    }).catch(error=>{if(!cancelled)setError(error.message)})
+    return()=>{cancelled=true;if(url)URL.revokeObjectURL(url)}
+  },[item.id,privatePreview])
+  const url=privatePreview?(preview?.id===item.id?preview.url:''):apiUrl('/media/'+item.id)
+  return <figure>{error?<p className="file-error" role="alert">{error}</p>:!url?<p role="status">Loading preview…</p>:item.kind==='image'?<a href={url} target="_blank" rel="noreferrer"><img src={url} alt={item.caption} loading="lazy" /></a>:<AudioPlayer src={url} label={item.caption || 'audio preview'}/>}<figcaption>{item.caption}<span>{item.capture_type==='hardware'?'Hardware capture':item.capture_type==='emulator'?'Emulator capture':'Audio preview'}</span></figcaption></figure>
+}
+export function MediaGallery({media,privatePreview=false}:{media:PublicMedia[];privatePreview?:boolean}) {
+  return <div className="media-gallery">{media.map(item=><MediaPreview key={item.id} item={item} privatePreview={privatePreview}/>)}</div>
+}
+type ModuleMedia = NonNullable<ReturnType<typeof moduleMediaDocument>>['media'][number]
+function ModuleMediaGallery({id,version,media}:{id:string;version:string;media:readonly ModuleMedia[]}) {
+  return <div className="media-gallery">{media.map(item=>{
+    const url=assetUrl('module-media/'+id+'/'+version+'/'+item.path)
+    return <figure key={item.path}>
+      <a href={url} target="_blank" rel="noreferrer"><img className={item.lcd ? 'ot-ui-capture' : undefined} src={url} alt={item.alt} loading="lazy"/></a>
+      <figcaption><DeviceText text={item.caption} /></figcaption>
+    </figure>
+  })}</div>
+}
+export function ModuleCommunity({id,mode='all',onDiscuss,onReportIssue,onDiscussionCount}:{id:string;mode?:'all'|'media'|'discussion'|'overview'|'likes';onDiscuss?:()=>void;onReportIssue?:()=>void;onDiscussionCount?:(count:number)=>void}) {
+  const {session} = useCommunity()
+  const {onAdd:onAddPreview} = useModuleAudioPreviews(id)
+  const document=moduleMediaDocument(id),sourceMedia=document?.media??[]
+  // Declared recordings already play in the main preview; the gallery contains screenshots only.
+  const screenshots=sourceMedia.filter(item=>item.captureType!=='audio')
+  const mediaGuide=moduleMediaGuide<ModuleMedia>(id,document?.version??'',screenshots)
+  const [data,setData] = useState<Data | null>(null), [error,setError] = useState('')
+  const bookmark=useBookmarkToggle(id)
+  // The ribbon answers at once; the count follows it until the server's count is read again.
+  const bookmarks=data?data.likes-Number(data.liked)+Number(bookmark.on):undefined
+  useEffect(() => {
+    let cancelled=false, latest=0
+    // Also refresh when a feedback report is posted elsewhere on this page.
+    function load() {
+      if (!session.available) return
+      const request=++latest
+      void api<Data>('/modules/' + id).then(value => {if (!cancelled&&request===latest) {setData(value);setError('')}}).catch(error => {if(!cancelled&&request===latest)setError(error.message)})
+    }
+    load()
+    window.addEventListener(MODULE_STATISTICS_CHANGED,load)
+    return () => {cancelled=true;window.removeEventListener(MODULE_STATISTICS_CHANGED,load)}
+  },[id,session.available,session.user?.id])
+  const discussionCount=data?.discussionCount
+  useEffect(()=>{if(discussionCount!==undefined)onDiscussionCount?.(discussionCount)},[discussionCount,onDiscussionCount])
+  const mediaSection = <section className="detail-section">
+    <div className="section-title"><h2>{mode === 'media' ? 'Previews' : 'Screenshots'}</h2>{onAddPreview ? <button type="button" className="text-button" onClick={onAddPreview}>Add preview <Icon name="plus" size={15}/></button> : <a className="text-button" href={'#submit/' + id}>Add media <Icon name="plus" size={15}/></a>}</div>
+    {mode === 'media' && <SubmittedAudioPreviews id={id}/>}
+    {mode === 'media' && !!screenshots.length && <h3 className="module-preview-docs-title">Module screenshots</h3>}
+    {!!mediaGuide.primary.length && <ModuleMediaGallery id={id} version={document!.version} media={mediaGuide.primary}/>}
+    {!!mediaGuide.additional.length && <details key={id} className="module-disclosure">
+      <summary><span>More screenshots<small>{mediaGuide.additional.length} additional {mediaGuide.additional.length===1?'page':'pages'}</small></span><Icon name="plus" size={16}/></summary>
+      <div className="disclosure-content"><ModuleMediaGallery id={id} version={document!.version} media={mediaGuide.additional}/></div>
+    </details>}
+    <MediaCredits key={'credits-' + id} media={sourceMedia}/>
+    {!!data?.media.length && <MediaGallery media={data.media}/>}
+    {mode !== 'media' && !screenshots.length && !data?.media.length && <div className="media-empty"><Icon name="file" size={24}/><div><strong>Share a preview</strong><p>{onAddPreview ? 'Add an audio recording with Add preview. Screenshots can be submitted via PR.' : 'Share a screenshot or audio preview via PR.'}</p></div></div>}
+  </section>
+  // Bookmarks are the community's verdict here; the working count shows once, in the page's hero.
+  const unavailable=!session.available||(!data&&error)
+  const signals = (overview:boolean) => <section className={'community-signals'+(overview?'':' detail-section')} aria-label="Community feedback">
+    <h2>Community</h2>
+    <button className={'button community-like '+(bookmark.on?'button-added':'button-quiet')} title={bookmark.on?'Remove bookmark':'Bookmark this module'} aria-label={(bookmark.on?'Remove bookmark from ':'Bookmark ')+id} aria-pressed={bookmark.on} disabled={!session.available||!data} onClick={bookmark.press}><Icon name="bookmark" size={16}/><strong>{bookmarks?.toLocaleString()??'—'}</strong><span>{bookmark.on?'Bookmarked':bookmarks===1?'Bookmark':'Bookmarks'}</span></button>
+    <ModulePopularity statistics={data??undefined} id={id} secondary/>
+    {overview&&<button className="button button-quiet" onClick={onDiscuss}>Join the discussion <Icon name="arrow" size={14}/></button>}
+    {(unavailable||mode==='likes')&&<p className="service-note">{unavailable?'Community figures unavailable.':'Bookmarks come from registered members.'}</p>}
+    {!data&&error&&<button className="text-button" onClick={()=>{setError('');void api<Data>('/modules/'+id).then(value=>setData(value)).catch(error=>setError(error.message))}}>Try again</button>}
+    {!overview&&<MemberPrompt/>}
+  </section>
+  if(mode==='overview')return <>
+    <div className="module-showcase">
+      {mediaSection}
+      {signals(true)}
+    </div>
+    {error&&<p className="file-error" role="alert">{error}</p>}{bookmark.dialog}
+  </>
+  return <>
+    {mode !== 'discussion' && mode !== 'likes' && mediaSection}
+    {mode !== 'media' && <div className="community-grid">{mode !== 'likes' && <section className="detail-section module-discussion forum-page"><ForumThreadView key={id} id={moduleThreadId(id)} embedded onReportIssue={onReportIssue} onReplyCount={onDiscussionCount}/></section>}
+    {signals(false)}</div>}
+    {mode !== 'media' && <p className="community-privacy">{mode === 'likes' ? 'Bookmark counts are public.' : 'Usernames, posts, likes and bookmark counts are public.'} Sign in to manage your activity across devices. Email addresses stay private. Older guest names remain unverified. Posts are moderated.</p>}
+    {mode !== 'media' && !session.available && <p className="service-note">Community is unavailable. {mode === 'likes' ? 'Bookmarks are paused.' : 'Discussions and bookmarks are paused.'}</p>}
+    {error&&<p className="file-error" role="alert">{error}</p>}{bookmark.dialog}
+  </>
+}

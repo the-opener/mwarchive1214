@@ -1,0 +1,10 @@
+{
+ "schema": 1,
+ "kind": "elekloader-kit-lock",
+ "catalog": {
+  "revision": "3447b9794a8674090bae986a6d352eb0edc273c7",
+  "sha256": "bb615dd1283646aec316b7b3c80b4e4752a84453e82b76c6743b73916e0713ae",
+  "cores": 9,
+  "mods": 0
+ }
+}

@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "vector",
+  "version": "0.2.4-experimental",
+  "approvedBy": "repeat98",
+  "approvedOn": "2026-10-09",
+  "waived": [
+    "current-build-hardware"
+  ],
+  "reason": "Owner explicitly approved release and closure with hardware reboot/audio unverified on 9 October 2026: \"Approve release and closure with hardware reboot/audio unverified\". This exception binds VECTOR 0.2.4-experimental to its tested native source and image. Physical reboot, audible playback and hardware stress remain untested; software checks remain required.",
+  "sourceSha256": "1255e99133cbd8d6d2587c95f93462ea80fccbd169462a2acb02aedbd346cbd3",
+  "imageSha256": "cabcc2967a23a0ef719a38de444aec1b68662c12bb9057093d475b89424d0026"
+}
