@@ -1,5 +1,5 @@
-# Builds the account-free archive, checks it in a real browser, and (only once the
-# repository variable DEPLOY_PAGES is set to "true") publishes it to GitHub Pages.
+# Builds the account-free archive, checks it in a real browser, and publishes
+# main to GitHub Pages (Settings > Pages > Source: GitHub Actions).
 name: Archive
 
 on:
@@ -44,7 +44,7 @@ jobs:
           path: dist
 
   deploy:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.DEPLOY_PAGES == 'true'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     permissions:

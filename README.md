@@ -51,5 +51,5 @@ node scripts/archive-audit.mjs dist
 ```
 
 The [Archive workflow](.github/workflows/archive.yml) builds the site, audits it, checks it in Chromium with
-no account and no outside requests, and publishes it to GitHub Pages once the repository variable
-`DEPLOY_PAGES` is set to `true`.
+no account and no outside requests, and publishes `main` to GitHub Pages
+(Settings > Pages > Source: GitHub Actions).
