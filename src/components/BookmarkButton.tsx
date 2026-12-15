@@ -1,8 +1,12 @@
 import { useBookmarkToggle } from './use-bookmark-toggle'
+import { ARCHIVE } from '../config/archive'
 
 /** A ribbon hanging from the card's top-right edge: it shows while the pointer is over the card, and stays, in the
  * category's spot ink, once set. */
-export function BookmarkButton({ id, name }: { id: string; name: string }) {
+export function BookmarkButton(props: { id: string; name: string }) {
+  return ARCHIVE ? null : <AccountBookmarkButton {...props} />
+}
+function AccountBookmarkButton({ id, name }: { id: string; name: string }) {
   const { on, press, dialog } = useBookmarkToggle(id)
   return <>
     <button type="button" className="bookmark-toggle" aria-pressed={on} aria-label={on ? 'Remove ' + name + ' from bookmarks' : 'Bookmark ' + name} title={on ? 'Remove bookmark' : 'Bookmark'} onClick={press}>

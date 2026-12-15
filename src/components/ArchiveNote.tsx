@@ -15,3 +15,12 @@ export function ArchiveNote({ compact = false }: { compact?: boolean }) {
     <nav className="archive-note-links" aria-label="Archive links">{links}</nav>
   </section>
 }
+
+/** Shown in the archive build for a page that needs an account or the community service (account, forum, news, support). */
+export function ArchiveClosedPage() {
+  return <section className="archive-closed-page">
+    <h1>Not in this archive</h1>
+    <p>This page needs an account or Modwerk’s community service, and this archive has neither. The module library, the module pages and firmware builds all work without one.</p>
+    <p><a className="button button-primary" href="#library">Open the module library</a></p>
+  </section>
+}

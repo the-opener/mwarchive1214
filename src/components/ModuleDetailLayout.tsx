@@ -20,11 +20,13 @@ import { refusesAdd, type AddBlock } from '../catalog/add-blocks'
 import { AddBlockChip, AddBlockPrompt } from './AddBlockPrompt'
 import { useAddBlockPrompt } from './use-add-block-prompt'
 import { useSetWords } from '../community/beta-ui'
+import { ARCHIVE } from '../config/archive'
 
 type DetailTab = 'Overview' | 'Previews' | 'Discussion' | 'Changelog' | 'Issues'
-const tabs: DetailTab[] = ['Overview', 'Previews', 'Discussion', 'Changelog', 'Issues']
+// The archive has no community service, so previews, discussion and issues (all member-run) are left out.
+const tabs: DetailTab[] = ARCHIVE ? ['Overview', 'Changelog'] : ['Overview', 'Previews', 'Discussion', 'Changelog', 'Issues']
 function linkedTab(): DetailTab {
-  if (typeof window === 'undefined') return 'Overview'
+  if (typeof window === 'undefined' || ARCHIVE) return 'Overview'
   const query = new URLSearchParams(window.location.hash.split('?')[1] ?? window.location.search)
   if (query.get('report') === '1') return 'Issues'
   if (query.get('tab') === 'media') return 'Previews'
@@ -120,8 +122,10 @@ export function ModuleDetailLayout({ id, title, family, detail, author, authorUr
         </div>
         {videoTarget && <button type="button" className="text-button module-watch-video" onClick={showVideo}><span className="module-watch-video-icon" aria-hidden="true"><Icon name="play" size={12} /></span>Watch the video</button>}
         <ModuleUpdateButton id={id} compact />
+        {!ARCHIVE && <>
         <ModuleFeedbackPanel workingCount={workingCount} workingAction={<ModuleWorksReportButton key={id} id={id}/>} onReportIssue={showIssueReport}/>
         <div className="detail-rating"><button className="text-button" onClick={showDiscussion}>Reviews & discussion</button></div>
+        </>}
       </div>
       {resources}
     </section>
@@ -146,7 +150,7 @@ export function ModuleDetailLayout({ id, title, family, detail, author, authorUr
       {tab === 'Changelog' && <ModuleChangelog key={id} id={id} />}
       {tab === 'Issues' && <ModuleIssues key={id} id={id} issues={issues} onReportIssue={showIssueReport} />}
       {/* Stays mounted on the other tabs so a report in progress is not lost. */}
-      <div hidden={tab !== 'Issues'}>{issueReport(issueOpenRequest)}</div>
+      {!ARCHIVE && <div hidden={tab !== 'Issues'}>{issueReport(issueOpenRequest)}</div>}
     </div>
   </div>
 }

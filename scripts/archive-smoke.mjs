@@ -28,7 +28,7 @@ const check = async (hash, expect) => {
   await page.waitForTimeout(1500)
   const text = await page.locator('body').innerText()
   for (const want of expect) if (!text.includes(want)) failures.push(`${hash || 'home'}: missing "${want}"`)
-  for (const banned of ['Sign in', 'Create account', 'Log in', 'Account / sign in', 'Support Modwerk'])
+  for (const banned of ['Sign in', 'Create account', 'Log in', 'Account / sign in', 'Support Modwerk', 'Works for me', 'Report an issue', 'Reviews & discussion'])
     if (text.includes(banned)) failures.push(`${hash || 'home'}: still shows "${banned}"`)
   console.log('ok', hash || 'home')
 }
@@ -37,6 +37,9 @@ await check('#library', ['Mini Verb'])
 await check('#module/miniverb', ['Mini Verb'])
 await check('#octatrack/set', [])
 await check('#faq', [])
+await check('#account/login', ['Not in this archive'])
+await check('#forum', ['Not in this archive'])
+if (await page.goto(base + '#library', { waitUntil: 'networkidle' }) && await page.locator('.bookmark-toggle').count()) failures.push('#library: still shows bookmark buttons')
 await browser.close(); server.close()
 if (outside.length) failures.push('requests to other sites:\n  ' + [...new Set(outside)].join('\n  '))
 if (failures.length) { console.error(failures.join('\n')); process.exit(1) }

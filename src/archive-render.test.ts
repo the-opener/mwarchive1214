@@ -48,7 +48,13 @@ describe('archive build', { timeout: 60_000 }, () => {
   it('lists modules in the library and opens a module page', async () => {
     expect(await open('library', 'Mini Verb')).toContain('Mini Verb')
     await act(() => root.unmount()); root = createRoot(container)
-    expect(await open('module/miniverb', 'Mini Verb')).toContain('Mini Verb')
+    const module = await open('module/miniverb', 'Mini Verb')
+    expect(module).toContain('Mini Verb')
+    for (const banned of ['Works for me', 'Report an issue', 'Reviews & discussion', 'Sign in']) expect(module).not.toContain(banned)
+    expect(container.querySelector('.bookmark-toggle')).toBeNull()
+  })
+  it('answers account and forum pages with a note instead of a sign-in', async () => {
+    expect(await open('account/login', 'Not in this archive')).toContain('Not in this archive')
   })
   it('never asks a server for anything but the site’s own files', async () => {
     await open('overview')

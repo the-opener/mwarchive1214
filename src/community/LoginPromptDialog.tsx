@@ -4,8 +4,24 @@ import { useCommunity } from './context'
 import { Icon } from '../components/Icon'
 import { countSignInPrompt } from './usage'
 import type { SignInPromptOutcome } from './usage-contract'
+import { ARCHIVE } from '../config/archive'
 /** The sign-in prompt. Without `action` it is the firmware build gate, which `onSkip` lets a guest pass; with one ("Sign in to bookmark modules") it explains what a free account unlocks. `onAccount`: Sign in or Create account was followed, after `onClose`. */
-export function LoginPromptDialog({next,onClose,action,onSkip,onAccount,message,onAnswer}:{next:string;onClose:()=>void;action?:string;onSkip?:()=>void;onAccount?:()=>void;message?:string;onAnswer?:(outcome:'shown'|'sign-in'|'create-account'|'closed')=>void}) {
+type LoginPromptProps = Parameters<typeof AccountLoginPromptDialog>[0]
+/** In the archive build there are no accounts: anything that would ask a visitor to sign in says so and closes instead. */
+export function LoginPromptDialog(props: LoginPromptProps) { return ARCHIVE ? <ArchiveNoAccountDialog onClose={props.onClose} /> : <AccountLoginPromptDialog {...props} /> }
+function ArchiveNoAccountDialog({onClose}:{onClose:()=>void}) {
+  const dialog=useRef<HTMLDialogElement>(null)
+  useEffect(()=>{const element=dialog.current,previousFocus=document.activeElement;element?.showModal();return()=>{element?.close();if(previousFocus instanceof HTMLElement)previousFocus.focus()}},[])
+  return <dialog ref={dialog} className="app-dialog login-prompt-dialog" aria-labelledby="archive-no-account-title" onCancel={event=>{event.preventDefault();onClose()}} onKeyDown={event=>event.stopPropagation()}>
+    <header className="login-prompt-header">
+      <h2 id="archive-no-account-title">Not in this archive</h2>
+      <button type="button" className="icon-button" aria-label="Close" onClick={onClose}><Icon name="close" size={18}/></button>
+    </header>
+    <p>This archive has no accounts, so bookmarks, reports and discussions aren’t part of it.</p>
+    <div className="dialog-actions"><button type="button" className="button button-primary" onClick={onClose}>Close</button></div>
+  </dialog>
+}
+function AccountLoginPromptDialog({next,onClose,action,onSkip,onAccount,message,onAnswer}:{next:string;onClose:()=>void;action?:string;onSkip?:()=>void;onAccount?:()=>void;message?:string;onAnswer?:(outcome:'shown'|'sign-in'|'create-account'|'closed')=>void}) {
   const dialog=useRef<HTMLDialogElement>(null),signIn=useRef<HTMLAnchorElement>(null)
   const [skipWait,setSkipWait]=useState(5),hasSkip=!!onSkip,kind=hasSkip?'gate':'other'
   // eslint-disable-next-line react-hooks/exhaustive-deps -- counted once, when the prompt opens
