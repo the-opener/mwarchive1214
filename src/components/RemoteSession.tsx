@@ -8,12 +8,13 @@ import { useRemoteSessionDue } from '../community/remote-session-signal'
 import { siteLocks, webUsb, type LinkDevice, type UsbFilter } from '../engine/elekloader/octatrack-link'
 import { REMOTE_READ_REQUESTS, type RemoteSessionView } from '../community/remote-session-contract'
 import './remote-session.css'
+import { ARCHIVE } from '../config/archive'
 
 type Usb = UsbEvents & { requestDevice(options: { filters: UsbFilter[] }): Promise<LinkDevice> }
 const time = (iso: string | null) => iso ? new Date(iso).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : ''
 
 /** Mounted once the bell has seen a request this visit (App.tsx); reads the request again whenever the flag rises. */
-export function RemoteSessionGate() {
+function RemoteSessionGateArchived() {
   const due = useRemoteSessionDue()
   const [current, setCurrent] = useState<RemoteSessionView | null>(null), [version, setVersion] = useState('')
   const [relay, setRelay] = useState<MemberRelay | null>(null), [dismissed, setDismissed] = useState<string>()
@@ -103,3 +104,6 @@ function OrphanBanner({ session, onEnded }: { session: RemoteSessionView; onEnde
     </div>
   </aside>
 }
+
+/** Hidden in the archive build (src/config/archive.ts). */
+export function RemoteSessionGate() { return ARCHIVE ? null : <RemoteSessionGateArchived /> }

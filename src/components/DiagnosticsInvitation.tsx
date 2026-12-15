@@ -8,6 +8,7 @@ import type { OctatrackLink } from '../engine/elekloader/octatrack-link'
 import { useOctatrackLink } from '../hooks/useOctatrackLink'
 import { Icon } from './Icon'
 import './diagnostics.css'
+import { ARCHIVE } from '../config/archive'
 
 export function DiagnosticDetails() {
   return <details className="diagnostics-details"><summary>What gets shared</summary>
@@ -120,7 +121,7 @@ export function DiagnosticsGuideStep({onDone, machine = 'octatrack'}: {onDone?: 
  * previous base are seen here; other places call offerDiagnostics. That question waits until nothing runs on the unit
  * and no other dialog is open (at most REASK_STALE_MS), and isn't asked while sharing, after turning sharing off under
  * the current text, under browser privacy, after any Not now on this page or within REASK_PAUSE_DAYS of a Not now to it. */
-export function DiagnosticsInvitationGate({memberId,link,eligible,blocked=false,preview=false}:{memberId:string;link:OctatrackLink|null;eligible:boolean;blocked?:boolean;preview?:boolean}) {
+function DiagnosticsInvitationGateArchived({memberId,link,eligible,blocked=false,preview=false}:{memberId:string;link:OctatrackLink|null;eligible:boolean;blocked?:boolean;preview?:boolean}) {
   const state=useSyncExternalStore(subscribeDiagnosticPreference,diagnosticPreference,diagnosticPreference)
   const connection=useOctatrackLink(link), connected=connection.status==='ready' && !!connection.identity?.canSubmit
   const [connectedFor,setConnectedFor]=useState<string>(), [openFor,setOpenFor]=useState<string>(), skipped=useRef<string>(undefined)
@@ -167,3 +168,6 @@ export function DiagnosticsInvitationGate({memberId,link,eligible,blocked=false,
   if(askingNow && reask)return <DiagnosticsInvitation placement="after-failure" reason={REASK_REASONS[reask.reason]} onClose={answered}/>
   return openFor===memberId && afterConnection && eligible && !blocked && possible ? <DiagnosticsInvitation preview={preview} placement="hub" onClose={close}/> : null
 }
+
+/** Hidden in the archive build (src/config/archive.ts). */
+export function DiagnosticsInvitationGate(props: Parameters<typeof DiagnosticsInvitationGateArchived>[0]) { return ARCHIVE ? null : <DiagnosticsInvitationGateArchived {...props} /> }

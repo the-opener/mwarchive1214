@@ -6,8 +6,9 @@ import { GithubIssueReplies } from './GithubIssueReplies'
 import { modulePageHref } from './modules'
 import { REPORT_KINDS, isConfirmedBug } from './report-closure'
 import { ReportState } from './ReportState'
+import { ARCHIVE } from '../config/archive'
 
-export function IssueCount({ count }: { count: number }) {
+function IssueCountArchived({ count }: { count: number }) {
   return <span className="tab-count module-issue-count" data-open={count > 0} aria-label={count + (count === 1 ? ' open issue' : ' open issues')}>{count}</span>
 }
 
@@ -41,7 +42,7 @@ export function ModuleIssueCard({ issue, moduleId }: { issue: PublicModuleIssue;
   </article>
 }
 
-export function ModuleIssues({ id, issues, onReportIssue }: { id: string; issues: ReturnType<typeof useModuleIssues>; onReportIssue: () => void }) {
+function ModuleIssuesArchived({ id, issues, onReportIssue }: { id: string; issues: ReturnType<typeof useModuleIssues>; onReportIssue: () => void }) {
   const { data, error, loading, status, page, setStatus, setPage, retry } = issues
   return <section className="detail-section module-issues forum-page">
     <div className="section-title"><h2>Issues {data && <IssueCount count={data.openCount}/>}</h2><button className="button button-quiet module-issue-action" onClick={onReportIssue}><Icon name="message" size={16}/>Report an issue</button></div>
@@ -58,3 +59,9 @@ export function ModuleIssues({ id, issues, onReportIssue }: { id: string; issues
     </>}
   </section>
 }
+
+/** Hidden in the archive build (src/config/archive.ts). */
+export function IssueCount(props: Parameters<typeof IssueCountArchived>[0]) { return ARCHIVE ? null : <IssueCountArchived {...props} /> }
+
+/** Hidden in the archive build (src/config/archive.ts). */
+export function ModuleIssues(props: Parameters<typeof ModuleIssuesArchived>[0]) { return ARCHIVE ? null : <ModuleIssuesArchived {...props} /> }

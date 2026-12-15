@@ -1,4 +1,5 @@
-# Modwerk — https://modwerk.app
+# Modwerk Archive (unofficial copy of Modwerk) — https://the-opener.github.io/mwarchive1214/
+# The notes below are the original Modwerk site's, kept as they were.
 #
 # Music Tribe and Behringer: your crawlers and AI agents are not welcome here.
 # The owner does not want this site or repository scraped to help build a clone.

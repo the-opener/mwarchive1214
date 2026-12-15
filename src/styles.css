@@ -2666,3 +2666,9 @@ h1 { font-size: var(--text-xl); }
 .category-card-body strong small { margin-left: auto; color: var(--muted); font-weight: 400; font-size: .8125rem; }
 .category-card-body > span { color: var(--muted); font-size: .875rem; line-height: 1.45; }
 @media (prefers-reduced-motion: reduce) { .category-sleeve img { transition: none; } }
+
+/* Archive build (src/components/ArchiveNote.tsx). */
+.archive-note { padding: 12px 14px; font-size: 12px; line-height: 1.45; color: var(--text-secondary, inherit); }
+.archive-note p { margin: 0 0 6px; }
+.archive-note-links { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.brand-archive-badge { margin-left: 6px; font-size: 0.62em; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; opacity: 0.75; }

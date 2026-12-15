@@ -5,6 +5,7 @@ import { pageBusy } from '../community/public-announcement'
 import { answerSupportPrompt, dueSupportPrompt, noteSupportVisit, type SupportPromptAnswer, type SupportPromptKind, type SupportPromptReason } from '../community/support-prompt'
 import { SUPPORT_COSTS, SUPPORT_URL, type SupportCosts as Costs } from '../config/support'
 import { apiUrl } from '../hosting'
+import { ARCHIVE } from '../config/archive'
 
 const PAGE_LOADED_AT = Date.now()
 const euro = (amount: number) => '€' + amount.toLocaleString('en', { maximumFractionDigits: 0 })
@@ -97,7 +98,7 @@ export function SupportGoalChip({ costs = SUPPORT_COSTS, coverage, now }: { cost
   </span>
 }
 /** The chip with this month's live total. */
-export function LiveSupportGoalChip() { return <SupportGoalChip coverage={useKofiCoverage()} /> }
+function LiveSupportGoalChipArchived() { return <SupportGoalChip coverage={useKofiCoverage()} /> }
 
 export function SupportCosts({ costs = SUPPORT_COSTS, coverage = null }: { costs?: Costs; coverage?: KofiCoverage | null }) {
   if (!(costs.monthly > 0)) return null
@@ -113,7 +114,7 @@ export function SupportCosts({ costs = SUPPORT_COSTS, coverage = null }: { costs
 }
 
 /** One quiet line on the screens that end an install. */
-export function SupportLine({ url = SUPPORT_URL }: { url?: string }) {
+function SupportLineArchived({ url = SUPPORT_URL }: { url?: string }) {
   if (!url) return null
   return <p className="support-line"><span className="support-heart"><Icon name="heart" size={14} /></span><span>Modwerk takes a lot of evenings, and I pay for the hosting and tokens myself. <a href={url} target="_blank" rel="noopener noreferrer" aria-label={kofiLabel} onClick={() => { trackUsage('support_link_opened'); countSupportPrompt('line-kofi'); answerSupportPrompt('kofi') }}>Support on Ko-fi<span aria-hidden="true"> ↗</span></a></span></p>
 }
@@ -148,7 +149,7 @@ export function SupportMilestoneDialog({ reason, url, costs, onAnswer }: { reaso
 
 const PREVIEW_REASONS: SupportPromptReason[] = [{ kind: 'installs', count: 25 }, { kind: 'days', count: 10 }, { kind: 'base', count: 1 }]
 /** Development only (`?preview=support-thanks`): each thank-you with example costs, and the install-screen line. */
-export function SupportMilestonePreview() {
+function SupportMilestonePreviewArchived() {
   const [reason, setReason] = useState<SupportPromptReason | null>(PREVIEW_REASONS[0])
   return <section className="configuration-section">
     <h2>Support thank-you preview</h2>
@@ -164,7 +165,7 @@ const calm = () => !pageBusy() && !document.querySelector('.public-announcement'
 
 /** Counts this visit's day and shows a thank-you earned on an earlier visit, once the page has settled and nothing else
  * is open. */
-export function SupportMilestone({ enabled, url = SUPPORT_URL }: { enabled: boolean; url?: string }) {
+function SupportMilestoneArchived({ enabled, url = SUPPORT_URL }: { enabled: boolean; url?: string }) {
   const [reason, setReason] = useState<SupportPromptReason | null>(null)
   useEffect(() => { noteSupportVisit() }, [])
   useEffect(() => {
@@ -195,3 +196,15 @@ export function SupportMilestone({ enabled, url = SUPPORT_URL }: { enabled: bool
     setReason(null)
   }} />
 }
+
+/** Hidden in the archive build (src/config/archive.ts). */
+export function LiveSupportGoalChip() { return ARCHIVE ? null : <LiveSupportGoalChipArchived /> }
+
+/** Hidden in the archive build (src/config/archive.ts). */
+export function SupportLine(props: Parameters<typeof SupportLineArchived>[0]) { return ARCHIVE ? null : <SupportLineArchived {...props} /> }
+
+/** Hidden in the archive build (src/config/archive.ts). */
+export function SupportMilestone(props: Parameters<typeof SupportMilestoneArchived>[0]) { return ARCHIVE ? null : <SupportMilestoneArchived {...props} /> }
+
+/** Hidden in the archive build (src/config/archive.ts). */
+export function SupportMilestonePreview() { return ARCHIVE ? null : <SupportMilestonePreviewArchived /> }

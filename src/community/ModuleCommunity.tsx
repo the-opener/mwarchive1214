@@ -17,6 +17,7 @@ import { MODULE_STATISTICS_CHANGED } from './module-statistics'
 import { useBookmarkToggle } from '../components/use-bookmark-toggle'
 import { SubmittedAudioPreviews } from '../components/SubmittedAudioPreviews'
 import { useModuleAudioPreviews } from '../components/audio-preview-context'
+import { ARCHIVE } from '../config/archive'
 // `likes` and `liked` are the module's bookmark count and whether this member had bookmarked it when it loaded.
 type Data = {likes:number;liked:boolean;downloads?:number;downloadsStarted?:string|null;discussionCount?:number;sharedConfigurations?:number;worksReports?:number;media:PublicMedia[]}
 function MediaPreview({item,privatePreview}:{item:PublicMedia;privatePreview:boolean}) {
@@ -48,7 +49,7 @@ function ModuleMediaGallery({id,version,media}:{id:string;version:string;media:r
     </figure>
   })}</div>
 }
-export function ModuleCommunity({id,mode='all',onDiscuss,onReportIssue,onDiscussionCount}:{id:string;mode?:'all'|'media'|'discussion'|'overview'|'likes';onDiscuss?:()=>void;onReportIssue?:()=>void;onDiscussionCount?:(count:number)=>void}) {
+function ModuleCommunityArchived({id,mode='all',onDiscuss,onReportIssue,onDiscussionCount}:{id:string;mode?:'all'|'media'|'discussion'|'overview'|'likes';onDiscuss?:()=>void;onReportIssue?:()=>void;onDiscussionCount?:(count:number)=>void}) {
   const {session} = useCommunity()
   const {onAdd:onAddPreview} = useModuleAudioPreviews(id)
   const document=moduleMediaDocument(id),sourceMedia=document?.media??[]
@@ -113,3 +114,6 @@ export function ModuleCommunity({id,mode='all',onDiscuss,onReportIssue,onDiscuss
     {error&&<p className="file-error" role="alert">{error}</p>}{bookmark.dialog}
   </>
 }
+
+/** Hidden in the archive build (src/config/archive.ts). */
+export function ModuleCommunity(props: Parameters<typeof ModuleCommunityArchived>[0]) { return ARCHIVE ? null : <ModuleCommunityArchived {...props} /> }

@@ -9,6 +9,7 @@ import { moduleAudioPreviews, type AudioPreviewClip } from './audio-preview'
 import { AudioPreviewSubmission } from './AudioPreviewSubmission'
 import { getRoute } from '../routing'
 import { AUDIO_PREVIEW_GUIDE_MODULE, AUDIO_PREVIEW_GUIDE_ROUTE } from './audio-preview-guide'
+import { ARCHIVE } from '../config/archive'
 
 function subscribeRoute(callback: () => void) {
   window.addEventListener('hashchange', callback)
@@ -17,7 +18,7 @@ function subscribeRoute(callback: () => void) {
 
 type PublicPreview = { id: string; moduleId: string; credit: string; duration: number; canRemove: boolean; caption: string; username: string }
 const clip = (item: PublicPreview): AudioPreviewClip => ({ id: 'community/' + item.id, url: apiUrl('/audio-previews/' + item.id), credit: item.credit, canRemove: item.canRemove, caption:item.caption, username:item.username })
-export function PublicAudioPreviews({ children }: { children: ReactNode }) {
+function PublicAudioPreviewsArchived({ children }: { children: ReactNode }) {
   const route = useSyncExternalStore(subscribeRoute, getRoute, () => '')
   const { session } = useCommunity()
   const [items, setItems] = useState<PublicPreview[]>([])
@@ -56,3 +57,6 @@ export function PublicAudioPreviews({ children }: { children: ReactNode }) {
     {adding && <AudioPreviewSubmission name={communityModule(adding)?.name??adding} persistent initialCredit={session.user?.displayName} onAdd={submit} onClose={() => setAdding('')}/>}
   </AudioPreviewContext.Provider>
 }
+
+/** Hidden in the archive build (src/config/archive.ts). */
+export function PublicAudioPreviews(props: Parameters<typeof PublicAudioPreviewsArchived>[0]) { return ARCHIVE ? null : <PublicAudioPreviewsArchived {...props} /> }

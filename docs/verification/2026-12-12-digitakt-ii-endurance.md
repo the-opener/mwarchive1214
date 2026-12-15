@@ -442,7 +442,7 @@ The short runs do not establish endurance or a stock comparison.
 
 ## Midiverb program sweep
 
-Ran the [SHARC simulation](../../sdk/digitakt-ii/midiverb/tests/sel_vectors.py) with
+Ran the SHARC simulation (not in this archive) with
 `--limit 175000 --jobs 3`, L2 placement, 1,024 blocks per program and 240 switches.
 Every output hash matched the host renderer, including all 225 unpacked programs.
 Simulation cycles are separate from the unit's LOAD counter. The peak is the highest
@@ -463,7 +463,7 @@ playback, USB recording or power-on recall.
 
 | Engine | Test | Result |
 | --- | --- | --- |
-| Midiverb | [Instance test](../../sdk/digitakt-ii/midiverb/tests/instances.c) with `INSTANCE_BLOCKS=5400000` and `FX_MIDIVERB_TEST_KILL_SLOT=14`. Two independent renders, then the same two interleaved, with bank switches, level changes and a tail kill. | Both interleaved output hashes matched their isolated runs. The two tracks differed. No sanitizer errors. |
+| Midiverb | Instance test (not in this archive) with `INSTANCE_BLOCKS=5400000` and `FX_MIDIVERB_TEST_KILL_SLOT=14`. Two independent renders, then the same two interleaved, with bank switches, level changes and a tail kill. | Both interleaved output hashes matched their isolated runs. The two tracks differed. No sanitizer errors. |
 | Scat Johnson | Local driver using the [track ring layout](../../sdk/digitakt-ii/scat-johnson/tests/track_rings.c). Eight interleaved instances, alternating active and silent. Tempo changed every 30 seconds among 120, 300, 30 and 138 BPM. Track speed switched between 1× and 2×, with moving controls. | Every ring lookup matched its assigned address. Only the four driven tracks changed their audio. All output stayed within ±1. No sanitizer errors. |
 
 ## Two Midiverbs on the host

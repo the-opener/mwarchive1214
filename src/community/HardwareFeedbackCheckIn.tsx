@@ -11,10 +11,11 @@ import { MODULE_STATISTICS_CHANGED } from './module-statistics'
 import { saveWorkingReports } from './module-works-report'
 import { api } from './api'
 import type { ModuleStatistics } from './module-statistics'
+import { ARCHIVE } from '../config/archive'
 
 
 /** App-wide, so the download page can stay open while the member flashes their device. */
-export function HardwareFeedbackCheckIn({ enabled }: { enabled: boolean }) {
+function HardwareFeedbackCheckInArchived({ enabled }: { enabled: boolean }) {
   const { session, preview } = useCommunity(), memberId = session.user?.verified ? session.user.id : ''
   if (!memberId || import.meta.env.DEV && preview) return null
   return <MemberHardwareCheckIn key={memberId} memberId={memberId} enabled={enabled}/>
@@ -93,3 +94,6 @@ const latestOctatrack = (memberId: string) => readHardwareFeedback(memberId).fil
 function previewStatistics(build: DownloadedBuild): ModuleStatistics[] {
   return build.modules.map(module => ({ module_id: module.id, average: null, count: 0, likes: 0, downloads: 0, downloadsStarted: null, confirmedIssues: 0 }))
 }
+
+/** Hidden in the archive build (src/config/archive.ts). */
+export function HardwareFeedbackCheckIn(props: Parameters<typeof HardwareFeedbackCheckInArchived>[0]) { return ARCHIVE ? null : <HardwareFeedbackCheckInArchived {...props} /> }

@@ -16,13 +16,13 @@ blocks). On a development base the records generated from each effect.json suppl
 and provisional prices. The sound code is installed independently in one USB module per effect.
 Only acknowledged engines appear in the FX and send lists. The release base still has no loader for them.
 
-The first twelve engines have one 16 KiB slot apiece. [Midiverb](../digitakt-ii/midiverb/), a package-only
+The first twelve engines have one 16 KiB slot apiece. Midiverb (not in this archive), a package-only
 port, has a 64 KiB slot for its code and programs. Updates replace only the chosen engine and its static data. Changes to the slot contract, control layout or prices still require a matching base.
 The version 3 insert part contains the slot contract alone. The older version 2 part contains all engines.
 
 ## Commands
 
-The fourteen-package build and preview use the [private Midiverb bank](../digitakt-ii/midiverb/README.md#local-bank-for-the-developer-build).
+The fourteen-package build and preview use the private Midiverb bank (not in this archive).
 The base and the other engines build without it.
 
 ```sh

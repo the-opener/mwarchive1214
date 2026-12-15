@@ -10,8 +10,9 @@ import type { DiagnosticEntry } from '../community/octatrack-diagnostics-contrac
 import { rememberInvitationAnswer, stepTotals, type StepRow } from '../community/diagnostics-sharing'
 import { DiagnosticDetails, useInvitationCounts } from './DiagnosticsInvitation'
 import { DIAGNOSTICS_GUEST } from '../community/octatrack-diagnostics-contract'
+import { ARCHIVE } from '../config/archive'
 
-export function OctatrackDiagnosticsCollector({memberId,link,inventory}: {memberId:string;link:OctatrackLink|null;inventory?:Inventory}) {
+function OctatrackDiagnosticsCollectorArchived({memberId,link,inventory}: {memberId:string;link:OctatrackLink|null;inventory?:Inventory}) {
   const latest = useRef(inventory)
   useEffect(()=>{latest.current=inventory},[inventory])
   useEffect(()=>collectOctatrackDiagnostics(memberId,link,()=>latest.current),[memberId,link])
@@ -74,3 +75,6 @@ export function OctatrackDiagnosticsAdmin() {
     {error && <p className="file-error" role="alert">{error}</p>}
   </section>
 }
+
+/** Hidden in the archive build (src/config/archive.ts). */
+export function OctatrackDiagnosticsCollector(props: Parameters<typeof OctatrackDiagnosticsCollectorArchived>[0]) { return ARCHIVE ? null : <OctatrackDiagnosticsCollectorArchived {...props} /> }

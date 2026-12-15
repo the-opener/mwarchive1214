@@ -1,5 +1,6 @@
 import { apiUrl, communityBase } from '../hosting'
 import { createReadRecovery } from './read-recovery'
+import { ARCHIVE, archiveResponse } from '../config/archive'
 const readRecoveries = new Map<string, ReturnType<typeof createReadRecovery>>()
 function readRecovery() {
   const base = communityBase()
@@ -79,6 +80,7 @@ function exchange(url:string,init:RequestInit,attempts:number,hedge:boolean,call
 export function setAdminSession(value: string) { try { if (value) sessionStorage.setItem(adminKey(), value); else sessionStorage.removeItem(adminKey()) } catch { throw new Error('Your browser could not keep the administrator session for this tab.') } }
 export async function apiFetch(path: string, options: RequestInit = {}, expectedSession?: string): Promise<Response> {
   const method=(options.method??'GET').toUpperCase()
+  if(ARCHIVE)return archiveResponse(path,method)
   const publicRead=method==='GET'&&['/catalog','/community/summary','/community/online','/forum/highlights','/announcements','/news/latest','/stability/shared'].includes(path.split('?')[0])
   const headers = new Headers(options.headers), session = savedSession()
   if (expectedSession !== undefined && session !== expectedSession) throw new DOMException('The signed-in account changed.', 'AbortError')

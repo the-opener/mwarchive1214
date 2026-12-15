@@ -1,4 +1,5 @@
 import { apiUrl } from '../hosting'
+import { ARCHIVE } from '../config/archive'
 import { BASE_GUIDE_STEPS, DT2_BASE_GUIDE_STEPS, type Dt2BaseGuideStep, BASE_INSTALL_COUNTS, BASE_INSTALL_FAILURES, SYNC_FAILURE_REASONS, type BaseGuideStep, type SyncFailureReason, DIAGNOSTIC_INVITATION_PLACEMENTS, INVITATION_COUNTS, type BaseInstallStage, type DiagnosticInvitationOutcome, type DiagnosticInvitationPlacement, type OctatrackCount, type OctatrackStepCount } from './octatrack-diagnostics-contract'
 import type { AnnouncementCountEvent, BookmarkPromptCount, SignInPromptOutcome, SiteCount, SupportPromptCount, UsageDevice, UsageEvent } from './usage-contract'
 import { visitSource } from './visit-source'
@@ -14,6 +15,8 @@ const anonymousConfigurations = new Set<string>()
 const uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/
 export function browserRequestsPrivacy() { return typeof navigator !== 'undefined' && (navigator.doNotTrack === '1' || (navigator as Navigator & {globalPrivacyControl?: boolean}).globalPrivacyControl === true) }
 export function usageAllowed() {
+  // The archive sends nothing anywhere.
+  if (ARCHIVE) return false
   try {
     if(withdrawnForThisPage || typeof window === 'undefined' || browserRequestsPrivacy())return false
     const saved:unknown=JSON.parse(localStorage.getItem(preferenceKey)??'null')
@@ -35,6 +38,7 @@ export function setUsageAllowed(enabled: boolean) {
 }
 /** Identifier-free counts need no device storage or identifiers; Do Not Track, Global Privacy Control and a saved objection stop them. */
 export function anonymousCountsAllowed() {
+  if (ARCHIVE) return false
   if(typeof window === 'undefined' || browserRequestsPrivacy())return false
   try { return localStorage.getItem(anonymousOffKey)!=='1' } catch { return true }
 }

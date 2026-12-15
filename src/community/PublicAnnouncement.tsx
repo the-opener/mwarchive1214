@@ -18,6 +18,7 @@ import type { NotificationLine } from './notification-text'
 import { dismissPublicAnnouncement, latestPublicAnnouncement, pageBusy, publicAnnouncementDismissed, publicAnnouncementLine } from './public-announcement'
 import { countSupportPrompt, trackAnnouncement, trackUsage } from './usage'
 import { answerSupportPrompt } from './support-prompt'
+import { ARCHIVE } from '../config/archive'
 
 /** The same card is used in the public prompt and the operator's preview. It never takes focus. `signup` adds Create account to a Discord card. */
 export function PublicAnnouncementCard({ line: given, signup, onDismiss, onOpen }: { line: NotificationLine; signup?: string; onDismiss: () => void; onOpen: (action?: 'signup') => void }) {
@@ -52,7 +53,7 @@ export function PublicAnnouncementCard({ line: given, signup, onDismiss, onOpen 
   </section>
 }
 
-export function PublicAnnouncement({ enabled, next }: { enabled: boolean; next: string }) {
+function PublicAnnouncementArchived({ enabled, next }: { enabled: boolean; next: string }) {
   const { session, loading } = useCommunity(), memberId = session.user?.verified ? session.user.id : null
   const [preview] = useState(() => {
     if (!import.meta.env.DEV) return null
@@ -137,3 +138,6 @@ function PublicAnnouncementContent({ memberId, signup, enabled }: { memberId: st
   if (!enabled || !item || !visible) return null
   return <aside className="public-announcement" aria-label="Public announcement"><PublicAnnouncementCard line={publicAnnouncementLine(item)} signup={signup} onDismiss={() => acknowledge('dismiss')} onOpen={action => acknowledge(action ?? 'open')} /></aside>
 }
+
+/** Hidden in the archive build (src/config/archive.ts). */
+export function PublicAnnouncement(props: Parameters<typeof PublicAnnouncementArchived>[0]) { return ARCHIVE ? null : <PublicAnnouncementArchived {...props} /> }

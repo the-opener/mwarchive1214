@@ -22,8 +22,8 @@ the inventory fix. The released base still lacks this receiver.
   Running set `29b05376` over 117,644 bytes, RAM boot CRC `2f4117c2`. This preview checked both the identity and the development flag.
 - The [effects build](../../sdk/effects/README.md) now emits 14 USB packages totalling 165,952 bytes.
   [Scat Johnson](../../sdk/digitakt-ii/scat-johnson/README.md) adds 14,528 bytes in the last slot.
-  [Midiverb](../../sdk/digitakt-ii/midiverb/TESTING.md) carries the engine and 225 programs in 59,552 bytes.
-  Its [licence](../../sdk/digitakt-ii/midiverb/LICENSE) distinguishes program data from the engine.
+  Midiverb (not in this archive) carries the engine and 225 programs in 59,552 bytes.
+  Its licence (not in this archive) distinguishes program data from the engine.
 - The installer in this branch still pins 0.2.1 `af1dd2ab`. A separate release build matched its pinned hash. Its loader lacks the package feature.
 
 ## Building without an external SDK
@@ -110,7 +110,7 @@ track 16 returned to its stock FX page before Undo.
 | Delay MV2 position 54 and Reverb MV1 position 43 | 6 | 45.63% | 47.45% |
 
 Replacing a stock send also removes its DSP cost. These short readings do not set admission prices.
-A third concurrent Midiverb was refused. See [the digital audio checks](../../sdk/digitakt-ii/midiverb/TESTING.md#digitakt-ii-over-usb)
+A third concurrent Midiverb was refused. See the digital audio checks (not in this archive)
 for silence, tail and gain measurements. These runs ended with Undo. No project was saved.
 
 ## Whole set on the unit
@@ -157,7 +157,7 @@ original empty set at generation 46. The owner chose the original sound. The com
 The last second of each three-second stereo loop capture measured −22.76 and −22.82 dBFS RMS.
 The band from 6.5 to 24 kHz measured −50.74 and −55.32 dBFS. These are measurements of the whole
 mix. The high band includes musical content. The stop points differed, so the two tail recordings
-cannot establish the difference in decay time. See [the matched host renders](../../sdk/digitakt-ii/midiverb/TESTING.md#digitakt-ii-over-usb).
+cannot establish the difference in decay time. See the matched host renders (not in this archive).
 
 ## Working kit recall
 
@@ -494,7 +494,7 @@ after a cold restart is still open.
 The SDK procedure on this candidate completed 1,135 cases across 183 jobs
 with 84 skips. Its unattended steps did not drive the instrument.
 
-The [program-data exclusion](../../sdk/digitakt-ii/midiverb/LICENSE) still
+The program-data exclusion (not in this archive) still
 applies to the assembled Midiverb package. The private checks establish
 playback and transfer behavior only.
 

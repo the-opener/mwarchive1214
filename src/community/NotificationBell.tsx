@@ -7,9 +7,10 @@ import { notificationLines, type NotificationLine } from './notification-text'
 import type { BellItem } from './notification-contract'
 import { accountHref } from './member-access'
 import { noteRemoteSessionDue } from './remote-session-signal'
+import { ARCHIVE } from '../config/archive'
 
 const POLL_MS = 60000
-export function NotificationBell({ next = 'library' }: { next?: string }) {
+function NotificationBellArchived({ next = 'library' }: { next?: string }) {
   const { session } = useCommunity(), member = session.available && !!session.user?.verified
   // Discard the private inbox when signing out or switching accounts.
   return <NotificationBellContent key={member ? session.user!.id : 'signed-out'} member={member} next={next} />
@@ -53,3 +54,6 @@ function NotificationBellContent({ member, next }: { member: boolean; next: stri
     </section>}
   </div>
 }
+
+/** Hidden in the archive build (src/config/archive.ts). */
+export function NotificationBell(props: Parameters<typeof NotificationBellArchived>[0]) { return ARCHIVE ? null : <NotificationBellArchived {...props} /> }

@@ -4,10 +4,11 @@ import { post } from './api'
 import { useCommunity } from './context'
 import { isAdminRoute } from './admin-navigation'
 import { ForumAvatar } from './ForumIdentity'
+import { ARCHIVE } from '../config/archive'
 
 // The sidebar's account row: the member's name opens a menu upwards with their account, workspaces and sign-out.
 // Signed out, it is a plain link to sign in. Phones reach the same pages through the app bar's menu.
-export function AccountMenu({ route }: { route: string }) {
+function AccountMenuArchived({ route }: { route: string }) {
   const { session, developer, refresh } = useCommunity()
   const [open, setOpen] = useState(false)
   const [busy, setBusy] = useState(false)
@@ -62,3 +63,6 @@ export function AccountMenu({ route }: { route: string }) {
     </div>
   )
 }
+
+/** Hidden in the archive build (src/config/archive.ts). */
+export function AccountMenu(props: Parameters<typeof AccountMenuArchived>[0]) { return ARCHIVE ? null : <AccountMenuArchived {...props} /> }

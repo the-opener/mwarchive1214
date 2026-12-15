@@ -64,7 +64,7 @@ export function liveCheck(id: string, statistics: ModuleStatistics | undefined, 
  * on the owner's word. */
 export const LIVE_PICKS: readonly string[] = [
   'airwindows-chorus', 'apply-scene', 'arp-key-locks', 'bbd', 'butter-fingers', 'cc-map', 'dejavu', 'direct-jump-kyoti',
-  'euclid', 'lofi2', 'mackity', 'midi-scenes', 'midiverb', 'miniverb', 'mute-modes', 'playmodes', 'previewvol',
+  'euclid', 'lofi2', 'mackity', 'midi-scenes', 'miniverb', 'mute-modes', 'playmodes', 'previewvol',
   'recorder-loop-fix', 'repitch', 'resonator', 'ring-sc', 'scope', 'seq', 'sidechain-compressor', 'slow-lfo', 'tapeecho',
   'tapehead', 'tiempos', 'track-solo', 'tuner', 'vibrato',
 ]

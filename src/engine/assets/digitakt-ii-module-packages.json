@@ -82,16 +82,6 @@
       "path": "digitakt-ii-modules/mackity/0.1.0-experimental.mwrm"
     },
     {
-      "id": "midiverb",
-      "version": "0.1.0-experimental",
-      "name": "Midiverb I/II",
-      "module": "e7e04dd9",
-      "bytes": 22140,
-      "runtimeBytes": 59760,
-      "sha256": "97043264c304bc6c8d832b15271688c4759ce162e26c79a965fe890da2c8828b",
-      "path": "digitakt-ii-modules/midiverb/0.1.0-experimental.mwre"
-    },
-    {
       "id": "mute-latch",
       "version": "0.1.0-experimental",
       "name": "Mute Latch",

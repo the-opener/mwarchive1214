@@ -17,6 +17,8 @@ import { useMembersOnline } from './community/useMembersOnline'
 import { MembersOnlineChip } from './community/MembersOnline'
 import { DeveloperPage } from './community/DeveloperPage'
 import { useBuildGate } from './community/MemberGate'
+import { ARCHIVE } from './config/archive'
+import { ArchiveNote } from './components/ArchiveNote'
 import { ForumPage } from './community/ForumPage'
 import { ForumShoutbox } from './community/ForumShoutbox'
 import './community/forum.css'
@@ -656,7 +658,7 @@ export default function App() {
   const saveStatus = workspace.saving ? "Saving…" : workspace.storageError ? "Changes not saved" : "Workspace saved on device"
   const legalLinks = <nav className="legal-links" aria-label="Project and legal information">
     {phoneLayout && <><a href="#credits" aria-current={route === 'credits' ? 'page' : undefined}>Credits</a><a href="#modding-guidelines" aria-current={route === 'modding-guidelines' ? 'page' : undefined}>Modding guidelines</a></>}
-    <a href="#privacy">Privacy</a><a href="#impressum">Impressum</a><a href="#report-content">Report content</a>
+    {ARCHIVE ? <ArchiveNote compact /> : <><a href="#privacy">Privacy</a><a href="#impressum">Impressum</a><a href="#report-content">Report content</a></>}
   </nav>
   const machinePicker = (summary?: string) => <MachineSwitcher summary={summary} current={currentDevice} all={allMachines} counts={machineCounts} compact={phoneLayout} />
   // Phones keep Compare and Build firmware out of the library header; a dock offers them once there is something to act on.
@@ -677,11 +679,11 @@ export default function App() {
     header={<><header className="hub-page-heading">
       <div><h1>Your Octatrack</h1><p>Your module sets stay in this browser.</p></div>
       <div className="hub-heading-actions">
-        {session.available && !sessionLoading && !session.user && <nav aria-label="Workspace account">
+        {!ARCHIVE && session.available && !sessionLoading && !session.user && <nav aria-label="Workspace account">
           <a href={accountHref('login', route)}>Sign in</a>
           <a href={accountHref('register', route)}>Create account</a>
         </nav>}
-        {!!selectedIds.length && <button type="button" className="button button-quiet module-issue-action" aria-haspopup="dialog" onClick={() => active && setReportingConfiguration({ machine: 'octatrack', id: active.id })}><Icon name="message" size={15} />Report a problem</button>}
+        {!ARCHIVE && !!selectedIds.length && <button type="button" className="button button-quiet module-issue-action" aria-haspopup="dialog" onClick={() => active && setReportingConfiguration({ machine: 'octatrack', id: active.id })}><Icon name="message" size={15} />Report a problem</button>}
       </div></header>
       <input ref={importRef} type="file" accept="application/json,.json" hidden onChange={event=>void importSelection(event)} aria-label="Import module set backup"/>{importError&&<p className="file-error" role="alert">{importError}</p>}</>}
     grid={<>{availabilityError && <p className="file-error" role="alert">{availabilityError}</p>}<ModuleGrid ids={selectedIds} inventory={inventory} describe={id => id === USB_AUDIO_MODULE && active?.usbAudio ? usbAudioLayout(active.usbAudio.layout).name : !isModuleAvailable(id, betaAccess) ? 'Temporarily unavailable' : MODULES.find(module => module.id === id)?.detail ?? ''} onOpen={setOpenModule} onRemove={toggleModule} onKeep={toggleModule} onSaveUnit={unitSet ? undefined : saveUnitAsSet} /></>}
@@ -734,8 +736,8 @@ export default function App() {
             <nav className="sidebar-nav primary-nav" aria-label="Main navigation">
               <a href="#overview" className={overviewRoute ? 'active' : ''} aria-current={overviewRoute ? 'page' : undefined}><Icon name="home" /><span>Overview</span></a>
               <a href={libraryHref()} className={libraryCurrent ? 'active' : ''} aria-current={onLibrary && !libraryCategory ? 'page' : libraryCurrent ? 'location' : undefined}><Icon name="grid" /><span>Module library</span></a>
-              <a href="#bookmarks" className={bookmarksRoute ? 'active' : ''} aria-current={bookmarksRoute ? 'page' : undefined}><Icon name="bookmark" /><span>Bookmarked</span>{bookmarksNew ? <span className="sidebar-feature-new">New</span> : bookmarkCount > 0 && <small>{bookmarkCount}</small>}</a>
-              <a href="#picks" className={picksRoute ? 'active' : ''} aria-current={picksRoute ? 'page' : undefined}><Icon name="pin" /><span>Picks</span>{picksBadge === 'new' ? <span className="sidebar-feature-new">New</span> : picksBadge === 'dot' && <span className="sidebar-unread-dot" role="img" aria-label="New picks" />}</a>
+              {!ARCHIVE && <><a href="#bookmarks" className={bookmarksRoute ? 'active' : ''} aria-current={bookmarksRoute ? 'page' : undefined}><Icon name="bookmark" /><span>Bookmarked</span>{bookmarksNew ? <span className="sidebar-feature-new">New</span> : bookmarkCount > 0 && <small>{bookmarkCount}</small>}</a>
+              <a href="#picks" className={picksRoute ? 'active' : ''} aria-current={picksRoute ? 'page' : undefined}><Icon name="pin" /><span>Picks</span>{picksBadge === 'new' ? <span className="sidebar-feature-new">New</span> : picksBadge === 'dot' && <span className="sidebar-unread-dot" role="img" aria-label="New picks" />}</a></>}
             </nav>
             <section className="sidebar-workspace" aria-label="Your workspace">
               {octatrackUi && <div className="sidebar-section-label">Your workspace</div>}
@@ -763,20 +765,20 @@ export default function App() {
             <details className="sidebar-resources" ref={resourcesRef} open>
               <summary>Resources</summary>
               <nav className="sidebar-nav" aria-label="Resources">
-                <div className="sidebar-nav-row"><a href="#forum" className={forumRoute ? 'active' : ''} aria-current={route === 'forum' ? 'page' : forumRoute ? 'location' : undefined}><Icon name="message" /><span>Forum</span></a><MembersOnlineChip presence={presence} /></div>
-                <a href="#news" aria-current={route === 'news' ? 'page' : undefined}><Icon name="news" /><span>News</span>{newsUnread && route !== 'news' && <span className="sidebar-unread-dot" role="img" aria-label="New posts" />}</a>
+                {!ARCHIVE && <><div className="sidebar-nav-row"><a href="#forum" className={forumRoute ? 'active' : ''} aria-current={route === 'forum' ? 'page' : forumRoute ? 'location' : undefined}><Icon name="message" /><span>Forum</span></a><MembersOnlineChip presence={presence} /></div>
+                <a href="#news" aria-current={route === 'news' ? 'page' : undefined}><Icon name="news" /><span>News</span>{newsUnread && route !== 'news' && <span className="sidebar-unread-dot" role="img" aria-label="New posts" />}</a></>}
                 <a href="#projects" aria-current={projectsRoute ? 'page' : undefined}><Icon name="external" /><span>Other projects</span></a>
                 {!DEVELOP_HIGHLIGHT && <a href="#submit" aria-current={route.startsWith('submit') ? 'page' : undefined}><Icon name="plus" /><span>Start developing</span></a>}
                 <a href="#base" aria-current={route === 'base' ? 'page' : undefined}><Icon name="shield" /><span>Base firmware</span></a>
                 <a href="#faq" aria-current={faqRoute ? 'page' : undefined}><Icon name="help" /><span>Help &amp; FAQ</span></a>
                 <a href="#credits" aria-current={route === 'credits' ? 'page' : undefined}><Icon name="heart" /><span>Credits</span></a>
-                <a href="#support" aria-current={supportRoute ? 'page' : undefined}><Icon name="star" /><span>Support Modwerk</span><LiveSupportGoalChip /></a>
+                {!ARCHIVE && <a href="#support" aria-current={supportRoute ? 'page' : undefined}><Icon name="star" /><span>Support Modwerk</span><LiveSupportGoalChip /></a>}
                 <a href="#modding-guidelines" aria-current={route === 'modding-guidelines' ? 'page' : undefined}><Icon name="file" /><span>Modding guidelines</span></a>
               </nav>
             </details>
             {drawerLayout && legalLinks}
           </div>
-          <div className="sidebar-bottom"><AccountMenu route={route} /></div>
+          <div className="sidebar-bottom">{ARCHIVE ? <ArchiveNote /> : <AccountMenu route={route} />}</div>
         </>}
   </aside>
   return (

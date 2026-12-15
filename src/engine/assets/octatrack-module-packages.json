@@ -896,26 +896,6 @@
       "sha256": "5b8d659dbc01fbad8c9f95bd9f0a325327f2af32a30da954aa4344ec328217df"
     },
     {
-      "id": "midiverb",
-      "slots": "fx2",
-      "cycles": 632,
-      "cyclesKind": "hardware",
-      "state": 32,
-      "buffer": 15870,
-      "version": "0.2.0-experimental",
-      "path": "octatrack-modules/midiverb/0.2.0-experimental.mwrm",
-      "octabam": true,
-      "abi": 8,
-      "features": 129,
-      "sites": 1,
-      "copies": 0,
-      "fills": 0,
-      "name": "Midiverb I/II",
-      "module": "e7e04dd9",
-      "bytes": 63748,
-      "sha256": "d554753cf04faaf5dd3921a1b2c6ec34ed8d75521ae55a78148736ff560bd8f9"
-    },
-    {
       "id": "fuzzbox",
       "slots": "both",
       "cycles": 301,

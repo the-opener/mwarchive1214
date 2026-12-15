@@ -5,13 +5,14 @@ import { useCommunity } from './context'
 import { LoginPromptDialog } from './LoginPromptDialog'
 import { modulePageHref } from './modules'
 import type { ModuleUpdateSubscription } from './module-release-contract'
+import { ARCHIVE } from '../config/archive'
 
 function UpdateDeliveryNote({ id, compact = false }: { id?: string; compact?: boolean }) {
   if (compact) return <span id={id} className="sr-only">Downloads automatically follow module updates. Choose email delivery in your account's notification settings.</span>
   return <p id={id} className="service-note">Get new releases in your bell. Choose email delivery in <a href="#account/notifications">notification settings</a>.</p>
 }
 
-export function ModuleUpdateButton({ id, compact = false }: { id: string; compact?: boolean }) {
+function ModuleUpdateButtonArchived({ id, compact = false }: { id: string; compact?: boolean }) {
   const { session, loading } = useCommunity()
   const className = 'module-update-subscription' + (compact ? ' module-update-compact' : '')
   if (loading) return <div className={className}><button className="button button-quiet" disabled><Icon name="bell" size={16} />{compact ? 'Follow updates' : 'Get update notifications'}</button><UpdateDeliveryNote compact={compact}/></div>
@@ -55,3 +56,6 @@ function Subscription({ id, compact }: { id: string; compact: boolean }) {
     {error && <p className="file-error" role="alert">{error}</p>}
   </div>
 }
+
+/** Hidden in the archive build (src/config/archive.ts). */
+export function ModuleUpdateButton(props: Parameters<typeof ModuleUpdateButtonArchived>[0]) { return ARCHIVE ? null : <ModuleUpdateButtonArchived {...props} /> }

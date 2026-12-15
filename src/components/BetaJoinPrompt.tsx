@@ -7,6 +7,7 @@ import { useCommunity } from '../community/context'
 import { accountHref } from '../community/member-access'
 import { BETA_RISKS_VERSION, BETA_TESTER_LIMIT, betaInvitationRoute } from '../config/beta-invitation'
 import { BETA_NEEDS, FLASHING_RISKS, INDEPENDENCE_NOTICE } from '../firmware-notices'
+import { ARCHIVE } from '../config/archive'
 
 // shortcut: one key per public round, so "Not now" lasts for this round only; a later round needs a new key.
 const KEY = 'modwerk.beta-join:2026-10-24'
@@ -28,7 +29,7 @@ function betaJoinDismissed() {
  * and places are left. It waits until the tab is visible and no other dialog is open. Once someone joins, the session
  * gives them beta access and App drops this prompt. Its drawing shows the machine of the page it opens on (`machine`):
  * the Digitakt II there, the Octatrack everywhere else. */
-export function BetaJoinPrompt({ machine = 'octatrack' }: { machine?: 'octatrack' | 'digitakt-ii' }) {
+function BetaJoinPromptArchived({ machine = 'octatrack' }: { machine?: 'octatrack' | 'digitakt-ii' }) {
   const { session, refresh } = useCommunity()
   const dialog = useRef<HTMLDialogElement>(null)
   // The pool's size as the Worker gives it. The risks shown here are always the current text, so that is the version sent.
@@ -112,3 +113,6 @@ export function BetaJoinPrompt({ machine = 'octatrack' }: { machine?: 'octatrack
     </>}
   </dialog>
 }
+
+/** Hidden in the archive build (src/config/archive.ts). */
+export function BetaJoinPrompt(props: Parameters<typeof BetaJoinPromptArchived>[0]) { return ARCHIVE ? null : <BetaJoinPromptArchived {...props} /> }

@@ -5,6 +5,7 @@ import { DEVICES_BY_ID, deviceHref } from '../devices/registry'
 import { Dt2Hub, type Dt2HubView } from './Dt2Hub'
 import { dormantDt2Link } from './dt2-dormant'
 import { LinkHero } from './LinkHero'
+import { ARCHIVE } from '../config/archive'
 
 const LIBRARY = deviceHref('digitakt-ii')
 const noop = () => {}
@@ -33,13 +34,13 @@ export function Dt2BetaGate({ open, view, sets, selectedId }: { open: boolean; v
     {open && <dialog ref={dialog} className="base-install-dialog beta-join beta-gate is-intro" aria-labelledby="beta-gate-title" aria-describedby="beta-gate-intro"
       onCancel={event => { event.preventDefault(); window.location.assign(LIBRARY) }}>
       <LinkHero machine="digitakt-ii" />
-      <h2 id="beta-gate-title" className="link-title" tabIndex={-1}>Your Digitakt II page is for beta testers</h2>
-      <p id="beta-gate-intro" className="base-install-intro">Join the beta to connect your Digitakt II and load modules onto it over USB. The library stays open to everyone.</p>
+      <h2 id="beta-gate-title" className="link-title" tabIndex={-1}>{ARCHIVE ? 'Not in this archive' : 'Your Digitakt II page is for beta testers'}</h2>
+      <p id="beta-gate-intro" className="base-install-intro">{ARCHIVE ? 'Loading modules onto a Digitakt II over USB was a beta for Modwerk members, so this archive leaves it out. The library stays open to everyone.' : 'Join the beta to connect your Digitakt II and load modules onto it over USB. The library stays open to everyone.'}</p>
       <footer className="base-install-footer">
         <a className="button button-quiet" href={LIBRARY}>Back to the library</a>
-        <div className="base-install-actions">
+        {!ARCHIVE && <div className="base-install-actions">
           <a className="button button-primary" href={join.href ?? undefined} aria-disabled={!join.href || undefined} aria-label={join.label} title={join.href ? undefined : join.label}>{join.text}</a>
-        </div>
+        </div>}
       </footer>
     </dialog>}
   </>

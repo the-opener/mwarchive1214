@@ -3,6 +3,7 @@ import { useState, useSyncExternalStore } from 'react'
 import { useCommunity } from './context'
 import { LoginPromptDialog } from './LoginPromptDialog'
 import { Icon } from '../components/Icon'
+import { ARCHIVE } from '../config/archive'
 /** Guests who skip the prompt build without an account until the page reloads. */
 let skipped=false
 const listeners=new Set<()=>void>()
@@ -12,7 +13,7 @@ const subscribe=(listener:()=>void)=>{listeners.add(listener);return()=>{listene
  * (LoginPromptDialog), which a guest may skip, once for the page. */
 export function useBuildGate() {
   const { session } = useCommunity(), skip = useSyncExternalStore(subscribe, () => skipped, () => false)
-  return { passed: skip || !!(session.user?.verified && session.user.username), skip() { skipped = true; listeners.forEach(listener => listener()) } }
+  return { passed: ARCHIVE || skip || !!(session.user?.verified && session.user.username), skip() { skipped = true; listeners.forEach(listener => listener()) } }
 }
 export function MemberGate({ children, action, next }: { children?: ReactNode; action: string; next: string }) {
   const gate = useBuildGate()

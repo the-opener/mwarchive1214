@@ -17,12 +17,13 @@ import { describeOtLog, OT_LOG_NAME } from './ot-log'
 import { defaultConfigurationChoice, resolveReportConfiguration, type ResolvedConfiguration } from './report-configuration'
 import { REPORT_OS, useWorkspaceReportContext, type WorkspaceReportContext } from './report-context'
 import { useOtLogFile } from './useOtLogFile'
+import { ARCHIVE } from '../config/archive'
 
 /**
  * Report a problem with a whole saved configuration, for when no single module is known to be at fault. No author is
  * pinged until it is narrowed down; a problem with one module belongs on that module's own page.
  */
-export function ConfigurationReportDialog({ machine, configurationId, workspaceContext, onClose }: { machine: string; configurationId: string; workspaceContext?: WorkspaceReportContext; onClose: () => void }) {
+function ConfigurationReportDialogArchived({ machine, configurationId, workspaceContext, onClose }: { machine: string; configurationId: string; workspaceContext?: WorkspaceReportContext; onClose: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null), heading = useId(), success = useRef<HTMLDivElement>(null), logHelp = useId()
   const { session } = useCommunity(), savedWorkspace = useWorkspaceReportContext(machine), workspace = workspaceContext ?? savedWorkspace, device = DEVICES_BY_ID[machine]
   const { file, input: logInput, read: readLog, remove: removeLog } = useOtLogFile(), digi = machine !== 'octatrack'
@@ -150,3 +151,6 @@ export function ConfigurationReportDialog({ machine, configurationId, workspaceC
     {sent && error && <p className="file-error" role="alert">{error}</p>}
   </dialog>, document.body)
 }
+
+/** Hidden in the archive build (src/config/archive.ts). */
+export function ConfigurationReportDialog(props: Parameters<typeof ConfigurationReportDialogArchived>[0]) { return ARCHIVE ? null : <ConfigurationReportDialogArchived {...props} /> }

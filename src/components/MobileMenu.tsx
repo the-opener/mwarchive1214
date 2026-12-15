@@ -7,6 +7,7 @@ import type { IconName } from './Icon'
 import { isAdminRoute } from '../community/admin-navigation'
 import { useSetWords } from '../community/beta-ui'
 import { LiveSupportGoalChip } from './SupportDialog'
+import { ARCHIVE } from '../config/archive'
 
 type MenuLink = { href: string; label: string; icon: IconName; current: boolean; count?: number; online?: number | null; tag?: string; goal?: boolean; fresh?: boolean; unread?: string }
 
@@ -37,17 +38,17 @@ export function MobileMenu({ route, online, selectedCount, configurationHref, ad
       { href: '#overview', label: 'Overview', icon: 'home', current: route === 'overview' },
       ...(highlightDevelop ? [develop] : []),
       { href: '#all', label: 'All modules', icon: 'grid', current: route === 'all' },
-      ...(bookmarks ? [{ href: '#bookmarks', label: 'Bookmarked', icon: 'bookmark' as const, current: route === 'bookmarks', fresh: bookmarks.fresh, count: !bookmarks.fresh && bookmarks.count ? bookmarks.count : undefined }] : []),
-      { href: '#picks', label: 'Picks', icon: 'pin' as const, current: route === 'picks', fresh: picks === 'new', unread: picks === 'dot' ? 'New picks' : undefined },
+      ...(bookmarks && !ARCHIVE ? [{ href: '#bookmarks', label: 'Bookmarked', icon: 'bookmark' as const, current: route === 'bookmarks', fresh: bookmarks.fresh, count: !bookmarks.fresh && bookmarks.count ? bookmarks.count : undefined }] : []),
+      ...(ARCHIVE ? [] : [{ href: '#picks', label: 'Picks', icon: 'pin' as const, current: route === 'picks', fresh: picks === 'new', unread: picks === 'dot' ? 'New picks' : undefined }]),
       ...(configurationHref ? [{ href: configurationHref, label: w.Set, icon: 'sliders' as const, current: '#' + route === configurationHref, count: selectedCount }] : []),
     ],
     [
-      { href: '#forum', label: 'Forum', icon: 'message', current: route.startsWith('forum'), online },
+      ...(ARCHIVE ? [] : [{ href: '#forum', label: 'Forum', icon: 'message' as const, current: route.startsWith('forum'), online }]),
       { href: '#projects', label: 'Other projects', icon: 'external', current: route.split('?')[0] === 'projects' },
-      { href: '#account', label: 'Account / sign in', icon: 'shield', current: route.startsWith('account') },
+      ...(ARCHIVE ? [] : [{ href: '#account', label: 'Account / sign in', icon: 'shield' as const, current: route.startsWith('account') }]),
       ...(developer ? [{ href: '#developer', label: 'Creator settings', icon: 'sliders' as const, current: route.startsWith('developer') }] : []),
       ...(highlightDevelop ? [] : [develop]),
-      { href: '#support', label: 'Support Modwerk', icon: 'star' as const, current: route.split('/')[0] === 'support', goal: true },
+      ...(ARCHIVE ? [] : [{ href: '#support', label: 'Support Modwerk', icon: 'star' as const, current: route.split('/')[0] === 'support', goal: true }]),
       ...(admin ? [{ href: '#admin', label: 'Admin workspace', icon: 'shield' as const, current: isAdminRoute(route) }] : []),
     ],
     [
@@ -57,7 +58,7 @@ export function MobileMenu({ route, online, selectedCount, configurationHref, ad
   ]
   const labels = ['Browse', 'Community', 'Help']
   // The pages people rarely open from a phone close the sheet as one line of small links.
-  const more = [['#credits', 'Credits', 'credits'], ['#modding-guidelines', 'Modding guidelines', 'modding-guidelines'], ['#privacy', 'Privacy', 'privacy'], ['#impressum', 'Impressum', 'impressum']] as const
+  const more = [['#credits', 'Credits', 'credits'], ['#modding-guidelines', 'Modding guidelines', 'modding-guidelines'], ...(ARCHIVE ? [] : [['#privacy', 'Privacy', 'privacy'], ['#impressum', 'Impressum', 'impressum']] as const)] as const
   return (
     <div className="mobile-menu">
       <button ref={buttonRef} type="button" className="mobile-menu-button" aria-label="Menu" aria-haspopup="dialog" aria-expanded={open} aria-controls={open ? 'mobile-menu-panel' : undefined} onClick={() => setOpen(value => !value)}>{open ? <Icon name="close" size={20} /> : <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>}</button>

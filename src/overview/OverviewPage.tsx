@@ -7,6 +7,7 @@ import { INDEPENDENCE_NOTICE } from '../firmware-notices'
 import { assetUrl } from '../hosting'
 import type { Overview, OverviewKind, OverviewMachine } from './overview'
 import './overview.css'
+import { ARCHIVE } from '../config/archive'
 
 // short: the label in the phone's segmented control.
 const FILTERS: { id: OverviewKind | 'all'; label: string; short: string }[] = [{ id: 'all', label: 'All', short: 'All' }, { id: 'mods', label: 'Mods available', short: 'Mods' }, { id: 'research', label: 'Research started', short: 'Research' }, { id: 'open', label: 'No research yet', short: 'Open' }]
@@ -34,7 +35,7 @@ export function OverviewPage({ overview, betaAccess = false, betaPlaces }: { ove
       {shown.filter(machine => machine.kind === 'mods').map(machine => <MachineTile key={machine.device.id} machine={machine} betaAccess={betaAccess} betaPlaces={betaPlaces} />)}
       {filter !== 'research' && filter !== 'open' && <DevelopTile machines={overview.machines.filter(machine => machine.count).map(machine => machine.device.name)} />}
       {shown.filter(machine => machine.kind !== 'mods').map(machine => <MachineTile key={machine.device.id} machine={machine} />)}
-      {(filter === 'all' || filter === 'open') && <><FridgeTile /><AddMachineTile /></>}
+      {!ARCHIVE && (filter === 'all' || filter === 'open') && <><FridgeTile /><AddMachineTile /></>}
     </div>
     <details className="overview-breakdown">
       <summary>Modules by category</summary>

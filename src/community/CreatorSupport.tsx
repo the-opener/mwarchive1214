@@ -5,6 +5,7 @@ import { api, post } from './api'
 import { useCommunity } from './context'
 import { communityModule } from './modules'
 import { defaultCreatorSupport, koFiUrl, type CreatorSupportData } from './creator-support'
+import { ARCHIVE } from '../config/archive'
 
 export function CreatorSupportButton({ url }: { url: string }) {
   const [open, setOpen] = useState(false)
@@ -16,7 +17,7 @@ export function CreatorSupportButton({ url }: { url: string }) {
   </button>{open && <CreatorSupportDialog url={href} onClose={() => setOpen(false)}/>}</>
 }
 
-export function CreatorSupport({ id, editor = false }: { id: string; editor?: boolean }) {
+function CreatorSupportArchived({ id, editor = false }: { id: string; editor?: boolean }) {
   const { session, developer } = useCommunity()
   const [data, setData] = useState<(CreatorSupportData & { id: string }) | null>(null)
   const [value, setValue] = useState(''), [busy, setBusy] = useState(false), [error, setError] = useState(''), [notice, setNotice] = useState(''), [revision, setRevision] = useState(0)
@@ -47,3 +48,6 @@ export function CreatorSupport({ id, editor = false }: { id: string; editor?: bo
   if (editor) return form || null
   return <div className="creator-support-slot">{url && <CreatorSupportButton url={url}/>} {form && <details className="creator-support-settings"><summary title={current?.koFiUrl ? 'Edit Ko-fi link' : 'Add Ko-fi link'}><Icon name="sliders" size={13}/><span className="sr-only">{current?.koFiUrl ? 'Edit Ko-fi link' : 'Add Ko-fi link'}</span></summary>{form}</details>}</div>
 }
+
+/** Hidden in the archive build (src/config/archive.ts). */
+export function CreatorSupport(props: Parameters<typeof CreatorSupportArchived>[0]) { return ARCHIVE ? null : <CreatorSupportArchived {...props} /> }
