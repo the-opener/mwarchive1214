@@ -33,8 +33,8 @@ const check = async (hash, expect) => {
   console.log('ok', hash || 'home')
 }
 await check('', ['Choose your machine', 'Unofficial archive'])
-await check('#library', ['Miniverb'])
-await check('#module/miniverb', ['Miniverb'])
+await check('#library', ['Mini Verb'])
+await check('#module/miniverb', ['Mini Verb'])
 await check('#octatrack/set', [])
 await check('#faq', [])
 await browser.close(); server.close()

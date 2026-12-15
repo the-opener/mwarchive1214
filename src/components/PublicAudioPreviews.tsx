@@ -58,5 +58,5 @@ function PublicAudioPreviewsArchived({ children }: { children: ReactNode }) {
   </AudioPreviewContext.Provider>
 }
 
-/** Hidden in the archive build (src/config/archive.ts). */
-export function PublicAudioPreviews(props: Parameters<typeof PublicAudioPreviewsArchived>[0]) { return ARCHIVE ? null : <PublicAudioPreviewsArchived {...props} /> }
+/** The archive has no community previews: it renders the page alone (src/config/archive.ts). */
+export function PublicAudioPreviews(props: Parameters<typeof PublicAudioPreviewsArchived>[0]) { return ARCHIVE ? <>{props.children}</> : <PublicAudioPreviewsArchived {...props} /> }
